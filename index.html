@@ -678,6 +678,13 @@
         .ac-hint { font-size: .84rem; color: #636e72; margin: -10px 0 16px; }
         .ac-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
         @media (max-width: 1100px) { .ac-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); } }
+        /* Análise Crítica: os seis recortes numa linha só */
+        #ac-content .ac-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+        #ac-content .ac-filters .filter-group { padding: 6px 8px 8px; }
+        #ac-content .ac-filters .filter-group label { font-size: .78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 4px; }
+        #ac-content .ac-filters .filter-group select, #ac-content .ac-input { padding: 6px 8px; font-size: .82rem; border-width: 1.5px; }
+        @media (max-width: 1250px) { #ac-content .ac-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+        @media (max-width: 640px) { #ac-content .ac-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
         .ac-filters .filter-group { background: #fff; border: 1.5px solid #e3e9ec; border-radius: 12px; padding: 10px 12px; transition: border-color .2s, box-shadow .2s; }
         .ac-filters .filter-group.on { border-color: #2f4a9e; box-shadow: 0 0 0 3px rgba(47,74,158,.12); }
         .ac-filters .filter-group.on label { color: #2f4a9e; }
@@ -862,8 +869,8 @@
         @media (max-width: 1100px) { .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tab.tab-half, .tab.tab-geo { grid-column: 1 / -1; } }
         .geo-scope { background: #fff; border-radius: 0; padding: 16px 25px 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border-top: 1px solid #eef1f4; }
         .geo-scope-lab { font-size: .74rem; font-weight: 800; letter-spacing: .7px; text-transform: uppercase; color: #95a5a6; margin-bottom: 8px; }
-        .geo-scope-btns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-        @media (max-width: 900px) { .geo-scope-btns { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        .geo-scope-btns { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+        @media (max-width: 1200px) { .geo-scope-btns { grid-template-columns: repeat(3, minmax(0, 1fr)); } } @media (max-width: 700px) { .geo-scope-btns { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
         .geo-scope-btns button { display: flex; align-items: center; gap: 10px; text-align: left; border: 1.5px solid color-mix(in srgb, var(--g) 30%, #fff); background: #fff; border-radius: 12px; padding: 10px 12px; cursor: pointer; font-family: inherit; transition: background .2s, box-shadow .2s, transform .15s; }
         .geo-scope-btns button:hover { transform: translateY(-1px); background: color-mix(in srgb, var(--g) 6%, #fff); }
         .geo-scope-btns button .gi { flex: 0 0 32px; height: 32px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--g) 13%, #fff); font-size: 1.05rem; }
@@ -1235,6 +1242,8 @@
                 <button type="button" data-scope="regions" onclick="switchTab('regions')" style="--g:#0a6fb8"><span class="gi">🌎</span><span><b>Regiões</b><small>Visão macrorregional</small></span></button>
                 <button type="button" data-scope="cities" onclick="switchTab('cities')" style="--g:#6c4fd8"><span class="gi">🏙️</span><span><b>Municípios</b><small>Ranking e evolução</small></span></button>
                 <button type="button" data-scope="tiba" onclick="switchTab('tiba')" style="--g:#0f7c86"><span class="gi">🧭</span><span><b>Territórios de Identidade</b><small>Bahia · 27 territórios</small></span></button>
+                <button type="button" data-scope="semi" onclick="switchTab('semi')" style="--g:#b9770e"><span class="gi">☀️</span><span><b>Semiárido</b><small>1.477 municípios</small></span></button>
+                <button type="button" data-scope="mato" onclick="switchTab('mato')" style="--g:#6a8e23"><span class="gi">🌱</span><span><b>Matopiba</b><small>337 municípios</small></span></button>
             </div>
         </div>
         <div id="states-content" class="tab-content active">
@@ -1745,6 +1754,7 @@
                     <div>
                         <div class="section-title">📌 Painel Executivo · Territórios de Identidade da Bahia</div>
                         <div class="section-sub" id="tibaExecSubtitle"></div>
+                        <div class="section-sub" id="tibaFonteRec" style="font-size:.8rem"></div>
                     </div>
                 </div>
                 <div class="kpi-grid" id="tibaStatsGrid"></div>
@@ -2017,9 +2027,10 @@
                     <div class="filters-grid ac-grid">
                         <div class="filter-group" data-t="R"><label for="acSelR">🌎 Região</label><select id="acSelR"></select></div>
                         <div class="filter-group" data-t="UF"><label for="acSelUF">🗺️ Estado</label><select id="acSelUF"></select></div>
+                        <div class="filter-group" data-t="TE"><label for="acSelTE" title="Território econômico">🧩 Território econômico</label><select id="acSelTE"></select></div>
                         <div class="filter-group" data-t="TI"><label for="acSelTI">🧭 TI BA</label><select id="acSelTI"></select></div>
                         <div class="filter-group" data-t="M"><label for="acSelM">🏙️ Município</label>
-                            <input id="acSelM" list="acCityList" class="ac-input" placeholder="Digite e escolha, ex.: Cruz das Almas (BA)" autocomplete="off">
+                            <input id="acSelM" list="acCityList" class="ac-input" placeholder="Ex.: Cruz das Almas (BA)" autocomplete="off">
                             <datalist id="acCityList"></datalist></div>
                         <div class="filter-group" data-t="C"><label for="acSelC">🌱 Cultura agrícola</label><select id="acSelC"></select></div>
                     </div>
@@ -2984,7 +2995,7 @@
         let currentTab = 'states';
         
         let GEO_SCOPE = 'states';
-        const GEO_TABS = ['states', 'regions', 'cities', 'tiba'];
+        const GEO_TABS = ['states', 'regions', 'cities', 'tiba', 'semi', 'mato'];
         function donutLegendLabels(chart) {
             try { const f = (Chart.overrides && Chart.overrides.doughnut && Chart.overrides.doughnut.plugins.legend.labels.generateLabels) || Chart.defaults.plugins.legend.labels.generateLabels; return f(chart); }
             catch (e) { const d = chart.data, ds = d.datasets[0] || {}; return (d.labels || []).map((l, i) => ({text: String(l), fillStyle: Array.isArray(ds.backgroundColor) ? ds.backgroundColor[i] : ds.backgroundColor, strokeStyle: '#fff', lineWidth: 1, hidden: false, index: i})); }
@@ -2999,7 +3010,7 @@
             document.querySelectorAll('.tab').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === (isGeo ? 'geo' : tab)));
             document.querySelectorAll('#geoScopeBar button').forEach(b => b.classList.toggle('active', b.dataset.scope === tab));
             document.getElementById('geoScopeBar').style.display = isGeo ? '' : 'none';
-            const panel = ['cities', 'census', 'pib', 'tiba', 'mob', 'radar', 'ac', 'cp', 'cad', 'cx', 'esp', 'oi', 'zarc', 'c22'].includes(tab) ? tab : 'states';   // estados e regiões compartilham o mesmo painel
+            const panel = ['semi', 'mato'].includes(tab) ? 'tiba' : ['cities', 'census', 'pib', 'tiba', 'mob', 'radar', 'ac', 'cp', 'cad', 'cx', 'esp', 'oi', 'zarc', 'c22'].includes(tab) ? tab : 'states';   // estados e regiões compartilham o mesmo painel
             document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
             document.getElementById(panel + '-content').classList.add('active');
             if (tab !== 'mob' && typeof mobStop === 'function') mobStop();
@@ -3015,7 +3026,7 @@
             else if (tab === 'esp') { const first = !ESPS.built; renderEsp(); if (first) espZoomR(); }
             else if (tab === 'census') { initCensus(); updateCensus(); }
             else if (tab === 'pib') { initPib(); updatePib(); }
-            else if (tab === 'tiba') { initPib(); initTiba(); updateTiba(); }
+            else if (tab === 'tiba' || tab === 'semi' || tab === 'mato') { initPib(); TIBA_MODE = {tiba: 'ti', semi: 'semi', mato: 'mato'}[tab]; initTiba(); updateTiba(); }
             else if (tab === 'cities') { updateCitiesDashboard(); }
             else { setGeoMode(tab); updateStatesDashboard(); }
         }
@@ -6297,23 +6308,71 @@
             PIB_IND.forEach(pi => L.push({id: 'pib:' + pi.k, src: 'pib', label: pi.label, group: 'PIB dos Municípios', ind: pi, ratio: !!pi.ratio}));
             return L;
         }
-        function initTiba() {
-            if (TIBA) return;
-            const T = {terr: tibaTI.t.map(([n, name]) => ({n, name})), munOf: tibaTI.m};
+        // ----- recortes desta vista: Territórios de Identidade (BA), Semiárido (Sudene, 2021) e Matopiba (Portaria MAPA 244/2015) -----
+        // no Semiárido e no Matopiba os "grupos" são os estados (a parte de cada estado dentro do recorte)
+        const TIBA_REC = {"semi": ["Abaiara (CE)", "Abaré (BA)", "Abaíra (BA)", "Acarape (CE)", "Acaraú (CE)", "Acari (RN)", "Acauã (PI)", "Acopiara (CE)", "Adustina (BA)", "Afogados da Ingazeira (PE)", "Afonso Bezerra (RN)", "Afrânio (PE)", "Agrestina (PE)", "Agricolândia (PI)", "Aguiar (PB)", "Aimorés (MG)", "Aiuaba (CE)", "Alagoa Grande (PB)", "Alagoa Nova (PB)", "Alagoinha (PB)", "Alagoinha (PE)", "Alagoinha do Piauí (PI)", "Alcantil (PB)", "Alcântaras (CE)", "Alegrete do Piauí (PI)", "Alexandria (RN)", "Algodão de Jandaíra (PB)", "Aliança (PE)", "Almenara (MG)", "Almino Afonso (RN)", "Alpercata (MG)", "Altaneira (CE)", "Altinho (PE)", "Alto Longá (PI)", "Alto Santo (CE)", "Alto do Rodrigues (RN)", "Altos (PI)", "Alvarenga (MG)", "Alvorada do Gurguéia (PI)", "Amarante (PI)", "Amargosa (BA)", "Amontada (CE)", "Amparo (PB)", "Amparo do São Francisco (SE)", "América Dourada (BA)", "Anagé (BA)", "Andaraí (BA)", "Andorinha (BA)", "Angelim (PE)", "Angical (BA)", "Angical do Piauí (PI)", "Angicos (RN)", "Anguera (BA)", "Antas (BA)", "Antonina do Norte (CE)", "Antônio Cardoso (BA)", "Antônio Gonçalves (BA)", "Antônio Martins (RN)", "Anísio de Abreu (PI)", "Aparecida (PB)", "Apodi (RN)", "Apuiarés (CE)", "Aquidabã (SE)", "Aracati (CE)", "Aracatu (BA)", "Araci (BA)", "Aracoiaba (CE)", "Araioses (MA)", "Arapiraca (AL)", "Arara (PB)", "Ararendá (CE)", "Araripe (CE)", "Araripina (PE)", "Araruna (PB)", "Aratuba (CE)", "Araçagi (PB)", "Araçuaí (MG)", "Arcoverde (PE)", "Areia (PB)", "Areia Branca (RN)", "Areia de Baraúnas (PB)", "Areial (PB)", "Arinos (MG)", "Arneiroz (CE)", "Aroazes (PI)", "Aroeiras (PB)", "Aroeiras do Itaim (PI)", "Arraial (PI)", "Assaré (CE)", "Assunção (PB)", "Assunção do Piauí (PI)", "Assú (RN)", "Ataléia (MG)", "Aurora (CE)", "Avelino Lopes (PI)", "Açucena (MG)", "Baianópolis (BA)", "Baixa Grande (BA)", "Baixio (CE)", "Baixo Guandu (ES)", "Banabuiú (CE)", "Bananeiras (PB)", "Bandeira (MG)", "Banzaê (BA)", "Baraúna (PB)", "Baraúna (RN)", "Barbalha (CE)", "Barcelona (RN)", "Barra (BA)", "Barra D'Alcântara (PI)", "Barra da Estiva (BA)", "Barra de Santa Rosa (PB)", "Barra de Santana (PB)", "Barra de São Miguel (PB)", "Barra do Choça (BA)", "Barra do Mendes (BA)", "Barras (PI)", "Barreira (CE)", "Barreiras (BA)", "Barreiras do Piauí (PI)", "Barro (CE)", "Barro Alto (BA)", "Barro Duro (PI)", "Barrocas (BA)", "Barroquinha (CE)", "Barão de Grajaú (MA)", "Batalha (AL)", "Batalha (PI)", "Baturité (CE)", "Beberibe (CE)", "Bela Cruz (CE)", "Bela Vista do Piauí (PI)", "Belo Campo (BA)", "Belo Jardim (PE)", "Belo Monte (AL)", "Belém (PB)", "Belém do Brejo do Cruz (PB)", "Belém do Piauí (PI)", "Belém do São Francisco (PE)", "Beneditinos (PI)", "Bento Fernandes (RN)", "Berilo (MG)", "Berizal (MG)", "Bernardino Batista (PB)", "Bertolínia (PI)", "Bertópolis (MG)", "Betânia (PE)", "Betânia do Piauí (PI)", "Bezerros (PE)", "Biritinga (BA)", "Boa Hora (PI)", "Boa Nova (BA)", "Boa Ventura (PB)", "Boa Viagem (CE)", "Boa Vista (PB)", "Boa Vista do Tupim (BA)", "Bocaina (PI)", "Bocaiúva (MG)", "Bodocó (PE)", "Bodó (RN)", "Bom Conselho (PE)", "Bom Jardim (PE)", "Bom Jesus (PB)", "Bom Jesus (PI)", "Bom Jesus (RN)", "Bom Jesus da Lapa (BA)", "Bom Jesus da Serra (BA)", "Bom Princípio do Piauí (PI)", "Bom Sucesso (PB)", "Bonfim do Piauí (PI)", "Bonfinópolis de Minas (MG)", "Boninal (BA)", "Bonito (BA)", "Bonito de Minas (MG)", "Bonito de Santa Fé (PB)", "Boqueirão (PB)", "Boqueirão do Piauí (PI)", "Boquira (BA)", "Borborema (PB)", "Botumirim (MG)", "Botuporã (BA)", "Brasileira (PI)", "Brasília de Minas (MG)", "Braúnas (MG)", "Brejinho (PE)", "Brejinho (RN)", "Brejo (MA)", "Brejo Santo (CE)", "Brejo da Madre de Deus (PE)", "Brejo do Cruz (PB)", "Brejo do Piauí (PI)", "Brejo dos Santos (PB)", "Brejolândia (BA)", "Brejão (PE)", "Brejões (BA)", "Brotas de Macaúbas (BA)", "Brumado (BA)", "Buenos Aires (PE)", "Buriti (MA)", "Buriti dos Lopes (PI)", "Buriti dos Montes (PI)", "Buritirama (BA)", "Buritizeiro (MG)", "Buíque (PE)", "Caatiba (BA)", "Cabaceiras (PB)", "Cabaceiras do Paraguaçu (BA)", "Cabeceiras do Piauí (PI)", "Cabrobó (PE)", "Cachoeira de Pajeú (MG)", "Cachoeira dos Índios (PB)", "Cachoeirinha (PE)", "Cacimba de Areia (PB)", "Cacimba de Dentro (PB)", "Cacimbas (PB)", "Cacimbinhas (AL)", "Caculé (BA)", "Caetanos (BA)", "Caetité (BA)", "Caetés (PE)", "Cafarnaum (BA)", "Caicó (RN)", "Caiçara (PB)", "Caiçara do Norte (RN)", "Caiçara do Rio do Vento (RN)", "Cajazeiras (PB)", "Cajazeiras do Piauí (PI)", "Cajazeirinhas (PB)", "Caldas Brandão (PB)", "Caldeirão Grande (BA)", "Caldeirão Grande do Piauí (PI)", "Calumbi (PE)", "Calçado (PE)", "Camalaú (PB)", "Camocim (CE)", "Camocim de São Félix (PE)", "Campanário (MG)", "Campina Grande (PB)", "Campinas do Piauí (PI)", "Campo Alegre de Lourdes (BA)", "Campo Alegre do Fidalgo (PI)", "Campo Azul (MG)", "Campo Formoso (BA)", "Campo Grande (AL)", "Campo Grande (RN)", "Campo Grande do Piauí (PI)", "Campo Largo do Piauí (PI)", "Campo Maior (PI)", "Campo Redondo (RN)", "Campos Sales (CE)", "Camutanga (PE)", "Canapi (AL)", "Canarana (BA)", "Canavieira (PI)", "Candeal (BA)", "Candiba (BA)", "Canhoba (SE)", "Canhotinho (PE)", "Canindé (CE)", "Canindé de São Francisco (SE)", "Cansanção (BA)", "Cantagalo (MG)", "Canto do Buriti (PI)", "Canudos (BA)", "Canápolis (BA)", "Capela do Alto Alegre (BA)", "Capim Grosso (BA)", "Capistrano (CE)", "Capitão Andrade (MG)", "Capitão Enéas (MG)", "Capitão Gervásio Oliveira (PI)", "Capitão de Campos (PI)", "Capoeiras (PE)", "Caracol (PI)", "Caraí (MG)", "Caraíbas (BA)", "Caraúbas (PB)", "Caraúbas (RN)", "Caraúbas do Piauí (PI)", "Caridade (CE)", "Caridade do Piauí (PI)", "Carinhanha (BA)", "Carira (SE)", "Caririaçu (CE)", "Cariré (CE)", "Cariús (CE)", "Carlos Chagas (MG)", "Carmésia (MG)", "Carnaubais (RN)", "Carnaubal (CE)", "Carnaubeira da Penha (PE)", "Carnaíba (PE)", "Carnaúba dos Dantas (RN)", "Carneiros (AL)", "Carpina (PE)", "Carrapateira (PB)", "Caruaru (PE)", "Casa Nova (BA)", "Cascavel (CE)", "Casinhas (PE)", "Casserengue (PB)", "Castelo do Piauí (PI)", "Castro Alves (BA)", "Catarina (CE)", "Catingueira (PB)", "Catolândia (BA)", "Catolé do Rocha (PB)", "Catuji (MG)", "Catunda (CE)", "Caturama (BA)", "Caturité (PB)", "Catuti (MG)", "Caucaia (CE)", "Caxias (MA)", "Caxingó (PI)", "Caém (BA)", "Ceará-Mirim (RN)", "Cedro (CE)", "Cedro (PE)", "Cedro de São João (SE)", "Central (BA)", "Central de Minas (MG)", "Cerro Corá (RN)", "Chapada Gaúcha (MG)", "Chapada do Norte (MG)", "Chaval (CE)", "Chorozinho (CE)", "Chorrochó (BA)", "Choró (CE)", "Chã Grande (PE)", "Cipó (BA)", "Cocal (PI)", "Cocal de Telha (PI)", "Cocal dos Alves (PI)", "Cocos (BA)", "Coité do Nóia (AL)", "Coivaras (PI)", "Colônia do Gurguéia (PI)", "Colônia do Piauí (PI)", "Comercinho (MG)", "Conceição (PB)", "Conceição do Canindé (PI)", "Conceição do Coité (BA)", "Condado (PB)", "Condeúba (BA)", "Congo (PB)", "Conselheiro Pena (MG)", "Contendas do Sincorá (BA)", "Coração de Jesus (MG)", "Coração de Maria (BA)", "Cordeiros (BA)", "Coreaú (CE)", "Coremas (PB)", "Coribe (BA)", "Coroaci (MG)", "Coronel Ezequiel (RN)", "Coronel José Dias (PI)", "Coronel João Pessoa (RN)", "Coronel João Sá (BA)", "Coronel Murta (MG)", "Corrente (PI)", "Correntes (PE)", "Correntina (BA)", "Cotegipe (BA)", "Coxixola (PB)", "Crateús (CE)", "Crato (CE)", "Cravolândia (BA)", "Craíbas (AL)", "Cristalândia do Piauí (PI)", "Cristino Castro (PI)", "Cristália (MG)", "Cristópolis (BA)", "Crisólita (MG)", "Crisópolis (BA)", "Croatá (CE)", "Cruz (CE)", "Cruzeta (RN)", "Cubati (PB)", "Cuitegi (PB)", "Cuité (PB)", "Cuité de Mamanguape (PB)", "Cumaru (PE)", "Cumbe (SE)", "Cuparaque (MG)", "Cupira (PE)", "Curaçá (BA)", "Curimatá (PI)", "Currais (PI)", "Currais Novos (RN)", "Curral Novo do Piauí (PI)", "Curral Velho (PB)", "Curral de Dentro (MG)", "Curralinhos (PI)", "Custódia (PE)", "Cândido Sales (BA)", "Cícero Dantas (BA)", "Cônego Marinho (MG)", "Damião (PB)", "Delmiro Gouveia (AL)", "Demerval Lobão (PI)", "Deputado Irapuan Pinheiro (CE)", "Desterro (PB)", "Diamante (PB)", "Dirceu Arcoverde (PI)", "Divino das Laranjeiras (MG)", "Divinolândia de Minas (MG)", "Divisa Alegre (MG)", "Divisópolis (MG)", "Dois Riachos (AL)", "Dom Basílio (BA)", "Dom Bosco (MG)", "Dom Expedito Lopes (PI)", "Dom Inocêncio (PI)", "Domingos Mourão (PI)", "Dona Inês (PB)", "Dores de Guanhães (MG)", "Dormentes (PE)", "Doutor Severiano (RN)", "Duas Estradas (PB)", "Dário Meira (BA)", "Ecoporanga (ES)", "Elesbão Veloso (PI)", "Eliseu Martins (PI)", "Elísio Medrado (BA)", "Emas (PB)", "Encanto (RN)", "Encruzilhada (BA)", "Engenheiro Caldas (MG)", "Equador (RN)", "Ereré (CE)", "Esperantina (PI)", "Esperança (PB)", "Espinosa (MG)", "Estrela de Alagoas (AL)", "Euclides da Cunha (BA)", "Exu (PE)", "Fagundes (PB)", "Farias Brito (CE)", "Fartura do Piauí (PI)", "Feira Nova (PE)", "Feira Nova (SE)", "Feira da Mata (BA)", "Feira de Santana (BA)", "Felipe Guerra (RN)", "Felisburgo (MG)", "Fernandes Tourinho (MG)", "Fernando Pedroza (RN)", "Ferreiros (PE)", "Filadélfia (BA)", "Flores (PE)", "Flores do Piauí (PI)", "Floresta (PE)", "Floresta do Piauí (PI)", "Floriano (PI)", "Florânia (RN)", "Formosa do Rio Preto (BA)", "Formoso (MG)", "Forquilha (CE)", "Fortim (CE)", "Francinópolis (PI)", "Francisco Ayres (PI)", "Francisco Badaró (MG)", "Francisco Dantas (RN)", "Francisco Macedo (PI)", "Francisco Santos (PI)", "Francisco Sá (MG)", "Franciscópolis (MG)", "Frecheirinha (CE)", "Frei Gaspar (MG)", "Frei Inocêncio (MG)", "Frei Martinho (PB)", "Frei Miguelinho (PE)", "Frei Paulo (SE)", "Fronteira dos Vales (MG)", "Fronteiras (PI)", "Fruta de Leite (MG)", "Frutuoso Gomes (RN)", "Fátima (BA)", "Gado Bravo (PB)", "Galiléia (MG)", "Galinhos (RN)", "Gameleiras (MG)", "Garanhuns (PE)", "Gararu (SE)", "Gavião (BA)", "Geminiano (PI)", "General Sampaio (CE)", "Gentio do Ouro (BA)", "Gilbués (PI)", "Girau do Ponciano (AL)", "Glaucilândia (MG)", "Glória (BA)", "Glória do Goitá (PE)", "Goiabeira (MG)", "Gonzaga (MG)", "Governador Dix-Sept Rosado (RN)", "Governador Valadares (MG)", "Graccho Cardoso (SE)", "Granito (PE)", "Granja (CE)", "Granjeiro (CE)", "Gravatá (PE)", "Graça (CE)", "Groaíras (CE)", "Grossos (RN)", "Grão Mogol (MG)", "Guaiúba (CE)", "Guajeru (BA)", "Guamaré (RN)", "Guanambi (BA)", "Guanhães (MG)", "Guarabira (PB)", "Guaraciaba do Norte (CE)", "Guaraciama (MG)", "Guaramiranga (CE)", "Guaribas (PI)", "Gurinhém (PB)", "Gurjão (PB)", "Heliópolis (BA)", "Hidrolândia (CE)", "Horizonte (CE)", "Hugo Napoleão (PI)", "Iati (PE)", "Iaçu (BA)", "Ibaretama (CE)", "Ibiapina (CE)", "Ibiara (PB)", "Ibiassucê (BA)", "Ibiaí (MG)", "Ibicoara (BA)", "Ibicuitinga (CE)", "Ibimirim (PE)", "Ibipeba (BA)", "Ibipitanga (BA)", "Ibiquera (BA)", "Ibiracatu (MG)", "Ibirajuba (PE)", "Ibitiara (BA)", "Ibititá (BA)", "Ibotirama (BA)", "Icapuí (CE)", "Icaraí de Minas (MG)", "Ichu (BA)", "Icó (CE)", "Ielmo Marinho (RN)", "Igaci (AL)", "Igaporã (BA)", "Igaracy (PB)", "Iguaracy (PE)", "Iguatu (CE)", "Iguaí (BA)", "Ilha Grande (PI)", "Imaculada (PB)", "Inajá (PE)", "Indaiabira (MG)", "Independência (CE)", "Ingazeira (PE)", "Ingá (PB)", "Inhambupe (BA)", "Inhapi (AL)", "Inhapim (MG)", "Inhuma (PI)", "Ipanguaçu (RN)", "Ipaporanga (CE)", "Ipaumirim (CE)", "Ipecaetá (BA)", "Ipiranga do Piauí (PI)", "Ipirá (BA)", "Ipu (CE)", "Ipubi (PE)", "Ipueira (RN)", "Ipueiras (CE)", "Ipupiara (BA)", "Iracema (CE)", "Irajuba (BA)", "Iramaia (BA)", "Iraquara (BA)", "Irará (BA)", "Irauçuba (CE)", "Irecê (BA)", "Isaías Coelho (PI)", "Itabaiana (PB)", "Itaberaba (BA)", "Itabi (SE)", "Itabirinha (MG)", "Itacambira (MG)", "Itacarambi (MG)", "Itacuruba (PE)", "Itaeté (BA)", "Itagi (BA)", "Itaguaçu (ES)", "Itaguaçu da Bahia (BA)", "Itainópolis (PI)", "Itaipé (MG)", "Itaiçaba (CE)", "Itajá (RN)", "Itambacuri (MG)", "Itambé (BA)", "Itambé (PE)", "Itanhomi (MG)", "Itaobim (MG)", "Itapajé (CE)", "Itapetim (PE)", "Itapetinga (BA)", "Itapicuru (BA)", "Itapipoca (CE)", "Itapiúna (CE)", "Itaporanga (PB)", "Itaquara (BA)", "Itarana (ES)", "Itarantim (BA)", "Itarema (CE)", "Itatim (BA)", "Itatira (CE)", "Itatuba (PB)", "Itaueira (PI)", "Itaíba (PE)", "Itaú (RN)", "Itinga (MG)", "Itiruçu (BA)", "Itiúba (BA)", "Itororó (BA)", "Ituaçu (BA)", "Itueta (MG)", "Iuiu (BA)", "Jaborandi (BA)", "Jacaraci (BA)", "Jacaré dos Homens (AL)", "Jacinto (MG)", "Jacobina (BA)", "Jacobina do Piauí (PI)", "Jaguaquara (BA)", "Jaguarari (BA)", "Jaguaretama (CE)", "Jaguaribara (CE)", "Jaguaribe (CE)", "Jaguaruana (CE)", "Jaicós (PI)", "Jampruca (MG)", "Janaúba (MG)", "Jandaíra (RN)", "Janduís (RN)", "Januária (MG)", "Januário Cicco (RN)", "Japi (RN)", "Japonvar (MG)", "Jaramataia (AL)", "Jardim (CE)", "Jardim de Angicos (RN)", "Jardim de Piranhas (RN)", "Jardim do Mulato (PI)", "Jardim do Seridó (RN)", "Jataúba (PE)", "Jati (CE)", "Jatobá (PE)", "Jatobá do Piauí (PI)", "Jaçanã (RN)", "Jaíba (MG)", "Jenipapo de Minas (MG)", "Jequitaí (MG)", "Jequitinhonha (MG)", "Jequié (BA)", "Jeremoabo (BA)", "Jericó (PB)", "Jerumenha (PI)", "Jijoca de Jericoacoara (CE)", "Jitaúna (BA)", "Joaquim Pires (PI)", "Joaíma (MG)", "Joca Claudino (PB)", "Joca Marques (PI)", "Jordânia (MG)", "Josenópolis (MG)", "José Gonçalves de Minas (MG)", "José Raydan (MG)", "José da Penha (RN)", "José de Freitas (PI)", "João Alfredo (PE)", "João Costa (PI)", "João Câmara (RN)", "João Dias (RN)", "João Dourado (BA)", "Juarez Távora (PB)", "Juazeirinho (PB)", "Juazeiro (BA)", "Juazeiro do Norte (CE)", "Juazeiro do Piauí (PI)", "Jucati (PE)", "Jucurutu (RN)", "Jucás (CE)", "Junco do Seridó (PB)", "Jupi (PE)", "Juramento (MG)", "Jurema (PE)", "Jurema (PI)", "Juru (PB)", "Jussara (BA)", "Jussiape (BA)", "Juvenília (MG)", "Júlio Borges (PI)", "Ladainha (MG)", "Lafaiete Coutinho (BA)", "Lagarto (SE)", "Lagoa (PB)", "Lagoa Alegre (PI)", "Lagoa Grande (PE)", "Lagoa Nova (RN)", "Lagoa Real (BA)", "Lagoa Salgada (RN)", "Lagoa Seca (PB)", "Lagoa d'Anta (RN)", "Lagoa da Canoa (AL)", "Lagoa de Dentro (PB)", "Lagoa de Itaenga (PE)", "Lagoa de Pedras (RN)", "Lagoa de São Francisco (PI)", "Lagoa de Velhos (RN)", "Lagoa do Barro do Piauí (PI)", "Lagoa do Carro (PE)", "Lagoa do Ouro (PE)", "Lagoa do Piauí (PI)", "Lagoa do Sítio (PI)", "Lagoa dos Gatos (PE)", "Lagoa dos Patos (MG)", "Lagoinha do Piauí (PI)", "Lajedinho (BA)", "Lajedo (PE)", "Lajedo do Tabocal (BA)", "Lajes (RN)", "Lajes Pintadas (RN)", "Lamarão (BA)", "Landri Sales (PI)", "Lapão (BA)", "Lassance (MG)", "Lastro (PB)", "Lavras da Mangabeira (CE)", "Leme do Prado (MG)", "Lençóis (BA)", "Licínio de Almeida (BA)", "Limoeiro (PE)", "Limoeiro do Norte (CE)", "Livramento (PB)", "Livramento de Nossa Senhora (BA)", "Logradouro (PB)", "Lontra (MG)", "Lucrécia (RN)", "Luislândia (MG)", "Luzilândia (PI)", "Luís Correia (PI)", "Luís Gomes (RN)", "Macajuba (BA)", "Macambira (SE)", "Macaparana (PE)", "Macarani (BA)", "Macau (RN)", "Macaíba (RN)", "Macaúbas (BA)", "Machacalis (MG)", "Machados (PE)", "Macururé (BA)", "Madalena (CE)", "Madeiro (PI)", "Maetinga (BA)", "Magalhães de Almeida (MA)", "Maiquinique (BA)", "Mairi (BA)", "Major Isidoro (AL)", "Major Sales (RN)", "Malacacheta (MG)", "Malhada (BA)", "Malhada de Pedras (BA)", "Malta (PB)", "Mamonas (MG)", "Manari (PE)", "Manaíra (PB)", "Manga (MG)", "Manoel Emídio (PI)", "Manoel Vitorino (BA)", "Mansidão (BA)", "Mantena (MG)", "Mantenópolis (ES)", "Maracás (BA)", "Maranguape (CE)", "Maravilha (AL)", "Marcelino Vieira (RN)", "Marcionílio Souza (BA)", "Marco (CE)", "Marcolândia (PI)", "Mari (PB)", "Marilac (MG)", "Marizópolis (PB)", "Martins (RN)", "Martinópole (CE)", "Massapê (CE)", "Massapê do Piauí (PI)", "Massaranduba (PB)", "Mata Grande (AL)", "Mata Verde (MG)", "Mathias Lobato (MG)", "Matias Cardoso (MG)", "Matias Olímpio (PI)", "Matina (BA)", "Matinhas (PB)", "Mato Grosso (PB)", "Mato Verde (MG)", "Maturéia (PB)", "Matões (MA)", "Mauriti (CE)", "Medina (MG)", "Mendes Pimentel (MG)", "Meruoca (CE)", "Messias Targino (RN)", "Miguel Alves (PI)", "Miguel Calmon (BA)", "Miguel Leão (PI)", "Milagres (BA)", "Milagres (CE)", "Milagres do Maranhão (MA)", "Milhã (CE)", "Milton Brandão (PI)", "Minador do Negrão (AL)", "Minas Novas (MG)", "Mirabela (MG)", "Mirandiba (PE)", "Mirangaba (BA)", "Mirante (BA)", "Miravânia (MG)", "Miraíma (CE)", "Missão Velha (CE)", "Mogeiro (PB)", "Mombaça (CE)", "Monsenhor Gil (PI)", "Monsenhor Hipólito (PI)", "Monsenhor Tabosa (CE)", "Montadas (PB)", "Montalvânia (MG)", "Montanha (ES)", "Monte Alegre (RN)", "Monte Alegre de Sergipe (SE)", "Monte Alegre do Piauí (PI)", "Monte Azul (MG)", "Monte Formoso (MG)", "Monte Horebe (PB)", "Monte Santo (BA)", "Monte das Gameleiras (RN)", "Monteiro (PB)", "Monteirópolis (AL)", "Montes Claros (MG)", "Montezuma (MG)", "Morada Nova (CE)", "Moraújo (CE)", "Moreilândia (PE)", "Morpará (BA)", "Morrinhos (CE)", "Morro Cabeça no Tempo (PI)", "Morro do Chapéu (BA)", "Morro do Chapéu do Piauí (PI)", "Mortugaba (BA)", "Mossoró (RN)", "Mucambo (CE)", "Mucugê (BA)", "Mulungu (CE)", "Mulungu (PB)", "Mulungu do Morro (BA)", "Mundo Novo (BA)", "Muquém do São Francisco (BA)", "Murici dos Portelas (PI)", "Mutum (MG)", "Mãe d'Água (PB)", "Nacip Raydan (MG)", "Nanuque (MG)", "Naque (MG)", "Natuba (PB)", "Nazarezinho (PB)", "Nazaré da Mata (PE)", "Nazaré do Piauí (PI)", "Nazária (PI)", "Ninheira (MG)", "Nordestina (BA)", "Nossa Senhora Aparecida (SE)", "Nossa Senhora da Glória (SE)", "Nossa Senhora das Dores (SE)", "Nossa Senhora de Lourdes (SE)", "Nossa Senhora de Nazaré (PI)", "Nossa Senhora dos Remédios (PI)", "Nova Belém (MG)", "Nova Canaã (BA)", "Nova Cruz (RN)", "Nova Floresta (PB)", "Nova Fátima (BA)", "Nova Itarana (BA)", "Nova Módica (MG)", "Nova Olinda (CE)", "Nova Olinda (PB)", "Nova Palmeira (PB)", "Nova Porteirinha (MG)", "Nova Redenção (BA)", "Nova Russas (CE)", "Nova Santa Rita (PI)", "Nova Soure (BA)", "Novo Cruzeiro (MG)", "Novo Horizonte (BA)", "Novo Oriente (CE)", "Novo Oriente de Minas (MG)", "Novo Oriente do Piauí (PI)", "Novo Santo Antônio (PI)", "Novo Triunfo (BA)", "Novorizonte (MG)", "Ocara (CE)", "Oeiras (PI)", "Olho D'Água do Piauí (PI)", "Olho d'Água (PB)", "Olho d'Água Grande (AL)", "Olho d'Água das Flores (AL)", "Olho d'Água do Borges (RN)", "Olho d'Água do Casado (AL)", "Olindina (BA)", "Olivedos (PB)", "Oliveira dos Brejinhos (BA)", "Olivença (AL)", "Orobó (PE)", "Orocó (PE)", "Orós (CE)", "Ouricuri (PE)", "Ouro Branco (AL)", "Ouro Branco (RN)", "Ouro Velho (PB)", "Ouro Verde de Minas (MG)", "Ourolândia (BA)", "Pacajus (CE)", "Pacoti (CE)", "Pacujá (CE)", "Padre Carvalho (MG)", "Padre Marcos (PI)", "Padre Paraíso (MG)", "Paes Landim (PI)", "Pai Pedro (MG)", "Pajeú do Piauí (PI)", "Palestina (AL)", "Palhano (CE)", "Palmas de Monte Alto (BA)", "Palmeira do Piauí (PI)", "Palmeira dos Índios (AL)", "Palmeirais (PI)", "Palmeiras (BA)", "Palmeirina (PE)", "Palmácia (CE)", "Panelas (PE)", "Paquetá (PI)", "Parambu (CE)", "Paramirim (BA)", "Paramoti (CE)", "Paranatama (PE)", "Paraná (RN)", "Parari (PB)", "Paratinga (BA)", "Parazinho (RN)", "Paraú (RN)", "Parelhas (RN)", "Pariconha (AL)", "Paripiranga (BA)", "Parnaguá (PI)", "Parnamirim (PE)", "Parnarama (MA)", "Parnaíba (PI)", "Passa e Fica (RN)", "Passagem (PB)", "Passagem (RN)", "Passagem Franca do Piauí (PI)", "Passira (PE)", "Patis (MG)", "Patos (PB)", "Patos do Piauí (PI)", "Patu (RN)", "Pau D'Arco do Piauí (PI)", "Pau dos Ferros (RN)", "Paulista (PB)", "Paulistana (PI)", "Paulo Afonso (BA)", "Pavussu (PI)", "Pavão (MG)", "Pedra (PE)", "Pedra Azul (MG)", "Pedra Branca (CE)", "Pedra Branca (PB)", "Pedra Grande (RN)", "Pedra Lavrada (PB)", "Pedra Mole (SE)", "Pedra Preta (RN)", "Pedras de Maria da Cruz (MG)", "Pedro Alexandre (BA)", "Pedro Avelino (RN)", "Pedro II (PI)", "Pedro Laurentino (PI)", "Penaforte (CE)", "Pendências (RN)", "Pentecoste (CE)", "Pereiro (CE)", "Periquito (MG)", "Pescador (MG)", "Pesqueira (PE)", "Petrolina (PE)", "Petrolândia (PE)", "Peçanha (MG)", "Piancó (PB)", "Piatã (BA)", "Picos (PI)", "Picuí (PB)", "Pilão Arcado (BA)", "Pilões (PB)", "Pilões (RN)", "Pilõezinhos (PB)", "Pimenteiras (PI)", "Pindaí (BA)", "Pindobaçu (BA)", "Pinhão (SE)", "Pintadas (BA)", "Pintópolis (MG)", "Pio IX (PI)", "Piquet Carneiro (CE)", "Piracuruca (PI)", "Piranhas (AL)", "Pirapora (MG)", "Pires Ferreira (CE)", "Piripiri (PI)", "Piripá (BA)", "Piritiba (BA)", "Pirpirituba (PB)", "Planaltino (BA)", "Planalto (BA)", "Pocinhos (PB)", "Pombal (PB)", "Pombos (PE)", "Ponto Chique (MG)", "Ponto Novo (BA)", "Ponto dos Volantes (MG)", "Poranga (CE)", "Portalegre (RN)", "Porteiras (CE)", "Porteirinha (MG)", "Porto (PI)", "Porto Real do Colégio (AL)", "Porto da Folha (SE)", "Porto do Mangue (RN)", "Potengi (CE)", "Potiraguá (BA)", "Potiretama (CE)", "Poté (MG)", "Poço Branco (RN)", "Poço Dantas (PB)", "Poço Redondo (SE)", "Poço Verde (SE)", "Poço das Trincheiras (AL)", "Poço de José de Moura (PB)", "Poção (PE)", "Poções (BA)", "Prata (PB)", "Prata do Piauí (PI)", "Presidente Dutra (BA)", "Presidente Jânio Quadros (BA)", "Princesa Isabel (PB)", "Propriá (SE)", "Pureza (RN)", "Puxinanã (PB)", "Pão de Açúcar (AL)", "Pé de Serra (BA)", "Quebrangulo (AL)", "Queimada Nova (PI)", "Queimadas (BA)", "Queimadas (PB)", "Quijingue (BA)", "Quiterianópolis (CE)", "Quixaba (PB)", "Quixaba (PE)", "Quixabeira (BA)", "Quixadá (CE)", "Quixelô (CE)", "Quixeramobim (CE)", "Quixeré (CE)", "Rafael Fernandes (RN)", "Rafael Godeiro (RN)", "Rafael Jambeiro (BA)", "Redenção (CE)", "Redenção do Gurguéia (PI)", "Regeneração (PI)", "Remanso (BA)", "Remígio (PB)", "Reriutaba (CE)", "Resplendor (MG)", "Retirolândia (BA)", "Riachinho (MG)", "Riacho Frio (PI)", "Riacho da Cruz (RN)", "Riacho das Almas (PE)", "Riacho de Santana (BA)", "Riacho de Santana (RN)", "Riacho de Santo Antônio (PB)", "Riacho dos Cavalos (PB)", "Riacho dos Machados (MG)", "Riachuelo (RN)", "Riachão (PB)", "Riachão das Neves (BA)", "Riachão do Bacamarte (PB)", "Riachão do Jacuípe (BA)", "Riachão do Poço (PB)", "Ribeira do Amparo (BA)", "Ribeira do Piauí (PI)", "Ribeira do Pombal (BA)", "Ribeirão do Largo (BA)", "Ribeirópolis (SE)", "Rio Grande do Piauí (PI)", "Rio Pardo de Minas (MG)", "Rio de Contas (BA)", "Rio do Antônio (BA)", "Rio do Pires (BA)", "Rodelas (BA)", "Rodolfo Fernandes (RN)", "Rubelita (MG)", "Rubim (MG)", "Russas (CE)", "Ruy Barbosa (BA)", "Ruy Barbosa (RN)", "Sabinópolis (MG)", "Saboeiro (CE)", "Sairé (PE)", "Salgadinho (PB)", "Salgadinho (PE)", "Salgado de São Félix (PB)", "Salgueiro (PE)", "Salinas (MG)", "Salitre (CE)", "Saloá (PE)", "Salto da Divisa (MG)", "Sanharó (PE)", "Santa Brígida (BA)", "Santa Bárbara (BA)", "Santa Cecília (PB)", "Santa Cruz (PB)", "Santa Cruz (PE)", "Santa Cruz (RN)", "Santa Cruz da Baixa Verde (PE)", "Santa Cruz de Salinas (MG)", "Santa Cruz do Capibaribe (PE)", "Santa Cruz do Piauí (PI)", "Santa Cruz dos Milagres (PI)", "Santa Efigênia de Minas (MG)", "Santa Filomena (PE)", "Santa Fé de Minas (MG)", "Santa Helena (PB)", "Santa Helena de Minas (MG)", "Santa Inês (BA)", "Santa Inês (PB)", "Santa Luz (PI)", "Santa Luzia (PB)", "Santa Maria (RN)", "Santa Maria da Boa Vista (PE)", "Santa Maria da Vitória (BA)", "Santa Maria do Cambucá (PE)", "Santa Maria do Salto (MG)", "Santa Maria do Suaçuí (MG)", "Santa Quitéria (CE)", "Santa Quitéria do Maranhão (MA)", "Santa Rita de Cássia (BA)", "Santa Rita do Itueto (MG)", "Santa Rosa do Piauí (PI)", "Santa Teresinha (PB)", "Santa Terezinha (BA)", "Santa Terezinha (PE)", "Santaluz (BA)", "Santana (BA)", "Santana de Mangueira (PB)", "Santana do Acaraú (CE)", "Santana do Cariri (CE)", "Santana do Ipanema (AL)", "Santana do Maranhão (MA)", "Santana do Matos (RN)", "Santana do Piauí (PI)", "Santana do Seridó (RN)", "Santana dos Garrotes (PB)", "Santanópolis (BA)", "Santo André (PB)", "Santo Antônio (RN)", "Santo Antônio de Lisboa (PI)", "Santo Antônio do Retiro (MG)", "Santo Antônio dos Milagres (PI)", "Santo Estêvão (BA)", "Santo Inácio do Piauí (PI)", "Sardoá (MG)", "Saúde (BA)", "Seabra (BA)", "Sebastião Barros (PI)", "Sebastião Laranjeiras (BA)", "Sebastião Leal (PI)", "Senador Elói de Souza (RN)", "Senador Pompeu (CE)", "Senador Rui Palmeira (AL)", "Senador Sá (CE)", "Senhor do Bonfim (BA)", "Senhora do Porto (MG)", "Sento Sé (BA)", "Serra Branca (PB)", "Serra Caiada (RN)", "Serra Dourada (BA)", "Serra Grande (PB)", "Serra Negra do Norte (RN)", "Serra Preta (BA)", "Serra Redonda (PB)", "Serra Talhada (PE)", "Serra da Raiz (PB)", "Serra de São Bento (RN)", "Serra do Mel (RN)", "Serra do Ramalho (BA)", "Serra dos Aimorés (MG)", "Serranópolis de Minas (MG)", "Serraria (PB)", "Serrinha (BA)", "Serrinha (RN)", "Serrinha dos Pintos (RN)", "Serrita (PE)", "Serrolândia (BA)", "Sertânia (PE)", "Sertãozinho (PB)", "Setubinha (MG)", "Severiano Melo (RN)", "Sigefredo Pacheco (PI)", "Simplício Mendes (PI)", "Simão Dias (SE)", "Simões (PI)", "Sobradinho (BA)", "Sobrado (PB)", "Sobral (CE)", "Sobrália (MG)", "Socorro do Piauí (PI)", "Soledade (PB)", "Solidão (PE)", "Solonópole (CE)", "Solânea (PB)", "Sossêgo (PB)", "Sousa (PB)", "Souto Soares (BA)", "Sumé (PB)", "Surubim (PE)", "Sussuapara (PI)", "Sátiro Dias (BA)", "São Benedito (CE)", "São Bentinho (PB)", "São Bento (PB)", "São Bento do Norte (RN)", "São Bento do Trairí (RN)", "São Bento do Una (PE)", "São Bernardo (MA)", "São Braz do Piauí (PI)", "São Brás (AL)", "São Caitano (PE)", "São Desidério (BA)", "São Domingos (BA)", "São Domingos (PB)", "São Domingos das Dores (MG)", "São Domingos do Cariri (PB)", "São Fernando (RN)", "São Francisco (MG)", "São Francisco (PB)", "São Francisco de Assis do Piauí (PI)", "São Francisco do Maranhão (MA)", "São Francisco do Oeste (RN)", "São Francisco do Piauí (PI)", "São Félix de Minas (MG)", "São Félix do Coribe (BA)", "São Félix do Piauí (PI)", "São Gabriel (BA)", "São Geraldo da Piedade (MG)", "São Geraldo do Baixio (MG)", "São Gonçalo do Amarante (CE)", "São Gonçalo do Gurguéia (PI)", "São Gonçalo do Piauí (PI)", "São Gonçalo dos Campos (BA)", "São Joaquim do Monte (PE)", "São José da Lagoa Tapada (PB)", "São José da Safira (MG)", "São José da Tapera (AL)", "São José de Caiana (PB)", "São José de Espinharas (PB)", "São José de Piranhas (PB)", "São José de Princesa (PB)", "São José do Belmonte (PE)", "São José do Bonfim (PB)", "São José do Brejo do Cruz (PB)", "São José do Campestre (RN)", "São José do Divino (MG)", "São José do Divino (PI)", "São José do Egito (PE)", "São José do Jacuri (MG)", "São José do Jacuípe (BA)", "São José do Peixe (PI)", "São José do Piauí (PI)", "São José do Sabugi (PB)", "São José do Seridó (RN)", "São José dos Cordeiros (PB)", "São José dos Ramos (PB)", "São João (PE)", "São João Evangelista (MG)", "São João da Canabrava (PI)", "São João da Fronteira (PI)", "São João da Lagoa (MG)", "São João da Ponte (MG)", "São João da Serra (PI)", "São João da Varjota (PI)", "São João das Missões (MG)", "São João do Arraial (PI)", "São João do Cariri (PB)", "São João do Jaguaribe (CE)", "São João do Manteninha (MG)", "São João do Pacuí (MG)", "São João do Paraíso (MG)", "São João do Piauí (PI)", "São João do Rio do Peixe (PB)", "São João do Sabugi (RN)", "São João do Tigre (PB)", "São Julião (PI)", "São Lourenço do Piauí (PI)", "São Luis do Piauí (PI)", "São Luís do Curu (CE)", "São Mamede (PB)", "São Miguel (RN)", "São Miguel da Baixa Grande (PI)", "São Miguel do Aleixo (SE)", "São Miguel do Fidalgo (PI)", "São Miguel do Gostoso (RN)", "São Miguel do Tapuio (PI)", "São Paulo do Potengi (RN)", "São Pedro (RN)", "São Pedro do Piauí (PI)", "São Pedro do Suaçuí (MG)", "São Rafael (RN)", "São Raimundo Nonato (PI)", "São Romão (MG)", "São Sebastião de Lagoa de Roça (PB)", "São Sebastião do Anta (MG)", "São Sebastião do Maranhão (MG)", "São Sebastião do Umbuzeiro (PB)", "São Tomé (RN)", "São Vicente (RN)", "São Vicente Férrer (PE)", "São Vicente do Seridó (PB)", "Sítio Novo (RN)", "Sítio do Mato (BA)", "Sítio do Quinto (BA)", "Tabira (PE)", "Tabocas do Brejo Velho (BA)", "Taboleiro Grande (RN)", "Tabuleiro do Norte (CE)", "Tacaimbó (PE)", "Tacaratu (PE)", "Tacima (PB)", "Taiobeiras (MG)", "Taipu (RN)", "Tamboril (CE)", "Tamboril do Piauí (PI)", "Tangará (RN)", "Tanhaçu (BA)", "Tanque Novo (BA)", "Tanque do Piauí (PI)", "Tanquinho (BA)", "Taparuba (MG)", "Taperoá (PB)", "Tapiramutá (BA)", "Taquaritinga do Norte (PE)", "Tarrafas (CE)", "Tarumirim (MG)", "Tauá (CE)", "Tavares (PB)", "Teixeira (PB)", "Tejuçuoca (CE)", "Telha (SE)", "Tenente Ananias (RN)", "Tenente Laurentino Cruz (RN)", "Tenório (PB)", "Teofilândia (BA)", "Teresina (PI)", "Terezinha (PE)", "Terra Nova (PE)", "Teófilo Otoni (MG)", "Tianguá (CE)", "Tibau (RN)", "Timbaúba (PE)", "Timbaúba dos Batistas (RN)", "Timon (MA)", "Tobias Barreto (SE)", "Toritama (PE)", "Touros (RN)", "Tracunhaém (PE)", "Traipu (AL)", "Trairi (CE)", "Tremedal (BA)", "Trindade (PE)", "Triunfo (PB)", "Triunfo (PE)", "Triunfo Potiguar (RN)", "Tucano (BA)", "Tumiritinga (MG)", "Tupanatinga (PE)", "Tuparetama (PE)", "Turmalina (MG)", "Tururu (CE)", "Tutóia (MA)", "Uauá (BA)", "Ubajara (CE)", "Ubaporanga (MG)", "Ubaí (MG)", "Ubaíra (BA)", "Uibaí (BA)", "Uiraúna (PB)", "Umari (CE)", "Umarizal (RN)", "Umburanas (BA)", "Umburatiba (MG)", "Umbuzeiro (PB)", "Umirim (CE)", "União (PI)", "Upanema (RN)", "Urandi (BA)", "Uruana de Minas (MG)", "Uruburetama (CE)", "Urucuia (MG)", "Uruoca (CE)", "Uruçuí (PI)", "Utinga (BA)", "Valente (BA)", "Valença do Piauí (PI)", "Vargem Grande do Rio Pardo (MG)", "Varjota (CE)", "Varzelândia (MG)", "Venha-Ver (RN)", "Venturosa (PE)", "Vera Cruz (RN)", "Vera Mendes (PI)", "Verdejante (PE)", "Verdelândia (MG)", "Vertente do Lério (PE)", "Vertentes (PE)", "Vicência (PE)", "Vieirópolis (PB)", "Vila Nova do Piauí (PI)", "Virgem da Lapa (MG)", "Virginópolis (MG)", "Virgolândia (MG)", "Vista Serrana (PB)", "Vitória da Conquista (BA)", "Vitória de Santo Antão (PE)", "Viçosa (RN)", "Viçosa do Ceará (CE)", "Várzea (PB)", "Várzea (RN)", "Várzea Alegre (CE)", "Várzea Branca (PI)", "Várzea Grande (PI)", "Várzea Nova (BA)", "Várzea da Palma (MG)", "Várzea da Roça (BA)", "Várzea do Poço (BA)", "Wagner (BA)", "Wall Ferraz (PI)", "Wanderley (BA)", "Xique-Xique (BA)", "Zabelê (PB)", "Água Boa (MG)", "Água Branca (AL)", "Água Branca (PB)", "Água Branca (PI)", "Água Doce do Maranhão (MA)", "Água Fria (BA)", "Água Nova (RN)", "Águas Belas (PE)", "Águas Formosas (MG)", "Águas Vermelhas (MG)", "Érico Cardoso (BA)"], "mato": ["Abreulândia (TO)", "Afonso Cunha (MA)", "Aguiarnópolis (TO)", "Aldeias Altas (MA)", "Aliança do Tocantins (TO)", "Almas (TO)", "Alto Alegre do Maranhão (MA)", "Alto Parnaíba (MA)", "Alvorada (TO)", "Alvorada do Gurguéia (PI)", "Amarante do Maranhão (MA)", "Ananás (TO)", "Anapurus (MA)", "Angical (BA)", "Angico (TO)", "Antônio Almeida (PI)", "Aparecida do Rio Negro (TO)", "Aragominas (TO)", "Araguacema (TO)", "Araguanã (TO)", "Araguatins (TO)", "Araguaçu (TO)", "Araguaína (TO)", "Araioses (MA)", "Arame (MA)", "Arapoema (TO)", "Arraias (TO)", "Augustinópolis (TO)", "Aurora do Tocantins (TO)", "Avelino Lopes (PI)", "Axixá do Tocantins (TO)", "Açailândia (MA)", "Babaçulândia (TO)", "Bacabal (MA)", "Baianópolis (BA)", "Baixa Grande do Ribeiro (PI)", "Balsas (MA)", "Bandeirantes do Tocantins (TO)", "Barra do Corda (MA)", "Barra do Ouro (TO)", "Barreiras (BA)", "Barreiras do Piauí (PI)", "Barreirinhas (MA)", "Barrolândia (TO)", "Barão de Grajaú (MA)", "Belágua (MA)", "Benedito Leite (MA)", "Bernardo Sayão (TO)", "Bernardo do Mearim (MA)", "Bertolínia (PI)", "Bom Jesus (PI)", "Bom Jesus da Lapa (BA)", "Bom Jesus do Tocantins (TO)", "Bom Lugar (MA)", "Brasilândia do Tocantins (TO)", "Brejinho de Nazaré (TO)", "Brejo (MA)", "Brejolândia (BA)", "Buriti (MA)", "Buriti Bravo (MA)", "Buriti do Tocantins (TO)", "Buritirana (MA)", "Cachoeirinha (TO)", "Campestre do Maranhão (MA)", "Campos Lindos (TO)", "Cantanhede (MA)", "Canápolis (BA)", "Capinzal do Norte (MA)", "Carinhanha (BA)", "Cariri do Tocantins (TO)", "Carmolândia (TO)", "Carolina (MA)", "Carrasco Bonito (TO)", "Caseara (TO)", "Catolândia (BA)", "Caxias (MA)", "Centenário (TO)", "Chapada da Natividade (TO)", "Chapada de Areia (TO)", "Chapadinha (MA)", "Cidelândia (MA)", "Cocos (BA)", "Codó (MA)", "Coelho Neto (MA)", "Colinas (MA)", "Colinas do Tocantins (TO)", "Colméia (TO)", "Colônia do Gurguéia (PI)", "Combinado (TO)", "Conceição do Tocantins (TO)", "Coribe (BA)", "Coroatá (MA)", "Corrente (PI)", "Correntina (BA)", "Cotegipe (BA)", "Couto Magalhães (TO)", "Cristalândia (TO)", "Cristalândia do Piauí (PI)", "Cristino Castro (PI)", "Cristópolis (BA)", "Crixás do Tocantins (TO)", "Curimatá (PI)", "Currais (PI)", "Darcinópolis (TO)", "Davinópolis (MA)", "Dianópolis (TO)", "Divinópolis do Tocantins (TO)", "Dois Irmãos do Tocantins (TO)", "Dom Pedro (MA)", "Dueré (TO)", "Duque Bacelar (MA)", "Eliseu Martins (PI)", "Esperantina (TO)", "Esperantinópolis (MA)", "Estreito (MA)", "Feira Nova do Maranhão (MA)", "Feira da Mata (BA)", "Fernando Falcão (MA)", "Figueirópolis (TO)", "Filadélfia (TO)", "Formosa da Serra Negra (MA)", "Formosa do Rio Preto (BA)", "Formoso do Araguaia (TO)", "Fortaleza dos Nogueiras (MA)", "Fortuna (MA)", "Fátima (TO)", "Gilbués (PI)", "Goianorte (TO)", "Goiatins (TO)", "Gonçalves Dias (MA)", "Governador Archer (MA)", "Governador Edison Lobão (MA)", "Governador Eugênio Barros (MA)", "Governador Luiz Rocha (MA)", "Grajaú (MA)", "Graça Aranha (MA)", "Guaraí (TO)", "Gurupi (TO)", "Humberto de Campos (MA)", "Igarapé Grande (MA)", "Imperatriz (MA)", "Ipueiras (TO)", "Itacajá (TO)", "Itaguatins (TO)", "Itaipava do Grajaú (MA)", "Itapecuru Mirim (MA)", "Itapiratins (TO)", "Itaporã do Tocantins (TO)", "Itinga do Maranhão (MA)", "Jaborandi (BA)", "Jatobá (MA)", "Jaú do Tocantins (TO)", "Jenipapo dos Vieiras (MA)", "Joselândia (MA)", "João Lisboa (MA)", "Juarina (TO)", "Júlio Borges (PI)", "Lago Verde (MA)", "Lago do Junco (MA)", "Lago dos Rodrigues (MA)", "Lagoa da Confusão (TO)", "Lagoa do Mato (MA)", "Lagoa do Tocantins (TO)", "Lajeado (TO)", "Lajeado Novo (MA)", "Landri Sales (PI)", "Lavandeira (TO)", "Lima Campos (MA)", "Lizarda (TO)", "Loreto (MA)", "Luzinópolis (TO)", "Luís Eduardo Magalhães (BA)", "Magalhães de Almeida (MA)", "Manoel Emídio (PI)", "Mansidão (BA)", "Marcos Parente (PI)", "Marianópolis do Tocantins (TO)", "Mata Roma (MA)", "Mateiros (TO)", "Matões (MA)", "Matões do Norte (MA)", "Maurilândia do Tocantins (TO)", "Milagres do Maranhão (MA)", "Miracema do Tocantins (TO)", "Mirador (MA)", "Miranda do Norte (MA)", "Miranorte (TO)", "Monte Alegre do Piauí (PI)", "Monte Santo do Tocantins (TO)", "Monte do Carmo (TO)", "Montes Altos (MA)", "Morro Cabeça no Tempo (PI)", "Muricilândia (TO)", "Natividade (TO)", "Nazaré (TO)", "Nina Rodrigues (MA)", "Nova Colinas (MA)", "Nova Iorque (MA)", "Nova Olinda (TO)", "Nova Rosalândia (TO)", "Novo Acordo (TO)", "Novo Alegre (TO)", "Novo Jardim (TO)", "Olho d'Água das Cunhãs (MA)", "Oliveira de Fátima (TO)", "Palmas (TO)", "Palmeira do Piauí (PI)", "Palmeirante (TO)", "Palmeiras do Tocantins (TO)", "Palmeirópolis (TO)", "Paraibano (MA)", "Paranã (TO)", "Paratinga (BA)", "Paraíso do Tocantins (TO)", "Parnaguá (PI)", "Parnarama (MA)", "Passagem Franca (MA)", "Pastos Bons (MA)", "Pau D'Arco (TO)", "Paulino Neves (MA)", "Pedreiras (MA)", "Pedro Afonso (TO)", "Peixe (TO)", "Pequizeiro (TO)", "Peritoró (MA)", "Pindorama do Tocantins (TO)", "Pio XII (MA)", "Pirapemas (MA)", "Piraquê (TO)", "Pium (TO)", "Ponte Alta do Bom Jesus (TO)", "Ponte Alta do Tocantins (TO)", "Porto Alegre do Piauí (PI)", "Porto Alegre do Tocantins (TO)", "Porto Franco (MA)", "Porto Nacional (TO)", "Poção de Pedras (MA)", "Praia Norte (TO)", "Presidente Dutra (MA)", "Presidente Kennedy (TO)", "Presidente Vargas (MA)", "Primeira Cruz (MA)", "Pugmil (TO)", "Recursolândia (TO)", "Redenção do Gurguéia (PI)", "Riachinho (TO)", "Riacho Frio (PI)", "Riachão (MA)", "Riachão das Neves (BA)", "Ribamar Fiquene (MA)", "Ribeiro Gonçalves (PI)", "Rio Sono (TO)", "Rio da Conceição (TO)", "Rio dos Bois (TO)", "Sambaíba (MA)", "Sampaio (TO)", "Sandolândia (TO)", "Santa Filomena (PI)", "Santa Filomena do Maranhão (MA)", "Santa Fé do Araguaia (TO)", "Santa Luz (PI)", "Santa Maria da Vitória (BA)", "Santa Maria do Tocantins (TO)", "Santa Quitéria do Maranhão (MA)", "Santa Rita de Cássia (BA)", "Santa Rita do Tocantins (TO)", "Santa Rosa do Tocantins (TO)", "Santa Tereza do Tocantins (TO)", "Santa Terezinha do Tocantins (TO)", "Santana (BA)", "Santana do Maranhão (MA)", "Santo Amaro do Maranhão (MA)", "Santo Antônio dos Lopes (MA)", "Satubinha (MA)", "Sebastião Barros (PI)", "Sebastião Leal (PI)", "Senador Alexandre Costa (MA)", "Senador La Rocque (MA)", "Serra Dourada (BA)", "Serra do Ramalho (BA)", "Silvanópolis (TO)", "Sucupira (TO)", "Sucupira do Norte (MA)", "Sucupira do Riachão (MA)", "São Benedito do Rio Preto (MA)", "São Bento do Tocantins (TO)", "São Bernardo (MA)", "São Desidério (BA)", "São Domingos do Azeitão (MA)", "São Domingos do Maranhão (MA)", "São Francisco do Brejão (MA)", "São Francisco do Maranhão (MA)", "São Félix de Balsas (MA)", "São Félix do Coribe (BA)", "São Félix do Tocantins (TO)", "São Gonçalo do Gurguéia (PI)", "São José dos Basílios (MA)", "São João do Paraíso (MA)", "São João do Soter (MA)", "São João dos Patos (MA)", "São Luís Gonzaga do Maranhão (MA)", "São Mateus do Maranhão (MA)", "São Miguel do Tocantins (TO)", "São Pedro da Água Branca (MA)", "São Pedro dos Crentes (MA)", "São Raimundo das Mangabeiras (MA)", "São Raimundo do Doca Bezerra (MA)", "São Roberto (MA)", "São Salvador do Tocantins (TO)", "São Sebastião do Tocantins (TO)", "São Valério (TO)", "Sítio Novo (MA)", "Sítio Novo do Tocantins (TO)", "Sítio do Mato (BA)", "Tabocas do Brejo Velho (BA)", "Tabocão (TO)", "Taguatinga (TO)", "Taipas do Tocantins (TO)", "Talismã (TO)", "Tasso Fragoso (MA)", "Timbiras (MA)", "Timon (MA)", "Tocantinópolis (TO)", "Tocantínia (TO)", "Trizidela do Vale (MA)", "Tuntum (MA)", "Tupirama (TO)", "Tupiratins (TO)", "Tutóia (MA)", "Urbano Santos (MA)", "Uruçuí (PI)", "Vargem Grande (MA)", "Vila Nova dos Martírios (MA)", "Wanderley (BA)", "Wanderlândia (TO)", "Xambioá (TO)", "Água Doce do Maranhão (MA)"]};
+        const TIBA_KIND = {
+            ti: {title: 'Territórios de Identidade da Bahia', reg: 'Bahia', daReg: 'da Bahia', naReg: 'na Bahia', gS: 'Território', gs: 'território', gP: 'territórios', gPS: 'Territórios de Identidade'},
+            semi: {title: 'Semiárido brasileiro (delimitação Sudene/2021)', reg: 'Semiárido', daReg: 'do Semiárido', naReg: 'no Semiárido', gS: 'Estado', gs: 'estado', gP: 'estados', gPS: 'Estados (parte no Semiárido)',
+                fonte: 'Resolução Condel/Sudene nº 150/2021 (lista de municípios de 2022)', cores: ['#b9770e', '#e17055', '#0984e3', '#6c5ce7', '#00b894', '#d63031', '#e1b12c', '#0f7c86', '#a8336b', '#2d3436', '#8e44ad']},
+            mato: {title: 'Matopiba', reg: 'Matopiba', daReg: 'do Matopiba', naReg: 'no Matopiba', gS: 'Estado', gs: 'estado', gP: 'estados', gPS: 'Estados (parte no Matopiba)',
+                fonte: 'Portaria MAPA nº 244/2015 (PDA-Matopiba)', cores: ['#0984e3', '#6a8e23', '#e17055', '#b9770e']}
+        };
+        let TIBA_MODE = 'ti'; const TIBA_MODELS = {};
+        function tibaBuild(kind) {
+            const K = TIBA_KIND[kind];
+            let T;
+            if (kind === 'ti') {
+                T = {terr: tibaTI.t.map(([n, name]) => ({n, name, ab: String(n)})), munOf: tibaTI.m, geo: {W: GEO.W, mun: tibaGeo.mun, terr: tibaGeo.terr, bbox: tibaGeo.bbox, cxy: null}};
+            } else {
+                const list = TIBA_REC[kind], cnt = {}; list.forEach(c => { const u = ufOf(c); cnt[u] = (cnt[u] || 0) + 1; });
+                const ufs = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]);
+                T = {terr: ufs.map((u, k) => ({n: k + 1, name: UF_NAME[u], ab: u})), munOf: {}};
+                list.forEach(c => { T.munOf[c] = ufs.indexOf(ufOf(c)) + 1; });
+                // geometria: polígonos municipais e contornos estaduais da Análise Geoespacial (ESP)
+                const pos = {}; citiesCompact.cidades.forEach((c, i) => { pos[c] = i; });
+                const mun = {}, lab = {}, cxy = {}; let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+                list.forEach(c => { const i = pos[c]; if (i === undefined || !ESP.d[i]) return; mun[c] = ESP.d[i]; cxy[c] = ESP.c[i];
+                    const nums = ESP.d[i].match(/-?\d+(\.\d+)?/g).map(Number);
+                    for (let k = 0; k + 1 < nums.length; k += 2) { x0 = Math.min(x0, nums[k]); x1 = Math.max(x1, nums[k]); y0 = Math.min(y0, nums[k + 1]); y1 = Math.max(y1, nums[k + 1]); }
+                    const n = T.munOf[c], L = lab[n] || (lab[n] = [0, 0, 0]); L[0] += ESP.c[i][0]; L[1] += ESP.c[i][1]; L[2]++; });
+                const terr = {}; T.terr.forEach((t, k) => { const L = lab[t.n] || [0, 0, 1]; terr[t.n] = {d: (ESP.uf[t.ab] || {}).d || '', c: K.cores[k % K.cores.length], lab: [L[0] / L[2], L[1] / L[2]]}; });
+                T.geo = {W: ESP.W, mun, terr, bbox: [x0, y0, x1, y1], cxy: c => cxy[c]};
+            }
+            Object.assign(T, K, {kind});
             T.names = Object.keys(T.munOf).sort((a, b) => a.localeCompare(b, 'pt-BR'));
             T.byTerr = {}; T.terr.forEach(t => { T.byTerr[t.n] = []; });
             T.names.forEach(c => T.byTerr[T.munOf[c]].push(c));
             T.terrName = n => T.terr.find(t => t.n === n).name;
-            T.terrLabel = n => `${n} · ${T.terrName(n)}`;
+            T.terrAb = n => (T.terr.find(t => t.n === n) || {}).ab || String(n);
+            T.terrLabel = n => kind === 'ti' ? `${n} · ${T.terrName(n)}` : `${T.terrAb(n)} · ${T.terrName(n)}`;
+            T.nOfLabel = {}; T.terr.forEach(t => { T.nOfLabel[T.terrLabel(t.n)] = t.n; });
+            T.allLabel = kind === 'ti' ? 'Bahia (27 territórios)' : kind === 'semi' ? `Semiárido (${T.names.length.toLocaleString('pt-BR')} municípios em ${T.terr.length} estados)` : `Matopiba (${T.names.length} municípios em ${T.terr.length} estados)`;
             // índices nas três bases
             const ci = {}; citiesData.cidades.forEach((c, i) => { ci[c] = i; }); T.cityIdx = ci;
             T.cenIdx = {}; censusCompact.m.forEach((c, i) => { if (T.munOf[c]) T.cenIdx[c] = i; });
             T.pibIdx = {}; pibCompact.m.forEach((c, i) => { const k = PIB_ALIAS[c] || c; if (T.munOf[k]) T.pibIdx[k] = i; });
-            T.pamRows = citiesAgri.data.filter(d => T.munOf[d.cidade]);
-            T.pamYears = [...citiesAgri.anos].sort((a, b) => a - b);
+            return T;
+        }
+        function tibaRows(T) {
+            const ds = CITY_DS[TIBA_TYPE] || citiesAgri;
+            T.pamRows = ds.data.filter(d => T.munOf[d.cidade]);
+            T.pamYears = [...ds.anos].sort((a, b) => a - b);
             T.valorYears = new Set(T.pamRows.filter(d => d.metrica === 'Valor da Produção').map(d => d.ano));
             T.metrics = tibaMetrics();
-            TIBA = T;
+        }
+        function initTiba() {
+            if (TIBA && TIBA.kind === TIBA_MODE) return;
+            const first = !TIBA, T = TIBA_MODELS[TIBA_MODE] || (TIBA_MODELS[TIBA_MODE] = tibaBuild(TIBA_MODE));
+            TIBA = T; tibaRows(T);
+            if (!first) {   // troca de recorte: refaz filtros e mapa
+                tibaTerrMS.setOptions(T.terr.map(t => T.terrLabel(t.n)), []);
+                tibaCityMS.setOptions(T.names, []);
+                tibaCultMS.setOptions([...new Set(T.pamRows.map(d => d.cultura))].sort((a, b) => a.localeCompare(b, 'pt-BR')), []);
+                const ms = document.getElementById('tibaMetric'), cur = ms.value; tibaFillMetrics(); ms.value = T.metrics.some(m => m.id === cur) ? cur : 'pam:all';
+                document.getElementById('tibaMap').innerHTML = ''; tibaMapBuilt = false; tibaYearOptions();
+                return;
+            }
             // filtros
             const ms = document.getElementById('tibaMetric');
             tibaFillMetrics();
@@ -6350,10 +6409,10 @@
             TIBA_TYPE = t;
             const P = TTc(), T = TIBA, ds = CITY_DS[t];
             document.querySelectorAll('#tibaTypeFilter button').forEach(b => { const on = b.dataset.t === t; b.classList.toggle('active', on); b.setAttribute('aria-checked', on); });
+            TIBA_PAM = TIBA_PAM_BY[t].map(k => TIBA_PAM_ALL[k]);
             T.pamRows = ds.data.filter(d => T.munOf[d.cidade]);
             T.pamYears = [...ds.anos].sort((a, b) => a - b);
             T.valorYears = new Set(T.pamRows.filter(d => d.metrica === 'Valor da Produção').map(d => d.ano));
-            TIBA_PAM = TIBA_PAM_BY[t].map(k => TIBA_PAM_ALL[k]);
             const ms = document.getElementById('tibaMetric'), cur = ms.value;
             T.metrics = tibaMetrics(); tibaFillMetrics();
             ms.value = T.metrics.some(m => m.id === cur) ? cur : 'pam:all';
@@ -6380,7 +6439,7 @@
             // filtro de cultura só para métricas da produção agrícola
             document.getElementById('tibaCultureGroup').hidden = m.src !== 'pam';
         }
-        function tibaTerrSel() { return tibaTerrMS.selected.map(s => Number(s.split(' · ')[0])); }
+        function tibaTerrSel() { return tibaTerrMS.selected.map(s => TIBA.nOfLabel[s]).filter(n => n !== undefined); }
         function tibaCityOptions() {
             const ts = tibaTerrSel();
             tibaCityMS.setOptions(TIBA.names.filter(c => !ts.length || ts.includes(TIBA.munOf[c])), tibaCityMS.selected);
@@ -6393,7 +6452,7 @@
             const c = tibaCityMS.selected, t = tibaTerrSel();
             if (c.length) return c.length <= 2 ? c.join(' + ') : `${c.length} municípios`;
             if (t.length) return t.length <= 2 ? t.map(n => TIBA.terrName(n)).join(' + ') : `${t.length} territórios`;
-            return 'Bahia (27 territórios)';
+            return TIBA.allLabel;
         }
 
         // ----- partes somáveis por município, conforme fonte/ano/culturas -----
@@ -6473,8 +6532,24 @@
             updateTibaCult(m, y, scope);
             updateTibaTerrTable(m, y, P);
             updateTibaMuniTable(m, y, P, scope);
+            tibaRelabel();
         }
 
+        const TIBA_ORIG = new WeakMap();
+        function tibaRelabel() {
+            const root = document.getElementById('tiba-content'), K = TIBA;
+            const R = K.kind === 'ti' ? [] : [[/Territórios de Identidade da Bahia/g, K.title], [/Territórios de Identidade/g, K.gPS], [/Território de Identidade/g, K.gS],
+                [/\bterritórios\b/g, K.gP], [/\bTerritórios\b/g, K.gP[0].toUpperCase() + K.gP.slice(1)], [/\bterritório\b/g, K.gs], [/\bTerritório\b/g, K.gS], [/municípios da Bahia/g, `municípios ${K.daReg}`]];
+            const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
+            while ((n = w.nextNode())) {
+                const o = TIBA_ORIG.get(n); let t = n.nodeValue;
+                if (o) { if (t === o.out) t = o.src; else TIBA_ORIG.delete(n); }
+                const u = R.reduce((x, [re, to]) => x.replace(re, to), t);
+                if (u !== t) TIBA_ORIG.set(n, {src: t, out: u}); else TIBA_ORIG.delete(n);
+                if (u !== n.nodeValue) n.nodeValue = u;
+            }
+            const f = document.getElementById('tibaFonteRec'); if (f) f.innerHTML = K.kind === 'ti' ? '' : `<b>${K.title}</b>: ${K.names.length.toLocaleString('pt-BR')} municípios em ${K.terr.length} estados (${K.terr.map(t => `${t.ab} ${K.byTerr[t.n].length}`).join(' · ')}) · fonte da lista: ${K.fonte}.`;
+        }
         function tibaKpi(c) {
             return `<div class="kpi" style="--c1:${c.c1};--c2:${c.c2}">
                 <div class="kpi-top"><span class="kpi-icon">${c.icon}</span><span class="kpi-label">${c.label}</span></div>
@@ -6500,7 +6575,7 @@
                     const d = tibaDelta(v, TP ? tibaVal(m, TP, p.k) : null, py);
                     cards.push({icon: st.icon, c1: st.c1, c2: st.c2, label: `${p.m} · ${y}`, val: tibaFmt(m, v, p.k), ...d,
                         foot: p.k === 'PR' ? (tibaCultMS.selected.length === 1 ? tibaCultMS.selected[0] : 'escolha uma cultura')
-                            : (filtered && b > 0 ? `${pibPct(v / b * 100, false)} da Bahia` : 'Bahia'), bar: p.k !== 'PR' && filtered && b > 0 ? v / b * 100 : null});
+                            : (filtered && b > 0 ? `${pibPct(v / b * 100, false)} ${TIBA.daReg}` : TIBA.reg), bar: p.k !== 'PR' && filtered && b > 0 ? v / b * 100 : null});
                 });
             } else {
                 const ck = tibaChartKey(m), v = tibaVal(m, T, ck), b = tibaVal(m, BA, ck);
@@ -6509,16 +6584,16 @@
                 const mun = scope.map(c => ({c, v: tibaVal(m, P[c] ? tibaSum(m, P, [c]) : null, ck)})).filter(x => x.v !== null).sort((a, b) => b.v - a.v);
                 cards.push({icon: '📊', c1: '#0b3d2e', c2: '#117a65', label: `${m.label} · ${y}`, val: tibaFmt(m, v, ck), ...d,
                     foot: ck === 'PR' && tibaCultMS.selected.length !== 1 ? 'escolha exatamente uma cultura no filtro' : tibaScopeLabel()});
-                cards.push({icon: '🗺️', c1: '#0a5fa8', c2: '#0984e3', label: m.ratio ? 'Bahia (todos os territórios)' : 'Participação na Bahia',
+                cards.push({icon: '🗺️', c1: '#0a5fa8', c2: '#0984e3', label: m.ratio ? `${TIBA.reg} (todos os ${TIBA.gP})` : `Participação ${TIBA.naReg}`,
                     val: m.ratio ? tibaFmt(m, b, ck) : (b > 0 && v !== null ? pibPct(v / b * 100, false) : '—'),
-                    foot: m.ratio ? (v !== null && b ? `seleção: ${tibaFmt(m, v, ck)}` : '') : `Bahia: ${tibaFmt(m, b, ck)}`, bar: !m.ratio && b > 0 ? v / b * 100 : null});
-                if (terr.length) cards.push({icon: '🏆', c1: '#5541c9', c2: '#6c5ce7', label: 'Território líder (Bahia)', val: `<span style="font-size:1.15rem">${terr[0].t.name}</span>`,
+                    foot: m.ratio ? (v !== null && b ? `seleção: ${tibaFmt(m, v, ck)}` : '') : `${TIBA.reg}: ${tibaFmt(m, b, ck)}`, bar: !m.ratio && b > 0 ? v / b * 100 : null});
+                if (terr.length) cards.push({icon: '🏆', c1: '#5541c9', c2: '#6c5ce7', label: `${TIBA.gS} líder (${TIBA.reg})`, val: `<span style="font-size:1.15rem">${terr[0].t.name}</span>`,
                     delta: tibaFmt(m, terr[0].v, ck), foot: `último: ${terr[terr.length - 1].t.name} (${tibaFmt(m, terr[terr.length - 1].v, ck)})`});
                 if (mun.length) cards.push({icon: '🏙️', c1: '#c9563c', c2: '#e17055', label: 'Município líder na seleção', val: `<span style="font-size:1.15rem">${mun[0].c.replace(' (BA)', '')}</span>`,
-                    delta: tibaFmt(m, mun[0].v, ck), foot: `território ${TIBA.terrLabel(TIBA.munOf[mun[0].c])}`});
+                    delta: tibaFmt(m, mun[0].v, ck), foot: `${TIBA.gs} ${TIBA.terrLabel(TIBA.munOf[mun[0].c])}`});
             }
             cards.push({icon: '📍', c1: '#b87b00', c2: '#e09a00', label: 'Abrangência', val: `${scope.length}`, delta: `de ${TIBA.names.length} municípios`,
-                foot: `${new Set(scope.map(c => TIBA.munOf[c])).size} de 27 territórios`, bar: scope.length / TIBA.names.length * 100});
+                foot: `${new Set(scope.map(c => TIBA.munOf[c])).size} de ${TIBA.terr.length} ${TIBA.gP}`, bar: scope.length / TIBA.names.length * 100});
             document.getElementById('tibaStatsGrid').innerHTML = cards.map(tibaKpi).join('');
         }
 
@@ -6527,10 +6602,11 @@
             const rows = TIBA.terr.map(t => ({t, v: tibaVal(m, tibaSum(m, P, TIBA.byTerr[t.n]), ck)})).filter(x => x.v !== null).sort((a, b) => b.v - a.v);
             const tot = rows.reduce((a, x) => a + x.v, 0);
             document.getElementById('tibaRankTitle').textContent = `🏆 ${lab} por território · ${y}`;
-            document.getElementById('tibaRankNote').textContent = (m.ratio ? 'Indicador relativo, calculado para o território como um todo. ' : 'Rótulo com a participação no total da Bahia. ') +
-                'Os 27 territórios; os filtrados aparecem em cor cheia. Clique numa barra para filtrar.';
+            document.getElementById('tibaRankNote').textContent = (m.ratio ? 'Indicador relativo, calculado para o território como um todo. ' : `Rótulo com a participação no total ${TIBA.daReg}. `) +
+                `Os ${TIBA.terr.length} ${TIBA.gP}; os filtrados aparecem em cor cheia. Clique numa barra para filtrar.`;
+            document.getElementById('tibaRankChart').parentElement.style.height = Math.max(240, TIBA.terr.length * 28 + 60) + 'px';
             const fmt = v => tibaFmt(m, v, ck);
-            const o = censusBarOpts(true, false, v => fmt(v) + (!m.ratio && tot > 0 ? ` · ${pibPct(v / tot * 100, false)} da Bahia` : ''),
+            const o = censusBarOpts(true, false, v => fmt(v) + (!m.ratio && tot > 0 ? ` · ${pibPct(v / tot * 100, false)} ${TIBA.daReg}` : ''),
                 v => !m.ratio && tot > 0 ? `${fmt(v)} · ${pibPct(v / tot * 100, false)}` : fmt(v));
             o.scales.x.ticks.callback = v => formatCompactBR(v);
             o.scales.y.ticks = {font: {size: 10}, autoSkip: false};
@@ -6538,7 +6614,7 @@
             o.layout = {padding: {right: 110}};
             o.onClick = (ev, els) => { if (!els.length) return; const t = rows[els[0].index].t; tibaToggleTerr(t.n); };
             createOrUpdateChart('tibaRankChart', {type: 'bar',
-                data: {labels: rows.map(x => `${x.t.n}. ${x.t.name}`), datasets: [{data: rows.map(x => x.v),
+                data: {labels: rows.map(x => TIBA.kind === 'ti' ? `${x.t.n}. ${x.t.name}` : `${x.t.ab} · ${x.t.name}`), datasets: [{data: rows.map(x => x.v),
                     backgroundColor: rows.map(x => tibaColor(x.t.n) + (!sel.size || sel.has(x.t.n) ? '' : '45')), borderColor: rows.map(x => !sel.size || sel.has(x.t.n) ? '#1e272e55' : 'transparent'), borderWidth: 1, borderRadius: 3, maxBarThickness: 20}]},
                 options: o});
         }
@@ -6557,28 +6633,29 @@
 
         // ----- mapa da Bahia: limites dos Territórios de Identidade -----
         let tibaMapMode = 'terr';
-        const tibaColor = n => (tibaGeo.terr[n] || {}).c || '#95a5a6';
+        const tibaColor = n => (TIBA.geo.terr[n] || {}).c || '#95a5a6';
         function buildTibaMap() {
             const svg = document.getElementById('tibaMap');
-            const [x0, y0, x1, y1] = tibaGeo.bbox, pad = 8;
+            const G = TIBA.geo, [x0, y0, x1, y1] = G.bbox, pad = 8;
             svg.setAttribute('viewBox', `${x0 - pad} ${y0 - pad} ${x1 - x0 + 2 * pad} ${y1 - y0 + 2 * pad}`);
-            TIBA.zoom = (x1 - x0 + 2 * pad) / GEO.W;
+            TIBA.zoom = (x1 - x0 + 2 * pad) / G.W;
             const z = TIBA.zoom;
             const gM = svgEl('g', {}), gB = svgEl('g', {}), gT = svgEl('g', {}), gL = svgEl('g', {});
             TIBA.mpath = {}; TIBA.bub = {};
             TIBA.names.forEach(c => {
-                const d = tibaGeo.mun[c]; if (!d) return;
+                const d = G.mun[c]; if (!d) return;
                 const e = svgEl('path', {d, class: 'ti-mun', 'data-c': c, 'stroke-width': (0.45 * z).toFixed(2)});
                 TIBA.mpath[c] = e; gM.appendChild(e);
                 const j = TIBA.cityIdx[c];
-                if (j !== undefined) { const bb = svgEl('circle', {cx: GEO.cxy[2 * j], cy: GEO.cxy[2 * j + 1], r: 0, class: 'ti-bub', 'stroke-width': (0.4 * z).toFixed(2)}); TIBA.bub[c] = bb; gB.appendChild(bb); }
+                const xy = G.cxy ? G.cxy(c) : (j !== undefined ? [GEO.cxy[2 * j], GEO.cxy[2 * j + 1]] : null);
+                if (xy) { const bb = svgEl('circle', {cx: xy[0], cy: xy[1], r: 0, class: 'ti-bub', 'stroke-width': (0.4 * z).toFixed(2)}); TIBA.bub[c] = bb; gB.appendChild(bb); }
             });
             TIBA.tpath = {}; TIBA.tlab = {};
-            Object.entries(tibaGeo.terr).forEach(([n, t]) => {
+            Object.entries(G.terr).forEach(([n, t]) => {
                 const tp = svgEl('path', {d: t.d, class: 'ti-terr', 'stroke-width': (1.5 * z).toFixed(2)}); TIBA.tpath[n] = tp;
                 gT.appendChild(tp);
-                const tx = svgEl('text', {x: t.lab[0], y: t.lab[1], class: 'ti-lab', 'font-size': (17 * z).toFixed(2), 'stroke-width': (3.2 * z).toFixed(2)});
-                tx.textContent = n; TIBA.tlab[n] = tx; gL.appendChild(tx);
+                const tx = svgEl('text', {x: t.lab[0], y: t.lab[1], class: 'ti-lab', 'font-size': (17 * z * (TIBA.kind === 'ti' ? 1 : 2.2)).toFixed(2), 'stroke-width': (3.2 * z * (TIBA.kind === 'ti' ? 1 : 2)).toFixed(2)});
+                tx.textContent = TIBA.terrAb(+n); TIBA.tlab[n] = tx; gL.appendChild(tx);
             });
             svg.append(gM, gB, gT, gL);
             gM.addEventListener('mousemove', ev => { const c = ev.target.dataset && ev.target.dataset.c; mapTip(c ? tibaTip(c) : null, ev); });
@@ -6596,7 +6673,7 @@
             if (!tibaTipData) return null;
             const {m, P, ck} = tibaTipData, v = P[c] ? tibaVal(m, tibaSum(m, P, [c]), ck) : null, sel = tibaCityMS.selected.includes(c), t = TIBA.munOf[c];
             return `<strong>${c}</strong>${sel ? '<span class="tip-sel">selecionado</span>' : ''}<br>` +
-                `<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${tibaColor(t)};margin-right:5px"></span>Território ${TIBA.terrLabel(t)}<br>` +
+                `<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${tibaColor(t)};margin-right:5px"></span>${TIBA.gS} ${TIBA.terrLabel(t)}<br>` +
                 `${tibaChartLabel(m)}: <strong>${tibaFmt(m, v, ck)}</strong><br><span class="tip-hint">clique para ${sel ? 'remover da' : 'adicionar à'} seleção</span>`;
         }
         function updateTibaMap(m, y, P, scope) {
@@ -6627,12 +6704,12 @@
             document.getElementById('tibaMapTitle').textContent = `🗺️ Territórios de Identidade · ${lab} · ${y}`;
             document.getElementById('tibaMapNote').textContent = byTerr
                 ? (selT.size ? `Território${selT.size > 1 ? 's' : ''} selecionado${selT.size > 1 ? 's' : ''} em destaque; os demais ficam neutros, sem delimitação. Limpe o filtro para ver todos. `
-                    : `Cada cor é um Território de Identidade, com o limite em traço escuro e o número no centro. `) + (m.ratio ? '' : 'Os círculos mostram o valor de cada município. ') + 'Clique num município para selecioná-lo ou na legenda para filtrar o território.'
+                    : `Cada cor é um Território de Identidade, com o limite em traço escuro e ${TIBA.kind === 'ti' ? 'o número' : 'a sigla'} no centro. `) + (m.ratio ? '' : 'Os círculos mostram o valor de cada município. ') + 'Clique num município para selecioná-lo ou na legenda para filtrar o território.'
                 : `Municípios coloridos pela posição na métrica (percentis); o traço escuro delimita ${selT.size ? 'o(s) território(s) selecionado(s)' : 'os territórios'}.`;
             const q = p => vals.length ? vals[Math.min(vals.length - 1, Math.floor(vals.length * p))] : 0;
             const stops = SEQ_STOPS.map((c, k) => `${c} ${k / (SEQ_STOPS.length - 1) * 100}%`).join(',');
             const legTerr = '<div class="ti-leg">' + TIBA.terr.map(t => `<button type="button" data-t="${t.n}" class="${selT.size && !selT.has(t.n) ? 'off' : ''}" title="Filtrar ${t.name}">` +
-                `<i style="background:${tibaColor(t.n)}"></i><span><strong>${t.n}</strong> ${t.name}</span></button>`).join('') + '</div>';
+                `<i style="background:${tibaColor(t.n)}"></i><span><strong>${t.ab}</strong> ${t.name}</span></button>`).join('') + '</div>';
             document.getElementById('tibaMapLegend').innerHTML = byTerr ? legTerr
                 : `<div class="lg-title">${lab} · escala por posição (percentis)</div><div class="lg-bar" style="background:linear-gradient(90deg,${stops})"></div>
                    <div class="lg-scale"><span>${tibaFmt(m, q(0.02), ck)}</span><span>mediana ${tibaFmt(m, q(0.5), ck)}</span><span>${tibaFmt(m, q(0.98), ck)}</span></div>
@@ -6681,13 +6758,13 @@
             document.getElementById('tibaTopTitle').textContent = `🏙️ Top 15 municípios · ${lab} · ${y}`;
             document.getElementById('tibaTopNote').textContent = `${tibaScopeLabel()}. Cor = território.` + (minBase ? ` Só municípios com pelo menos ${minBase} estabelecimentos na base do indicador.` : '');
             const col = c => tibaColor(TIBA.munOf[c]);
-            const o = censusBarOpts(true, false, (v, ctx) => `${tibaFmt(m, v, ck)} · TI ${TIBA.terrLabel(TIBA.munOf[rows[ctx.dataIndex].c])}`, v => tibaFmt(m, v, ck));
+            const o = censusBarOpts(true, false, (v, ctx) => `${tibaFmt(m, v, ck)} · ${TIBA.kind === 'ti' ? 'TI ' : ''}${TIBA.terrLabel(TIBA.munOf[rows[ctx.dataIndex].c])}`, v => tibaFmt(m, v, ck));
             o.scales.x.ticks.callback = v => formatCompactBR(v);
             o.plugins.datalabels.font = {size: 10, weight: 'bold'};
             o.layout = {padding: {right: 80}};
             o.onClick = (ev, els) => { if (els.length) tibaToggleCity(rows[els[0].index].c); };
             createOrUpdateChart('tibaTopChart', {type: 'bar',
-                data: {labels: rows.map(x => `${x.c.replace(' (BA)', '')} (TI ${TIBA.munOf[x.c]})`), datasets: [{data: rows.map(x => x.v),
+                data: {labels: rows.map(x => `${TIBA.kind === 'ti' ? x.c.replace(' (BA)', '') : x.c} (${TIBA.kind === 'ti' ? 'TI ' : ''}${TIBA.terrAb(TIBA.munOf[x.c])})`), datasets: [{data: rows.map(x => x.v),
                     backgroundColor: rows.map(x => col(x.c)), borderColor: '#1e272e55', borderWidth: 1, borderRadius: 3, maxBarThickness: 22}]},
                 options: o});
         }
@@ -6725,9 +6802,9 @@
             const shareCol = !m.ratio;
             const baV = keys.map(k => tibaVal(m, BA, k));
             document.getElementById('tibaTerrTitle').textContent = `📋 Territórios de Identidade · ${y}`;
-            document.getElementById('tibaTerrNote').textContent = 'Clique numa linha para filtrar o território. A tabela mostra os 27 territórios, independentemente do filtro.';
+            document.getElementById('tibaTerrNote').textContent = `Clique numa linha para filtrar o ${TIBA.gs}. A tabela mostra os ${TIBA.terr.length} ${TIBA.gP}, independentemente do filtro.`;
             let html = `<table class="compact"><thead><tr><th>#</th><th>Território de Identidade</th><th class="num">Municípios</th>` +
-                heads.map(h => `<th class="num">${h}</th>`).join('') + (shareCol ? `<th>Participação na Bahia${m.id === 'pam:all' ? ' (' + TIBA_PAM_ALL[tibaAllKey()].m.toLowerCase() + ')' : ''}</th>` : '') + '</tr></thead><tbody>';
+                heads.map(h => `<th class="num">${h}</th>`).join('') + (shareCol ? `<th>Participação ${TIBA.naReg}${m.id === 'pam:all' ? ' (' + TIBA_PAM_ALL[tibaAllKey()].m.toLowerCase() + ')' : ''}</th>` : '') + '</tr></thead><tbody>';
             const maxV = Math.max(...rows.map(r => r.v[si] || 0), 1e-9);
             rows.forEach((r, i) => {
                 const sh = shareCol && baV[si] > 0 && r.v[si] !== null ? r.v[si] / baV[si] * 100 : null;
@@ -6735,7 +6812,7 @@
                     r.v.map((v, k) => `<td class="num">${k === si ? '<strong>' + tibaFmt(m, v, keys[k]) + '</strong>' : tibaFmt(m, v, keys[k])}</td>`).join('') +
                     (shareCol ? `<td class="share-cell">${sh === null ? '—' : pibPct(sh, false)}<div class="share-bar"><span style="width:${(r.v[si] || 0) / maxV * 100}%;background:${tibaColor(r.t.n)}"></span></div></td>` : '') + '</tr>';
             });
-            html += `<tr style="font-weight:700;background:#f4f8f6"><td></td><td>Bahia</td><td class="num">${TIBA.names.length}</td>` +
+            html += `<tr style="font-weight:700;background:#f4f8f6"><td></td><td>${TIBA.reg}</td><td class="num">${TIBA.names.length}</td>` +
                 baV.map((v, k) => `<td class="num">${tibaFmt(m, v, keys[k])}</td>`).join('') + (shareCol ? '<td>100%</td>' : '') + '</tr>';
             const box = document.getElementById('tibaTerrTable');
             box.innerHTML = html + '</tbody></table>';
@@ -7822,8 +7899,9 @@
         let AC_Y = [2016, 2017, 2018, 2019, 2016, 2021, 2022, 2023, 2024, 2025], AC_L = 9;   // anos da série municipal (refeito em initAC conforme o tipo)
         const acZ = () => AC_Y.map(() => 0);
         const AC = {built: false, sel: {t: 'BR', k: null}, tv: 'V', cv: 'Q', mode: 'lvl', crop: {}, gr: {}, st: null};
-        const AC_TYPE = {BR: 'Brasil', R: 'Região', UF: 'Estado', TI: 'TI BA', M: 'Município', C: 'Cultura agrícola'};
-        const AC_IDS = {R: 'acSelR', UF: 'acSelUF', TI: 'acSelTI', M: 'acSelM', C: 'acSelC'};
+        const AC_TYPE = {BR: 'Brasil', R: 'Região', UF: 'Estado', TE: 'Território econômico', TI: 'TI BA', M: 'Município', C: 'Cultura agrícola'};
+        const AC_IDS = {R: 'acSelR', UF: 'acSelUF', TE: 'acSelTE', TI: 'acSelTI', M: 'acSelM', C: 'acSelC'};
+        const AC_TE = {semi: 'Semiárido', mato: 'Matopiba'};
         const AC_REGS = ['Norte', 'Nordeste', 'Centro-Oeste', 'Sudeste', 'Sul'];
         const AC_CV = {Q: 'Quantidade produzida', A: 'Área colhida', V: 'Valor da produção', P: 'Produtividade'};
         const acOk = v => v !== null && v !== undefined && isFinite(v);
@@ -7891,6 +7969,7 @@
             AC_Y = [...cc.anos].sort((x, y) => x - y); AC_L = AC_Y.length - 1;
             AC.N = N;
             AC.uf = cc.cidades.map(ufOf); AC.reg = AC.uf.map(u => UF_REGION[u] || ''); AC.ti = cc.cidades.map(c => MOB_TI[c] || 0);
+            AC.te = {}; AC.teN = {}; Object.keys(AC_TE).forEach(k => { const S = new Set(TIBA_REC[k]); AC.teN[k] = S; AC.te[k] = Uint8Array.from(cc.cidades, c => S.has(c) ? 1 : 0); });
             AC.pos = {}; cc.cidades.forEach((c, i) => { AC.pos[c] = i; });
             AC.ll = []; for (let i = 0; i < N; i++) AC.ll.push(mobLonLat(GEO.cxy[2 * i], GEO.cxy[2 * i + 1]));
             AC.cafe = cc.culturas.indexOf('Café (em grão) Total');
@@ -7940,6 +8019,7 @@
             document.getElementById('acSelR').innerHTML = '<option value="">— Todas —</option>' + AC_REGS.map(r => `<option value="${r}">${r}</option>`).join('');
             const ufs = Object.keys(UF_NAME).sort((a, b) => UF_NAME[a].localeCompare(UF_NAME[b], 'pt-BR'));
             document.getElementById('acSelUF').innerHTML = '<option value="">— Todos —</option>' + ufs.map(u => `<option value="${u}">${UF_NAME[u]} (${u})</option>`).join('');
+            document.getElementById('acSelTE').innerHTML = '<option value="">— Todos —</option>' + Object.entries(AC_TE).map(([k, n]) => `<option value="${k}">${n} (${TIBA_REC[k].length.toLocaleString('pt-BR')} municípios)</option>`).join('');
             document.getElementById('acSelTI').innerHTML = '<option value="">— Todos —</option>' + tibaTI.t.map(([n, nome]) => `<option value="${n}">${String(n).padStart(2, '0')} · ${nome}</option>`).join('');
             document.getElementById('acCityList').innerHTML = cc.cidades.slice().sort((a, b) => a.localeCompare(b, 'pt-BR')).map(c => `<option value="${c.replace(/"/g, '&quot;')}">`).join('');
             Object.entries(AC_IDS).forEach(([t, id]) => {
@@ -8006,15 +8086,15 @@
 
         function acMask(t, k) {
             const N = AC.N, m = new Uint8Array(N);
-            for (let i = 0; i < N; i++) m[i] = t === 'BR' || t === 'C' ? 1 : t === 'R' ? +(AC.reg[i] === k) : t === 'UF' ? +(AC.uf[i] === k) : t === 'TI' ? +(AC.ti[i] === k) : +(i === k);
+            for (let i = 0; i < N; i++) m[i] = t === 'BR' || t === 'C' ? 1 : t === 'R' ? +(AC.reg[i] === k) : t === 'UF' ? +(AC.uf[i] === k) : t === 'TI' ? +(AC.ti[i] === k) : t === 'TE' ? AC.te[k][i] : +(i === k);
             return m;
         }
         function acLabel(t, k) {
-            return t === 'BR' ? 'Brasil' : t === 'R' ? 'Região ' + k : t === 'UF' ? `${UF_NAME[k]} (${k})` : t === 'TI' ? `TI ${MOB_TI_NOME[k]} (BA)` : t === 'M' ? PMUN.cidades[k] : k.replace(/\*$/, '');
+            return t === 'BR' ? 'Brasil' : t === 'R' ? 'Região ' + k : t === 'UF' ? `${UF_NAME[k]} (${k})` : t === 'TI' ? `TI ${MOB_TI_NOME[k]} (BA)` : t === 'TE' ? AC_TE[k] : t === 'M' ? PMUN.cidades[k] : k.replace(/\*$/, '');
         }
         function acMemberName(t, k, name) {
             const u = ufOf(name);
-            return t === 'BR' || t === 'C' ? true : t === 'R' ? UF_REGION[u] === k : t === 'UF' ? u === k : t === 'TI' ? MOB_TI[name] === k : false;
+            return t === 'BR' || t === 'C' ? true : t === 'R' ? UF_REGION[u] === k : t === 'UF' ? u === k : t === 'TI' ? MOB_TI[name] === k : t === 'TE' ? AC.teN[k].has(name) : false;
         }
         // somas por cultura (A, Q, V × 6 anos) dentro de uma máscara de municípios
         function acSums(mask) {
@@ -8211,7 +8291,7 @@
             // Cempre (empresas) e Radar (preços)
             const idxU = []; for (let i = 0; i < AC.N; i++) if (mask[i]) idxU.push(i);
             const popU = P.Y[AC.yp][1], CE = ixCempre(t, k, idxU, popU), CEB = ixCempre('BR', null, [], AC.pibBR.Y[AC.yp][1]);
-            const ufsU = isBR ? null : new Set(t === 'R' ? Object.keys(UF_NAME).filter(u => UF_REGION[u] === k) : t === 'UF' ? [k] : t === 'TI' ? ['BA'] : [AC.uf[k]]);
+            const ufsU = isBR ? null : new Set(t === 'R' ? Object.keys(UF_NAME).filter(u => UF_REGION[u] === k) : t === 'UF' ? [k] : t === 'TI' ? ['BA'] : t === 'TE' ? [...new Set(TIBA_REC[k].map(ufOf))] : [AC.uf[k]]);
             const mk = act.filter(r => IX_RC[cc.culturas[r.cu]] && r.sh1 >= (isBR ? 0.5 : 1)).slice(0, 4).map(r => ({r, M: ixMarket(cc.culturas[r.cu], ufsU)})).filter(x => x.M);
             cards.push({icon: '🏢', label: 'Emprego formal · Cempre 2024', val: CE.tot[1] ? formatCompactBR(CE.tot[1], 2) : '—', c1: '#0a3d62', c2: '#00a3a3',
                 foot: `${acNum(CE.poh, 0)} por mil hab. (Brasil ${acNum(CEB.poh, 0)}) · salário médio R$ ${acInt(CE.smr)}`});
@@ -8281,7 +8361,7 @@
             if (!isBR && acOk(CI.ot) && CI.ot < CB.ot * 0.8) al.push({c: 'warn', t: `<b>Lacuna de assistência técnica</b>: só ${acShare(CI.ot)} dos estabelecimentos recebiam orientação (Brasil ${acShare(CB.ot)}) — prioridade para ATER e transferência de tecnologia.`});
             if (!isBR && acOk(CI.af) && CI.af > CB.af + 8) al.push({c: 'opp', t: `<b>Agricultura familiar predominante</b> (${acShare(CI.af)}): políticas como Pronaf, PAA, PNAE e ATER pública têm alto poder de alavancagem aqui.`});
             if (!isBR && acOk(CI.i55) && CI.i55 > CB.i55 + 4) al.push({c: 'warn', t: `<b>Envelhecimento</b> dos dirigentes (${acShare(CI.i55)} com 55 anos ou mais): risco de sucessão rural e de menor adoção de inovações.`});
-            const semi = isM ? AC.reg[k] === 'Nordeste' : t === 'TI' || (t === 'UF' && UF_REGION[k] === 'Nordeste') || (t === 'R' && k === 'Nordeste');
+            const semi = isM ? AC.reg[k] === 'Nordeste' : (t === 'TE' && k === 'semi') || t === 'TI' || (t === 'UF' && UF_REGION[k] === 'Nordeste') || (t === 'R' && k === 'Nordeste');
             if (semi && acOk(CI.irr) && CI.irr < 10) al.push({c: 'warn', t: `<b>Risco hídrico</b>: apenas ${acShare(CI.irr)} dos estabelecimentos irrigam, num território sujeito à irregularidade de chuvas do Nordeste.`});
             if (!isBR && acOk(PI.agro) && PI.agro > PB.agro * 2) al.push({c: 'warn', t: `<b>Dependência econômica do agro</b> (${acShare(PI.agro)} do VAB): choques na safra afetam emprego, arrecadação e comércio local.`});
             if (!isBR && gV < gVB - 10) al.push({c: 'warn', t: `<b>Crescimento abaixo do país</b>: ${acPct(gV)} contra ${acPct(gVB)} — em termos relativos, a agricultura do recorte perdeu peso no Brasil.`});
@@ -8788,7 +8868,8 @@
             }
             const z = vb[2] / GEO.W; svg.setAttribute('viewBox', vb.join(' '));
             const selUF = st.t === 'UF' ? st.k : st.t === 'TI' ? 'BA' : st.isM ? AC.uf[st.k] : null, selReg = st.t === 'R' ? st.k : null;
-            svg.querySelectorAll('.cm-state').forEach(p => p.classList.toggle('hl', selUF ? p.dataset.uf === selUF : selReg ? UF_REGION[p.dataset.uf] === selReg : false));
+            const teU = st.t === 'TE' ? new Set(TIBA_REC[st.k].map(ufOf)) : null;
+            svg.querySelectorAll('.cm-state').forEach(p => p.classList.toggle('hl', teU ? teU.has(p.dataset.uf) : selUF ? p.dataset.uf === selUF : selReg ? UF_REGION[p.dataset.uf] === selReg : false));
             const gTer = document.getElementById('acTerr'); gTer.innerHTML = '';
             if (selUF === 'BA' && typeof tibaGeo !== 'undefined') Object.entries(tibaGeo.terr).forEach(([n, o]) => {
                 const on = st.t === 'TI' && +n === st.k;
@@ -11618,7 +11699,7 @@
                 if (t === 'R') Object.keys(IX.extra).filter(u => UF_REGION[u] === k).forEach(u => IX.extra[u].forEach(add));
                 if (!tot) tot = [s[0], s[1], s[2], s[3], s[4], null, s[3] > 0 ? s[4] * 1000 / s[3] / 13 : null];
                 if (t === 'R') emp = e;   // soma das UFs: uma empresa presente em vários municípios conta mais de uma vez
-                if (t === 'TI' || t === 'M') emp = e;
+                if (t === 'TI' || t === 'TE' || t === 'M') emp = e;
             }
             if (t === 'M') { const c = IX.ce[idx[0]], d = c >= 0 ? C.mdet[C.mun.n[c]] : null; if (d && d.sec) { sec = d.sec; div = d.div; det = true; } }
             const A = sec && sec.A ? sec.A : null;
@@ -12321,9 +12402,11 @@
                 if (!isBR && acOk(X.xg) && acOk(B.xg) && X.xg < B.xg - 3) al.push({c: 'warn', t: `<b>Perda de espaço no comércio exterior</b>: exportações ${acPct(X.xg)} a.a. desde 2016, contra ${acPct(B.xg)} no Brasil.`});
                 if (!isBR && acOk(X.agroSal) && X.agroSal < 0) al.push({c: 'warn', t: `<b>Agro deficitário no comércio exterior</b> (${cxUS(X.agroSal)}): o recorte importa mais produtos do agro do que exporta — avaliar substituição competitiva de importações.`});
             } else {
-                const uf = t === 'M' ? AC.uf[k] : 'BA', mi = IXC.muf.map((u, i) => i).filter(i => IXC.muf[i] === uf), ufE = mi.reduce((s, i) => s + C.mun.e[i][y1], 0);
+                const teU = t === 'TE' ? [...new Set(idx.map(i => AC.uf[i]))] : null;
+                const uf = t === 'M' ? AC.uf[k] : teU ? teU.map(u => [u, idx.filter(i => AC.uf[i] === u).length]).sort((a, b) => b[1] - a[1])[0][0] : 'BA';
+                const mi = IXC.muf.map((u, i) => i).filter(i => teU ? teU.includes(IXC.muf[i]) : IXC.muf[i] === uf), ufE = mi.reduce((s, i) => s + C.mun.e[i][y1], 0);
                 const UF = ixcLite('UF', uf, [], null);
-                items.push(`Pelo domicílio fiscal das empresas, ${t === 'M' ? 'o município' : 'o território'} exportou <b>${cxUS(X.e1)}</b> em ${ano} (${acShareA(ufE ? X.e1 / ufE * 100 : null)} do total registrado pelos municípios do estado, ${uf}) e importou ${cxUS(X.i1)}; saldo de <b>${cxUS(X.sal)}</b>${per}.`);
+                items.push(`Pelo domicílio fiscal das empresas, ${t === 'M' ? 'o município' : 'o território'} exportou <b>${cxUS(X.e1)}</b> em ${ano} (${acShareA(ufE ? X.e1 / ufE * 100 : null)} do total registrado pelos municípios ${teU ? 'dos estados que o compõem, ' + teU.join(', ') : 'do estado, ' + uf}) e importou ${cxUS(X.i1)}; saldo de <b>${cxUS(X.sal)}</b>${per}.`);
                 if (X.e1 > 0 || X.e0 > 0) items.push(`Dinâmica: exportações ${acPct(X.g1)} sobre ${ano - 1} e ${acOk(X.xg) ? acPct(X.xg) + ' ao ano' : 'sem base comparável'} desde 2016 (${UF_NAME[uf]}: ${acPct(UF.xg)} a.a.; Brasil ${acPct(B.xg)} a.a.).`);
                 if (t === 'M') { const rk = mi.slice().sort((a, b) => C.mun.e[b][y1] - C.mun.e[a][y1]), m = IXC.a2m[k];
                     if (m >= 0 && X.e1 > 0) items.push(`Posição: <b>${rk.indexOf(m) + 1}º</b> exportador entre os ${rk.filter(i => C.mun.e[i][y1] > 0).length} municípios do estado (${uf}) com exportação registrada.`);
@@ -12456,10 +12539,10 @@
                     {type: 'line', label: `${UF_NAME[X.ctxUF]} (2016 = 100)`, data: UE.map(v => UE[0] ? v / UE[0] * 100 : null), borderColor: '#95a5a6', borderDash: [5, 4], borderWidth: 1.6, pointRadius: 0, yAxisID: 'y2'}]}, options: o});
                 const uf = X.ctxUF, mi = IXC.muf.map((u, i) => i).filter(i => IXC.muf[i] === uf).map(i => ({i, v: C.mun.e[i][y1]})).filter(x => x.v > 0).sort((a, b) => b.v - a.v);
                 const own = new Set((X.t === 'M' ? [X.k] : (X.ml || []).map(x => x.i)).map(i => IXC.a2m[i]));
-                const li = X.t === 'TI' && X.ml && X.ml.length ? X.ml.slice(0, 15).map(x => ({i: x.m, v: x.v})) : mi.slice(0, 15);
+                const li = (X.t === 'TI' || X.t === 'TE') && X.ml && X.ml.length ? X.ml.slice(0, 15).map(x => ({i: x.m, v: x.v})) : mi.slice(0, 15);
                 if (X.t === 'M' && IXC.a2m[X.k] >= 0 && !li.some(x => x.i === IXC.a2m[X.k]) && X.e1 > 0) li.push({i: IXC.a2m[X.k], v: X.e1});
-                document.getElementById('acT15').textContent = X.t === 'TI' ? `🏙️ Municípios exportadores do território · ${ano}` : `🏙️ Maiores municípios exportadores de ${UF_NAME[uf]} · ${ano}`;
-                document.getElementById('acN15').textContent = X.t === 'TI' ? 'Exportação por domicílio fiscal da empresa.' : 'Exportação por domicílio fiscal; em destaque, o município analisado.';
+                document.getElementById('acT15').textContent = (X.t === 'TI' || X.t === 'TE') ? `🏙️ Municípios exportadores do território · ${ano}` : `🏙️ Maiores municípios exportadores de ${UF_NAME[uf]} · ${ano}`;
+                document.getElementById('acN15').textContent = (X.t === 'TI' || X.t === 'TE') ? 'Exportação por domicílio fiscal da empresa.' : 'Exportação por domicílio fiscal; em destaque, o município analisado.';
                 acChart('acC15', {type: 'bar', data: {labels: li.map(x => C.mun.n[x.i]), datasets: [{label: 'Exportação', data: li.map(x => x.v), backgroundColor: li.map(x => own.has(x.i) && X.t === 'M' ? '#f0a500' : '#0a6fb8'), borderRadius: 3}]}, options: acOpts({h: true, fmt: cxUS, axis: ax})});
             }
             IXC.acX = X; IXC.acKind = kind; ixcAcWorld();
