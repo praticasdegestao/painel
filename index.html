@@ -2422,6 +2422,8 @@
                                 <option value="TI">Dois Territórios de Identidade (BA)</option>
                                 <option value="UF" selected>Dois estados</option>
                                 <option value="R">Duas regiões</option>
+                                <option value="SEMI">Semiárido · dois estados (parte no Semiárido)</option>
+                                <option value="MATO">Matopiba · dois estados (parte no Matopiba)</option>
                             </select></div>
                         <div class="filter-group cp-a"><label for="cpA">🔵 Local A</label><div id="cpABox"></div></div>
                         <button type="button" class="map-btn cp-swap" id="cpSwap" title="Inverter A e B">⇄</button>
@@ -8955,8 +8957,9 @@
         const CP = {built: false, type: 'UF', a: 'BA', b: 'PE', units: {}, peers: {}, mode: 'lvl', br: {}, crops: null, cropOn: false, cropSel: [], kc: null, arr: {}, gr: {}};
         const cpKey = () => CP.crops ? CP.crops.join(',') : 'all';
         const CP_C = {A: '#0a6fb8', B: '#e8590c'};
-        const CP_PEER = {M: 'municípios', TI: 'Territórios de Identidade da Bahia', UF: 'estados', R: 'regiões'};
-        const CP_DEF = {M: [String(5564), String(5564)], TI: ['1', '4'], UF: ['BA', 'PE'], R: ['Nordeste', 'Sul']};
+        const CP_PEER = {M: 'municípios', TI: 'Territórios de Identidade da Bahia', UF: 'estados', R: 'regiões', SEMI: 'estados do Semiárido (parte de cada estado no recorte)', MATO: 'estados do Matopiba (parte de cada estado no recorte)'};
+        const CP_TE = {SEMI: 'semi', MATO: 'mato'};
+        const CP_DEF = {M: [String(5564), String(5564)], TI: ['1', '4'], UF: ['BA', 'PE'], R: ['Nordeste', 'Sul'], SEMI: ['BA', 'PE'], MATO: ['MA', 'TO']};
         // Inteligência Territorial Estratégica (Embrapa Territorial): cinco quadros temáticos
         const CP_DIM = {
             N: {n: 'Quadro natural', ic: '🌿', c: '#2e8b57', d: 'Condições naturais que impõem restrições e oportunidades: bioma, Semiárido, Amazônia Legal e exposição a choques climáticos (volatilidade do valor da produção).'},
@@ -9085,7 +9088,11 @@
             if (CP.units[type]) return CP.units[type];
             const cc = PMUN; let u;
             if (type === 'M') u = cc.cidades.map((c, i) => ({key: String(i), label: c, idx: [i]}));
-            else {
+            else if (CP_TE[type]) {   // Semiárido / Matopiba: a parte de cada estado dentro do recorte
+                const te = AC.te[CP_TE[type]], g = {};
+                for (let i = 0; i < AC.N; i++) if (te[i]) (g[AC.uf[i]] = g[AC.uf[i]] || []).push(i);
+                u = Object.keys(g).map(k => ({key: k, label: `${UF_NAME[k]} (${AC_TE[CP_TE[type]]})`, idx: g[k]})).sort((a, b) => a.label.localeCompare(b.label, 'pt-BR'));
+            } else {
                 const g = {};
                 for (let i = 0; i < AC.N; i++) { const k = type === 'UF' ? AC.uf[i] : type === 'R' ? AC.reg[i] : AC.ti[i]; if (!k) continue; (g[k] = g[k] || []).push(i); }
                 u = Object.keys(g).map(k => ({key: String(k), label: type === 'UF' ? UF_NAME[k] : type === 'R' ? k : `${String(k).padStart(2, '0')} · ${MOB_TI_NOME[k]}`, idx: g[k]}));
