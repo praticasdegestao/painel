@@ -783,6 +783,7 @@
         .cp-lab { font-weight: 800; paint-order: stroke; stroke: rgba(255,255,255,.95); pointer-events: none; }
         .cp-link { stroke: #1e272e; stroke-dasharray: 6 4; fill: none; }
         @media print { .cp-swap { display: none !important; } .cp-rec, .cp-dim, .cp-dc { break-inside: avoid; } }
+        .cp-xbar { margin-top: 10px; border-color: #b8d8c8; background: #f7fbf9; } .cp-xsw { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; flex: 1 1 420px; }
         .cp-cropbar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 16px; padding: 12px 14px; background: #fff; border: 1.5px dashed #c9d3d8; border-radius: 12px; }
         .cp-cropbox { flex: 1 1 360px; min-width: 280px; }
         .cp-cropbox .ms { position: relative; }
@@ -2117,10 +2118,11 @@
                 </div>
                 </div>
 
-                <div class="ac-block"><span>7</span>Análise geoespacial · rodovias e biomas</div>
+                <div class="ac-block"><span>7</span>Análise geoespacial · rodovias, biomas e clima</div>
                 <div class="charts-section">
-                    <div class="chart-card" style="--accent:#e53935"><div class="chart-title" id="acT14g"></div><div class="chart-note" id="acN14g"></div><div class="chart-container tall"><canvas id="acC14g"></canvas></div></div>
+                    <div class="chart-card" style="--accent:#e53935;grid-column:1 / -1"><div class="chart-title" id="acT14g"></div><div class="chart-note" id="acN14g"></div><div class="chart-container"><canvas id="acC14g"></canvas></div></div>
                     <div class="chart-card" style="--accent:#2e7d32"><div class="chart-title" id="acT15g"></div><div class="chart-note" id="acN15g"></div><div class="chart-container tall"><canvas id="acC15g"></canvas></div></div>
+                    <div class="chart-card" style="--accent:#1565c0"><div class="chart-title" id="acT16g"></div><div class="chart-note" id="acN16g"></div><div class="mode-toggle esp-blv" id="acClLv" style="margin:0 0 8px"><button type="button" data-k="clz" class="active">Zona climática</button><button type="button" data-k="clu">Umidade</button><button type="button" data-k="clt">Temperatura</button></div><div class="chart-container tall"><canvas id="acC16g"></canvas></div></div>
                 </div>
 
                 <div id="acOiBlock">
@@ -2426,6 +2428,12 @@
                         </div>
                         <div class="cp-cropst" id="cpCropStatus"></div>
                     </div>
+                    <div class="cp-cropbar cp-xbar" data-noana>
+                        <div class="cp-xsw" id="cpXSw_agri"><label class="switch" title="Comparar também culturas agrícolas (PAM), independente do tipo de produção escolhido"><input type="checkbox" id="cpXOn_agri"><span class="switch-track"><span class="switch-thumb"></span></span><span class="switch-text">🌾 Comparar culturas agrícolas</span></label>
+                            <div id="cpXBox_agri" class="cp-cropbox" style="display:none"><div class="ms" id="cpXMs_agri"></div></div><span class="cp-cropst" id="cpXSt_agri"></span></div>
+                        <div class="cp-xsw" id="cpXSw_pec"><label class="switch" title="Comparar também rebanhos (PPM), independente do tipo de produção escolhido"><input type="checkbox" id="cpXOn_pec"><span class="switch-track"><span class="switch-thumb"></span></span><span class="switch-text">🐄 Comparar rebanhos</span></label>
+                            <div id="cpXBox_pec" class="cp-cropbox" style="display:none"><div class="ms" id="cpXMs_pec"></div></div><span class="cp-cropst" id="cpXSt_pec"></span></div>
+                    </div>
                     <div class="ac-active"><span id="cpActive"></span></div>
                 </div>
 
@@ -2453,6 +2461,16 @@
                         <div class="chart-card" style="--accent:#0f7c86"><div class="chart-title">🧭 Participação na produção nacional · 2025</div><div class="chart-note">% da quantidade produzida no Brasil em cada cultura selecionada.</div><div class="chart-container tall"><canvas id="cpK6"></canvas></div></div>
                     </div>
                     <div class="table-section summary"><div class="table-title">📋 Comparação por cultura e variável</div><div class="chart-note">Para cada cultura: área colhida, quantidade, rendimento e valor em 2025, variações 2016–2025 e leitura crítica (decomposição do crescimento em área e rendimento, em log-pontos, e preço implícito).</div><div id="cpKTable" class="ac-tbl-wrap cp-tbl"></div></div>
+                </div>
+
+                <div id="cpXBlock" data-noana style="display:none">
+                    <div class="ac-block"><span>➕</span>Comparação adicional · culturas agrícolas e rebanhos</div>
+                    <div id="cpXB_agri" style="display:none"><div style="padding:4px 8px 12px"><div class="table-title" id="cpXT_agri"></div><div class="chart-note" id="cpXN_agri"></div></div>
+                        <div class="charts-section"><div class="chart-card" style="--accent:#117a65;grid-column:1 / -1"><div class="chart-title" id="cpXCT_agri"></div><div class="chart-container" style="height:300px"><canvas id="cpXC_agri"></canvas></div></div></div>
+                        <div class="table-section summary"><div class="ac-tbl-wrap" id="cpXTb_agri"></div></div></div>
+                    <div id="cpXB_pec" style="display:none"><div style="padding:4px 8px 12px"><div class="table-title" id="cpXT_pec"></div><div class="chart-note" id="cpXN_pec"></div></div>
+                        <div class="charts-section"><div class="chart-card" style="--accent:#8a4b2a;grid-column:1 / -1"><div class="chart-title" id="cpXCT_pec"></div><div class="chart-container" style="height:300px"><canvas id="cpXC_pec"></canvas></div></div></div>
+                        <div class="table-section summary"><div class="ac-tbl-wrap" id="cpXTb_pec"></div></div></div>
                 </div>
 
                 <div class="ac-block"><span>2</span>Inteligência Territorial Estratégica (ITE) · cinco quadros</div>
@@ -6897,6 +6915,7 @@
             if (ANA_TYPE === 'pec') R.push([/valor da produção agrícola/g, 'efetivo dos rebanhos'], [/Valor da produção agrícola/g, 'Efetivo dos rebanhos'],
                 [/valor da produção/g, 'efetivo dos rebanhos'], [/Valor da produção/g, 'Efetivo dos rebanhos'], [/\bValor (\d{4})/g, 'Efetivo $1'],
                 [/\bdo valor\b/g, 'do efetivo'], [/\bno valor\b/g, 'no efetivo'], [/\bo valor\b/g, 'o efetivo'], [/\bvalor\b/g, 'efetivo'], [/\bValor\b/g, 'Efetivo']);
+            R.push([/cultura\(s\) agrícola\(s\)/g, `${it}(s)`], [/\btodas as culturas\b/g, P.todos.toLowerCase()]);
             R.push([/produção agrícola/g, `produção da ${nome}`], [/\bPAM\b/g, src],
                 [/\bCultura agrícola\b/g, It], [/\bcultura agrícola\b/g, it], [/\bculturas agrícolas\b/g, its],
                 [/\bdas culturas\b/g, `dos ${its}`], [/\bnas culturas\b/g, `nos ${its}`], [/\bpelas culturas\b/g, `pelos ${its}`], [/\bAs culturas\b/g, `Os ${its}`], [/\bas culturas\b/g, `os ${its}`],
@@ -6910,7 +6929,7 @@
         function anaHideArea(root) {
             root.querySelectorAll('[data-anahide]').forEach(e => { e.style.display = ''; e.removeAttribute('data-anahide'); });
             if (anaHas('Área Colhida')) return;
-            const hide = e => { if (e && e.style.display !== 'none') { e.style.display = 'none'; e.setAttribute('data-anahide', '1'); } };
+            const hide = e => { if (e && !e.closest('[data-noana]') && e.style.display !== 'none') { e.style.display = 'none'; e.setAttribute('data-anahide', '1'); } };
             root.querySelectorAll('.chart-title').forEach(t => { if (/rodutividade|área × |Área × /.test(t.textContent)) hide(t.closest('.chart-card')); });
             root.querySelectorAll('tr').forEach(r => { const c = r.firstElementChild; if (c && /^(Variação da )?[Áá]rea colhida/.test(c.textContent.trim())) hide(r); });
             root.querySelectorAll('.ite-chip').forEach(c => { if (/^Área colhida/.test(c.textContent.trim())) hide(c); });
@@ -6922,7 +6941,7 @@
             const R = anaRules();
             const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
             while ((n = w.nextNode())) {
-                if (n.parentElement && n.parentElement.closest('.ana-type-wrap')) continue;
+                if (n.parentElement && n.parentElement.closest('.ana-type-wrap, [data-noana]')) continue;
                 const o = ANA_ORIG.get(n); let t = n.nodeValue;
                 if (o) { if (t === o.out) t = o.src; else ANA_ORIG.delete(n); }
                 if (!R.length || !/ultura|alor|PAM|agrícola/.test(t)) { if (t !== n.nodeValue) n.nodeValue = t; ANA_ORIG.delete(n); continue; }
@@ -9330,6 +9349,7 @@
             cpRecs(t, A, B, LA, LB, gaps);
             cpMarket(ua, ub, LA, LB, A, B);
             if (cropMode) cpCropSection(ua, ub, LA, LB); 
+            try { cpxRender(ua, ub, LA, LB); } catch (e) { console.warn('cpx', e); }
             cpMap();
             acSet('cpMethod', `<b>Notas de método.</b> Indicadores calculados a partir da PAM (2016–2025), do Censo Agropecuário 2017 e do PIB dos Municípios (VAB setorial até ${PIB.lastVab}; PIB e população até ${PIB.anos[AC.yp]}), somando os municípios de cada local. Percentis comparam o local com todos os ${CP_PEER[t]} (para regiões, só existem 5 pares, então a escala é grosseira).
                 <b>Inteligência Territorial Estratégica (ITE)</b>, conceito da Embrapa Territorial (Sistemas de Inteligência Territorial Estratégica — SITE; Magalhães et al., 2021; Daltio et al., 2025, RA'EGA), que integra dados espaciais, temporais e multitemáticos em cinco quadros. Proxies usados: <i>natural</i> = área no Semiárido (delimitação 2022), volatilidade do valor da produção, bioma, domínio e região natural (IBGE 2025, 1:250.000), densidade de drenagem e proximidade de rios principais (BHO/ANA) e Amazônia Legal; <i>agrário</i> = valor por estabelecimento, agricultura familiar, densidade de estabelecimentos e áreas legalmente atribuídas (Terras Indígenas Funai 2025 e Unidades de Conservação CNUC/MMA 2025, por interseção com a malha municipal IBGE 2022, via geobr/Ipea); <i>agrícola</i> = PAM (produtividade relativa, valor/ha, crescimento, shift-share, HHI); <i>infraestrutura</i> = irrigação e energia (Censo 2017), distância em linha reta ao porto exportador mais próximo e à capital (ponderada pela produção), densidade de rodovias federais pavimentadas e parcela da produção a até 25 km delas (SNV/DNIT), orientação técnica, cooperativas/integradoras e empresas atuantes (Cempre); <i>socioeconômico</i> = PIB per capita e crescimento, emprego e salário formais (Cempre), indústria e serviços no VAB, exportações (Comex Stat) e idade/gênero dos dirigentes. Cada quadro recebe a média dos percentis dos indicadores avaliativos; os descritivos ficam como contexto. Lacunas em relação a um SITE completo: solos, relevo, clima (precipitação, temperatura), CAR/vegetação nativa, estrutura fundiária por classe de área, conectividade e IDH não estão nas bases deste painel.
@@ -9572,6 +9592,106 @@
             acSet('cpKTable', h + '</tbody></table>');
         }
 
+        // ================= COMPARATIVO · CULTURAS AGRÍCOLAS E REBANHOS JUNTOS =================
+        // além da chave do tipo de produção escolhido, o comparativo oferece as chaves "Comparar culturas agrícolas" e "Comparar rebanhos",
+        // que leem a PAM e a PPM diretamente (independentes do seletor "Tipo de produção")
+        const CPX_T = {
+            agri: {sw: '🌾 Comparar culturas agrícolas', ms: 'Escolha uma ou mais culturas', every: 'Todas as culturas listadas', busca: 'Buscar cultura', tit: '🌾 Culturas agrícolas selecionadas', src: 'PAM/IBGE', cor: '#117a65'},
+            pec: {sw: '🐄 Comparar rebanhos', ms: 'Escolha um ou mais rebanhos', every: 'Todos os rebanhos listados', busca: 'Buscar rebanho', tit: '🐄 Rebanhos selecionados', src: 'PPM/IBGE, efetivo em 31/12', cor: '#8a4b2a'}
+        };
+        CP.x = {agri: {on: false, sel: [], ms: null}, pec: {on: false, sel: [], ms: null}};
+        const CPX_C = {};
+        function cpxData(t) {
+            if (CPX_C[t]) return CPX_C[t];
+            const P = PCOMP[t]; if (!P) return null;
+            const anos = [...P.anos].sort((a, b) => a - b), mi = {};
+            [['A', 'Área Colhida'], ['Q', 'Quantidade Produzida'], ['V', 'Valor da Produção'], ['E', 'Efetivo dos Rebanhos']].forEach(([k, n]) => { const i = P.metricas.indexOf(n); if (i >= 0) mi[i] = k; });
+            const byCu = {}; P.groups.forEach(g => { if (mi[g[2]]) (byCu[g[1]] = byCu[g[1]] || []).push(g); });
+            const skip = new Set(t === 'agri' ? ['Café (em grão) Total'] : []);
+            return (CPX_C[t] = {P, anos, mi, byCu, skip, ser: {}});
+        }
+        // série anual de um item, somando os municípios do recorte (mask) ou o Brasil (mask nulo)
+        function cpxSeries(t, cu, mask, key) {
+            const D = cpxData(t), ck = key ? key + '|' + cu : null; if (ck && D.ser[ck]) return D.ser[ck];
+            const ny = D.anos.length, o = {A: new Float64Array(ny), Q: new Float64Array(ny), V: new Float64Array(ny), E: new Float64Array(ny)};
+            (D.byCu[cu] || []).forEach(([y, c, m, ds, vs]) => { const k = D.mi[m], yi = D.anos.indexOf(D.P.anos[y]); let idx = 0;
+                for (let j = 0; j < ds.length; j++) { idx += ds[j]; if (!mask || mask[idx]) o[k][yi] += +vs[j] || 0; } });
+            if (ck) D.ser[ck] = o; return o;
+        }
+        const cpxLabel = n => n.replace(/\*$/, '');
+        function cpxInit() {
+            Object.keys(CPX_T).forEach(t => {
+                const X = CP.x[t], el = document.getElementById('cpXMs_' + t); if (!el || X.ms) return;
+                X.ms = new MultiSelect(el, {allLabel: CPX_T[t].ms, everyLabel: CPX_T[t].every, noneLabel: 'Limpar', search: CPX_T[t].busca,
+                    onChange: () => { clearTimeout(X.tm); X.tm = setTimeout(() => { X.sel = X.ms.selected.slice(); cpRender(); }, 250); },
+                    color: o => { const p = X.pres && X.pres[o]; return p === 3 ? '#117a65' : p === 1 ? CP_C.A : p === 2 ? CP_C.B : '#b2bec3'; }});
+                document.getElementById('cpXOn_' + t).addEventListener('change', e => { X.on = e.target.checked; document.getElementById('cpXBox_' + t).style.display = X.on ? '' : 'none'; X.auto = X.on && !X.sel.length; cpRender(); });
+            });
+        }
+        function cpxRender(ua, ub, LA, LB) {
+            cpxInit();
+            const N = PCOMP.agri.cidades.length, mA = new Uint8Array(N), mB = new Uint8Array(N); ua.idx.forEach(i => { mA[i] = 1; }); ub.idx.forEach(i => { mB[i] = 1; });
+            const kA = ua.idx.join(','), kB = ub.idx.join(',');
+            let any = false;
+            Object.keys(CPX_T).forEach(t => {
+                const X = CP.x[t], D = cpxData(t), sw = document.getElementById('cpXSw_' + t), blk = document.getElementById('cpXB_' + t);
+                // a chave do tipo já escolhido em "Tipo de produção" é a principal; esta some para não duplicar
+                const dup = t === ANA_TYPE; sw.style.display = dup || !D ? 'none' : ''; 
+                if (dup || !D) { blk.style.display = 'none'; return; }
+                // itens presentes em A e/ou B (pelo valor ou efetivo do último ano), maiores primeiro
+                const ny = D.anos.length, mk = t === 'pec' ? 'E' : 'V', L = [];
+                D.P.culturas.forEach((n, cu) => { if (D.skip.has(n)) return; const a = cpxSeries(t, cu, mA, 'A' + kA)[mk][ny - 1], b = cpxSeries(t, cu, mB, 'B' + kB)[mk][ny - 1]; if (a > 0 || b > 0) L.push({n: cpxLabel(n), cu, a, b}); });
+                const ta = L.reduce((s, x) => s + x.a, 0) || 1, tb = L.reduce((s, x) => s + x.b, 0) || 1;
+                L.sort((x, y) => (y.a / ta + y.b / tb) - (x.a / ta + x.b / tb));
+                X.pres = {}; L.forEach(x => { X.pres[x.n] = (x.a > 0 ? 1 : 0) + (x.b > 0 ? 2 : 0); });
+                let keep = X.sel.filter(n => X.pres[n]);
+                if (X.auto && !keep.length) { const f = L.find(x => x.a > 0 && x.b > 0) || L[0]; if (f) keep = [f.n]; }
+                X.auto = false; X.sel = keep;
+                const lk = L.map(x => x.n).join('|') + '#' + keep.join('|');
+                if (X.lk !== lk) { X.ms.setOptions(L.map(x => x.n), keep); X.lk = lk; }
+                document.getElementById('cpXSt_' + t).textContent = !X.on ? '' : keep.length ? `${keep.length} selecionado(s)` : 'Selecione ao menos um item';
+                if (!X.on || !keep.length) { blk.style.display = 'none'; return; }
+                blk.style.display = ''; any = true;
+                const y1 = D.anos[ny - 1], y0 = D.anos[0], sel = keep.map(n => L.find(x => x.n === n)).filter(Boolean);
+                const S = sel.map(x => ({...x, A: cpxSeries(t, x.cu, mA, 'A' + kA), B: cpxSeries(t, x.cu, mB, 'B' + kB), BR: cpxSeries(t, x.cu, null, 'BR')}));
+                const fr = n => /\*$/.test(D.P.culturas[n]), qU = cu => fr(cu) ? 'mil frutos' : 't', pU = cu => fr(cu) ? 'frutos/ha' : 'kg/ha';
+                const pr = (s, i) => s.A[i] > 0 ? s.Q[i] / s.A[i] * 1000 : null;
+                const gr = (a, b) => a > 0 && b > 0 ? (b / a - 1) * 100 : null;
+                const T = CPX_T[t];
+                document.getElementById('cpXT_' + t).textContent = `${T.tit} · ${LA} × ${LB}`;
+                document.getElementById('cpXN_' + t).textContent = t === 'pec'
+                    ? `Efetivo dos rebanhos em ${y1} (cabeças) e variação ${y0}–${y1}, somando os municípios de cada local (${T.src}). Lido diretamente da PPM, independente do “Tipo de produção” escolhido acima.`
+                    : `Área colhida, quantidade, rendimento e valor da produção em ${y1}, com variações ${y0}–${y1}, somando os municípios de cada local (${T.src}). Lido diretamente da PAM, independente do “Tipo de produção” escolhido acima.`;
+                // gráfico: participação de cada local no Brasil (efetivo ou valor), item a item
+                const mv = t === 'pec' ? 'E' : 'V';
+                acChart('cpXC_' + t, {type: 'bar', data: {labels: S.map(x => x.n), datasets: [
+                    {label: LA, data: S.map(x => x.BR[mv][ny - 1] ? x.A[mv][ny - 1] / x.BR[mv][ny - 1] * 100 : null), backgroundColor: CP_C.A, borderRadius: 3},
+                    {label: LB, data: S.map(x => x.BR[mv][ny - 1] ? x.B[mv][ny - 1] / x.BR[mv][ny - 1] * 100 : null), backgroundColor: CP_C.B, borderRadius: 3}]},
+                    options: acOpts({h: true, legend: true, fmt: v => acShareA(v), axis: v => acNum(v, v < 1 ? 2 : 1) + '%', dl: v => acShareA(v)})});
+                document.getElementById('cpXCT_' + t).textContent = `🧭 Participação no Brasil · ${t === 'pec' ? 'efetivo' : 'valor da produção'} ${y1}`;
+                // tabela com leitura por item
+                const vars = t === 'pec' ? [['E', 'Efetivo (cabeças)', v => acInt(v), 0]]
+                    : [['A', 'Área colhida', v => acHa(v), 0], ['Q', 'Quantidade produzida', null, 0], ['P', 'Rendimento médio', null, 1], ['V', 'Valor da produção', v => acRS(v), 0]];
+                let h = `<table><thead><tr><th>${t === 'pec' ? 'Rebanho' : 'Cultura'} / variável</th><th class="num">${LA} ${y1}</th><th class="num">${LB} ${y1}</th><th class="num">Brasil ${y1}</th><th class="num">Var. ${LA}</th><th class="num">Var. ${LB}</th><th class="num">Var. Brasil</th><th>Leitura</th></tr></thead><tbody>`;
+                S.forEach(x => {
+                    const g = (s, m, i) => m === 'P' ? pr(s, i) : s[m][i];
+                    const a1 = g(x.A, mv, ny - 1), b1 = g(x.B, mv, ny - 1);
+                    let lt = a1 > 0 && b1 > 0 ? `${a1 >= b1 ? LA : LB} tem ${acNum(Math.max(a1, b1) / Math.min(a1, b1), 1)}× ${t === 'pec' ? 'o efetivo' : 'o valor'} de ${a1 >= b1 ? LB : LA}` : `só ${a1 > 0 ? LA : LB} ${t === 'pec' ? 'tem esse rebanho' : 'produz'} em ${y1}`;
+                    if (t !== 'pec') { const pa = pr(x.A, ny - 1), pb = pr(x.B, ny - 1), pbr = pr(x.BR, ny - 1);
+                        if (pa && pb) lt += `; rendimento ${pa >= pb ? LA : LB} ${acPct((Math.max(pa, pb) / Math.min(pa, pb) - 1) * 100, 0).replace('+', '')} maior${pbr ? ` (Brasil ${acInt(pbr)} ${pU(x.cu)})` : ''}`; }
+                    const ga = gr(g(x.A, mv, 0), a1), gb = gr(g(x.B, mv, 0), b1); if (acOk(ga) && acOk(gb)) lt += `; desde ${y0}, ${ga >= gb ? LA : LB} cresceu mais`;
+                    h += `<tr class="dim"><td colspan="8" class="cpk-h">${t === 'pec' ? '🐄' : '🌱'} ${x.n}<div class="cpk-txt">${lt}.</div></td></tr>`;
+                    vars.forEach(([m, l, f]) => {
+                        const ff = f || (m === 'Q' ? (v => acOk(v) && v ? formatCompactBR(v, 2) + ' ' + qU(x.cu) : '—') : (v => acOk(v) && v ? acInt(v) + ' ' + pU(x.cu) : '—'));
+                        const va = g(x.A, m, ny - 1), vb = g(x.B, m, ny - 1), vr = g(x.BR, m, ny - 1);
+                        h += `<tr><td>${l}</td><td class="num va">${va ? ff(va) : '—'}</td><td class="num vb">${vb ? ff(vb) : '—'}</td><td class="num">${vr ? ff(vr) : '—'}</td>` +
+                            `<td class="num">${acUpDown(gr(g(x.A, m, 0), va))}</td><td class="num">${acUpDown(gr(g(x.B, m, 0), vb))}</td><td class="num">${acUpDown(gr(g(x.BR, m, 0), vr))}</td><td class="cm">${va && vb && va !== vb ? `<span class="cp-win" style="background:${CP_C[va > vb ? 'A' : 'B']}">${va > vb ? LA : LB}</span>` : ''}</td></tr>`;
+                    });
+                });
+                acSet('cpXTb_' + t, h + '</tbody></table>');
+            });
+            document.getElementById('cpXBlock').style.display = any ? '' : 'none';
+        }
         // ---------- sinais de mercado (Radar) na comparação ----------
         function cpMktCrops(A, B) {
             const cc = PMUN.culturas, out = [];
@@ -13398,12 +13518,22 @@
             document.getElementById('acT14g').textContent = '🛣️ Produção × território por distância à rodovia federal pavimentada';
             document.getElementById('acN14g').textContent = `${label}: participação no valor da produção 2025 e na área, por faixa de distância da sede ao trecho pavimentado mais próximo (SNV/DNIT). Produção acima da área = concentração junto à malha.`;
             acChart('acC14g', {type: 'bar', data: {labels: bb.map(x => x.l), datasets: [{label: '% do valor', data: bb.map(x => x.sw), backgroundColor: '#e53935', borderRadius: 4}, {label: '% do território', data: bb.map(x => x.sa), backgroundColor: '#cfd8dc', borderRadius: 4}]}, options: acOpts({legend: true, fmt: v => acShare(v), axis: v => v + '%'})});
-            const lv = G.dmW.length > 1 && G.t !== 'M' ? G.dmW.filter(x => x.sw > 0 || x.sa >= 2).slice(0, 10) : [];
-            const isDm = lv.length > 1, rows = isDm ? lv : G.bioW;
-            document.getElementById('acT15g').textContent = isDm ? '🧭 Produção por domínio natural (IBGE 2025)' : '🌳 Produção por bioma (IBGE 2025)';
-            document.getElementById('acN15g').textContent = `Participação no valor da produção 2025 (e em 2016) e no território, pelo ${isDm ? 'domínio natural' : 'bioma'} predominante de cada município.`;
-            const col = x => isDm ? espDmC(x.j) : ESP_BC[geoBN(x.j)], nm = x => { const s = isDm ? geoDN(x.j) : geoBN(x.j); return s.length > 40 ? s.slice(0, 39) + '…' : s; };
-            acChart('acC15g', {type: 'bar', data: {labels: rows.map(nm), datasets: [{label: 'Valor 2016', data: rows.map(x => x.sw0), backgroundColor: '#b2bec3', borderRadius: 3}, {label: 'Valor 2025', data: rows.map(x => x.sw), backgroundColor: rows.map(col), borderRadius: 3}, {label: 'Território', data: rows.map(x => x.sa), backgroundColor: '#eceff1', borderColor: '#b0bec5', borderWidth: 1, borderRadius: 3}]},
+            // produção por bioma (o gráfico por domínio natural foi retirado)
+            const vt = ANA_TYPE === 'pec' ? 'efetivo' : 'valor da produção', yv = AC_Y[AC_L], y0 = AC_Y[0];
+            const rows = G.bioW.filter(x => x.sw > 0 || x.sa >= 0.5);
+            document.getElementById('acT15g').textContent = '🌳 Produção por bioma (IBGE 2025)';
+            document.getElementById('acN15g').textContent = `${label}: participação no ${vt} ${yv} (e em ${y0}) e no território, pelo bioma predominante de cada município.`;
+            acChart('acC15g', {type: 'bar', data: {labels: rows.map(x => geoBN(x.j)), datasets: [{label: `${y0}`, data: rows.map(x => x.sw0), backgroundColor: '#b2bec3', borderRadius: 3}, {label: `${yv}`, data: rows.map(x => x.sw), backgroundColor: rows.map(x => ESP_BC[geoBN(x.j)]), borderRadius: 3}, {label: 'Território', data: rows.map(x => x.sa), backgroundColor: '#eceff1', borderColor: '#b0bec5', borderWidth: 1, borderRadius: 3}]},
+                options: acOpts({h: true, legend: true, fmt: v => acShare(v), axis: v => v + '%'})});
+            // produção por clima (IBGE, Clima do Brasil): zona climática, umidade ou temperatura
+            AC.clLv = AC.clLv || 'clz';
+            const tb = document.getElementById('acClLv');
+            tb.querySelectorAll('button').forEach(b => { b.classList.toggle('active', b.dataset.k === AC.clLv); b.onclick = () => { AC.clLv = b.dataset.k; geoAcCharts(G, label); }; });
+            const S = G.socl, k = AC.clLv, L = S ? S[k].A.slice().sort((a, b) => a.j - b.j).filter(x => x.sw > 0 || x.sa >= 0.5) : [];
+            const kn = {clz: 'zona climática', clu: 'umidade', clt: 'regime de temperatura'}[k];
+            document.getElementById('acT16g').textContent = '☁️ Produção por clima (IBGE)';
+            document.getElementById('acN16g').textContent = `${label}: participação no ${vt} ${yv} (e em ${y0}) e no território, pela ${kn} predominante de cada município (Clima do Brasil, 1:5.000.000).`;
+            acChart('acC16g', {type: 'bar', data: {labels: L.map(x => soclN(k, x.j)), datasets: [{label: `${y0}`, data: L.map(x => x.sw0 || 0), backgroundColor: '#b2bec3', borderRadius: 3}, {label: `${yv}`, data: L.map(x => x.sw), backgroundColor: L.map(x => soclC(k, x.j)), borderRadius: 3}, {label: 'Território', data: L.map(x => x.sa), backgroundColor: '#eceff1', borderColor: '#b0bec5', borderWidth: 1, borderRadius: 3}]},
                 options: acOpts({h: true, legend: true, fmt: v => acShare(v), axis: v => v + '%'})});
         }
 
