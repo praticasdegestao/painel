@@ -1351,12 +1351,25 @@
         .mob-ln-tb td i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
         #mobMap .cm-dot.mob-ctx { fill: #b2bec3 !important; opacity: .55; stroke: #fff; }
         #mobMun.bad { border-color: #d63031; background: #fff5f5; }
+        .header.header-hero .hdr-acts { position: absolute; top: 18px; right: 22px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+        .header.header-hero .hdr-acts .print-btn { position: static; }
+        @media (max-width: 760px) { .header.header-hero .hdr-acts { position: static; order: -1; align-self: flex-end; } }
+        @media print { .hdr-acts { display: none !important; } }
+        .exp-box { max-width: 860px; } .exp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; margin: 10px 0; }
+        .exp-grid fieldset { border: 1px solid #e3e9ee; border-radius: 10px; padding: 6px 10px 8px; margin: 0; } .exp-grid legend { font-weight: 800; font-size: .84rem; padding: 0 4px; }
+        .exp-grid legend label, .exp-modo label { display: inline; font-weight: inherit; margin: 0; }
+        .exp-it { display: block !important; font-weight: 500 !important; font-size: .8rem; margin: 3px 0 !important; line-height: 1.3; } .exp-it small { color: #7f8c8d; display: block; margin-left: 20px; }
+        .exp-modo { display: flex; flex-direction: column; gap: 4px; font-size: .84rem; background: #f7f9fa; border-radius: 8px; padding: 8px 10px; } .exp-modo label { font-weight: 500 !important; }
+        .exp-bk { margin-top: 10px; background: #f4faf7; border: 1px solid #cfe9dd; border-radius: 10px; padding: 9px 12px; font-size: .84rem; line-height: 1.45; }
+        .exp-bk button { margin-top: 6px; border: 1px solid #117a65; background: #fff; color: #117a65; border-radius: 8px; padding: 6px 12px; font-weight: 700; cursor: pointer; }
+        .exp-msg { margin-top: 10px; font-size: .86rem; font-weight: 600; color: #0b3d2e; min-height: 1.2em; }
+        .ix-fresh { color: #95a5a6; font-weight: 500; }
     </style>
 </head>
 <body>
     <div class="header header-hero" role="banner">
         <h1>🌾 Painel de Produção Agropecuária e Análise Territorial</h1>
-        <button class="print-btn" type="button" onclick="window.print()">🖨️ Imprimir / salvar PDF</button>
+        <div class="hdr-acts"><button class="print-btn" type="button" onclick="expDialog()" title="Baixar todos os dados em planilhas Excel ou uma cópia de segurança completa">📥 Exportar dados</button><button class="print-btn" type="button" onclick="window.print()">🖨️ Imprimir / salvar PDF</button></div>
     </div>
 
     <div class="container">
@@ -8318,7 +8331,7 @@
             outro.itens.forEach(x => { if (!x.aoVivo && !vis.has(k(x.titulo))) { vis.add(k(x.titulo)); itens.push(x); } });
             itens.sort((a, b) => b.data.localeCompare(a.data));
             RD.data = Object.assign({}, base, {itens, sinteses: base.sinteses || outro.sinteses});
-            rdApplyLive(); RD.src = 'radar.json'; rdBuildFilters(); renderRadar(); ghStatus();
+            rdApplyLive(); RD.src = 'radar.json'; if (RD.built) { rdBuildFilters(); renderRadar(); } ghStatus();
         }
         // ---------- 🔄 Atualizar todos os dados: aciona o robô de coleta no GitHub Actions (radar_scraper.py + precos_scraper.py) ----------
         // Uma página estática não consegue raspar outros sites (o navegador bloqueia), por isso o botão pede ao GitHub
@@ -8407,6 +8420,7 @@
                 if (r && Array.isArray(r.itens)) { const vis = new Set(RD.data.itens.map(x => rdKey(x.titulo))); novas = r.itens.filter(x => !vis.has(rdKey(x.titulo))).length; }
                 if (r && Array.isArray(r.itens)) rdMergeJson(r);
                 if (p && (Array.isArray(p.ceasa) || Array.isArray(p.hf)) && (p.coletado || '') >= (PC.data.coletado || '')) { p.hf = pcSemHF(p.hf); PC.data = p; PC.src = 'precos.json'; renderPrecos(); }
+                painelReanalisa();
                 const hora = new Date().toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'});
                 const erros = [...((r && r.erros) || []), ...((p && p.erros) || [])];
                 ghSay(`✅ Atualizado às ${hora}: ${novas} notícia(s) nova(s); notícias até <b>${ghFmt(RD.data.atualizado)}</b>, preços coletados em <b>${ghFmt(PC.data.coletado)}</b>.${erros.length ? ` <span title="${rdEsc(erros.join(' | '))}">⚠ ${erros.length} fonte(s) não responderam (mantidos os dados anteriores).</span>` : ''}`, false);
@@ -13498,9 +13512,12 @@
             }));
             const base = series.filter(s => s.nivel !== 'atacado');
             const local = ufs ? base.filter(s => s.uf && s.uf.split('/').some(u => ufs.has(u))) : [];
-            const ceasa = (D.ceasa || []).filter(x => x.cult === rc && (!re || re.test(x.produto))).map(x => {
+            const lastOf = x => x.rows.reduce((m, r) => r.data > m ? r.data : m, '0');
+            let blocos = (D.ceasa || []).filter(x => x.cult === rc && (!re || re.test(x.produto)));
+            const recentes = blocos.filter(x => (Date.parse(D.coletado) - Date.parse(lastOf(x))) / 864e5 <= 20); if (recentes.length) blocos = recentes;   // fonte parada (ex.: Agrolink desde 04/11/2026) só entra se não houver outra
+            const ceasa = blocos.map(x => {
                 const L = pcLatest(x), m = ixMed(L.map(r => r.preco));
-                return {produto: x.produto, unidade: x.unidade, med: m, n: L.length, min: Math.min(...L.map(r => r.preco)), max: Math.max(...L.map(r => r.preco)),
+                return {produto: x.produto, unidade: x.unidade, data: lastOf(x), fonte: x.fonte || '', med: m, n: L.length, min: Math.min(...L.map(r => r.preco)), max: Math.max(...L.map(r => r.preco)),
                     local: ufs ? L.filter(r => ufs.has(r.uf)).map(r => ({praca: r.praca, uf: r.uf, preco: r.preco, rel: m ? (r.preco / m - 1) * 100 : null, v: r.v})) : []};
             });
             const SY = (typeof RD !== 'undefined' && RD.data && RD.data.sinteses) || (typeof RADAR_SINTESE !== 'undefined' ? RADAR_SINTESE : {}), rs = SY[rc] || null;
@@ -13516,10 +13533,11 @@
             if (M.series.length) parts.push(`${M.series.some(x => x.nivel === 'fécula') ? 'fécula (Cepea, via Notícias Agrícolas)' : 'preços ao produtor/mercado do Cepea/HF'} com variação mediana de <b>${acPct(M.med)}</b> (${per})`);
             if (M.local.length) parts.push(`nas praças do recorte, ${M.local.slice(0, 3).map(x => `${rdEsc(x.regiao)} ${acPct(x.dp)}${x.nivel === 'produtor' ? '' : ''}`).join(', ')}`);
             M.ceasa.forEach(c => { if (!c.n) return;
-                parts.push(`Ceasas: ${rdEsc(c.produto.toLowerCase())} com mediana de ${pcR(c.med)}/${c.unidade}${c.local.length ? ` — ${c.local.slice(0, 2).map(x => `${rdEsc(x.praca)} ${pcR(x.preco)} (${acPct(x.rel, 0)} vs mediana)`).join(', ')}` : ''}`); });
+                parts.push(`Ceasas (${pcD(c.data)}): ${rdEsc(c.produto.toLowerCase())} com mediana de ${pcR(c.med)}/${c.unidade}${c.local.length ? ` — ${c.local.slice(0, 2).map(x => `${rdEsc(x.praca)} ${pcR(x.preco)} (${acPct(x.rel, 0)} vs mediana)`).join(', ')}` : ''}`); });
             s += parts.join('; ') + '.';
             if (M.sinais.length) s += ` Radar: ${M.sinais.map(ixSig).join(' ')}`;
             s += rdNewsTxt(M.news);
+            s += ` <small class="ix-fresh">(preços coletados em ${pcDL(PC.data.coletado)}; notícias até ${pcDL(String(RD.data.atualizado || '').slice(0, 10))})</small>`;
             return s;
         }
         // gráfico de evolução de preços da cultura (índice 1ª leitura = 100), priorizando as séries das UFs do recorte
@@ -15685,6 +15703,254 @@
                 `Valor da produção a até 25 km de rodovia federal pavimentada: ${acShare(A.pRod)} e ${acShare(B.pRod)}; densidade pavimentada de ${acNum(A.rodDen, 1)} e ${acNum(B.rodDen, 1)} km por mil km²${A.plaKm || B.plaKm ? `; rodovias planejadas: ${acNum(A.plaKm, 0)} e ${acNum(B.plaKm, 0)} km` : ''}. Produção a até 25 km de rio principal: ${acShare(A.pRio)} e ${acShare(B.pRio)}.</p>`;
         }
 
+        // ================= EXPORTAÇÃO DOS DADOS (Excel) E CÓPIA DE SEGURANÇA COMPLETA (.zip) =================
+        // As bibliotecas (SheetJS e JSZip) só são baixadas quando o usuário pede uma exportação.
+        const EXP_LIB = {xlsx: ['https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js', () => window.XLSX], zip: ['https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js', () => window.JSZip]};
+        function expLib(k) {
+            const [u, ok] = EXP_LIB[k]; if (ok()) return Promise.resolve();
+            return new Promise((res, rej) => { const s = document.createElement('script'); s.src = u; s.onload = () => ok() ? res() : rej(new Error('biblioteca ' + k)); s.onerror = () => rej(new Error('não foi possível baixar a biblioteca ' + k + ' (verifique a internet)')); document.head.appendChild(s); });
+        }
+        const expTick = () => new Promise(r => setTimeout(r, 0));
+        const expCod = i => (typeof CM_D !== 'undefined' && CM_D.d[i]) ? CM_D.d[i][13] : '';
+        const expNome = c => String(c).replace(/ \([A-Z]{2}\)$/, '');
+        const expUF = c => { const m = String(c).match(/\(([A-Z]{2})\)$/); return m ? m[1] : ''; };
+        const expR = (v, d = 4) => v === null || v === undefined || (typeof v === 'number' && !isFinite(v)) ? null : typeof v === 'number' ? Math.round(v * 10 ** d) / 10 ** d : v;
+        const EXP_MUN = () => PCOMP.agri.cidades;
+        // ---------- conjuntos de dados: cada um vira uma aba (ou um arquivo) ----------
+        const EXP_DS = [
+            {id: 'mun', g: 'territorio', aba: 'Municipios', t: 'Cadastro e território dos municípios', f: 'IBGE (malha e códigos), MMA/Funai (UC e TI), Sudene (Semiárido), Embrapa (Matopiba)', b: () => {
+                const C = EXP_MUN(), mato = new Set((TIBA_REC.mato || [])), H = ['Índice no painel', 'Código IBGE', 'Município', 'UF', 'Região', 'Área (km²)', 'Bioma predominante', 'Território de Identidade (BA)', 'Semiárido', 'Matopiba',
+                    'Área na Amazônia Legal (km²)', 'Terras Indígenas (km²)', 'UC de proteção integral (km²)', 'UC de uso sustentável (km²)', 'UC total (km²)', 'Distância à capital (km)', 'Porto mais próximo', 'Distância ao porto (km)', ...ITE.bn.map(b => `Área no bioma ${b} (km²)`)];
+                return [H, ...C.map((c, i) => [i, expCod(i), expNome(c), expUF(c), UF_REGION[expUF(c)] || '', expR(ESP.akm[i], 1), ESP.bn[ESP.bio[i]] || '', MOB_TI_NOME[MOB_TI[c]] || '', ITE.semi[i] ? 'Sim' : 'Não', mato.has(c) ? 'Sim' : 'Não',
+                    expR(ITE.amz[i], 1), expR(ITE.ti[i], 1), expR(ITE.pi[i], 1), expR(ITE.us[i], 1), expR(ITE.uc[i], 1), expR(ITE.dcap[i], 0), ITE.ports[ITE.port[i]] || '', expR(ITE.dport[i], 0), ...(ITE.b[i] || ITE.bn.map(() => null)).map(v => expR(v, 1))])];
+            }},
+            ...[['agri', 'PAM_Lavouras', 'Produção agrícola municipal (lavouras temporárias e permanentes), 2016–2025', 'IBGE · PAM'], ['silv', 'PEVS_Silvicultura', 'Extração vegetal e silvicultura, 2016–2025', 'IBGE · PEVS'],
+                ['pec', 'PPM_Rebanhos', 'Efetivo dos rebanhos em 31/12, 2016–2025', 'IBGE · PPM'], ['aqui', 'PPM_Aquicultura', 'Produção da aquicultura, 2016–2025', 'IBGE · PPM']].map(([tp, aba, t, f]) => ({id: tp, g: 'producao', aba, t, f, b: () => expProd(tp)})),
+            {id: 'uf', g: 'producao', aba: 'Producao_UF_Brasil', t: 'Produção por UF e Brasil (tabelas oficiais estaduais), 2016–2025', f: 'IBGE · PAM, PPM e PEVS', b: () => {
+                const H = ['Tipo', 'Ano', 'Estado', 'UF', 'Produto', 'Métrica', 'Valor'], out = [H], UFB = Object.fromEntries(Object.entries(UF_NAME).map(([k, v]) => [v, k]));
+                const add = (tipo, S) => { if (S) S.data.forEach(d => out.push([tipo, S.anos[d[0]], S.estados[d[1]], UFB[S.estados[d[1]]] || '', S.culturas[d[2]], S.metricas[d[3]], expR(d[4])])); };
+                add('Lavouras', window.DADOS3 && DADOS3.STATES_2016_2019); add('Lavouras', statesCompact);
+                if (window.DADOS3) [['silv', 'Silvicultura'], ['pec', 'Rebanhos'], ['aqui', 'Aquicultura']].forEach(([k, n]) => add(n, DADOS3.AGRO_EXTRA[k]));
+                return out;
+            }},
+            {id: 'censo17', g: 'socio', aba: 'CensoAgro2017', t: 'Censo Agropecuário 2017 por município (estabelecimentos)', f: 'IBGE · Censo Agropecuário 2017', b: () => {
+                const H = ['Código IBGE', 'Município', 'UF', 'Estabelecimentos', 'Agricultura familiar', 'Não familiar', 'Dirigidos por homens', 'Dirigidos por mulheres', 'Sexo não se aplica', 'Homens (AF)', 'Mulheres (AF)',
+                    ...CENSUS_AGE.map(a => 'Idade do produtor: ' + a), 'Idade: não se aplica', ...CENSUS_AGE.map(a => 'Idade (AF): ' + a), 'Idade (AF): não se aplica', 'Recebe orientação técnica', 'Não recebe orientação',
+                    ...CENSUS_ORI.map(o => 'Orientação: ' + o), 'Usa irrigação', 'Irrigante com energia elétrica', 'Irrigante sem energia elétrica'];
+                const pos = {}; EXP_MUN().forEach((c, i) => { pos[c] = i; });
+                return [H, ...censusCompact.m.map((c, j) => [pos[c] !== undefined ? expCod(pos[c]) : '', expNome(c), expUF(c), ...censusCompact.d[j]])];
+            }},
+            {id: 'pib', g: 'socio', aba: 'PIB_Municipios', t: 'PIB dos municípios, 2010–2023 (R$ mil correntes)', f: 'IBGE · PIB dos Municípios', b: () => {
+                const P = pibCompact, H = ['Código IBGE', 'Município', 'UF', 'Ano', 'PIB (R$ mil)', 'População estimada', 'PIB per capita (R$)', 'VAB Agropecuária (R$ mil)', 'VAB Indústria (R$ mil)', 'VAB Serviços (R$ mil)', 'VAB Adm. pública (R$ mil)', 'Impostos líquidos (R$ mil)', 'Principal atividade'], out = [H];
+                P.m.forEach((c, i) => P.anos.forEach((y, yi) => { const r = P.d[i][yi]; if (!r) return; const f = r.length > 2;
+                    out.push([P.cod[i], expNome(c), expUF(c), y, expR(r[0], 2), r[1], r[1] > 0 ? expR(r[0] * 1000 / r[1], 2) : null, f ? expR(r[2], 2) : null, f ? expR(r[3], 2) : null, f ? expR(r[4], 2) : null, f ? expR(r[5], 2) : null, f ? expR(r[6], 2) : null, f && r[7] !== null ? P.acts[r[7]] : '']); }));
+                return out;
+            }},
+            {id: 'c22', g: 'socio', aba: 'Censo2022', t: 'Censo Demográfico 2022 por município', f: window.CENSO22 ? CENSO22.fonte : 'IBGE · Censo 2022', b: () => {
+                const D = window.CENSO22; if (!D) return [['Censo 2022 não carregado nesta versão do painel']];
+                const L = {pop: 'População 2022', var: 'Variação 2010–2022 (pessoas)', hom: 'Homens', mul: 'Mulheres', a0: '0 a 17 anos', a18: '18 a 24 anos', a25: '25 a 29 anos', a30: '30 a 39 anos', a40: '40 a 49 anos', a50: '50 a 59 anos', a60: '60 a 69 anos', a70: '70 a 79 anos', a80: '80 anos ou mais',
+                    cb: 'Cor ou raça: branca', cp: 'Cor ou raça: preta', ca: 'Cor ou raça: amarela', cd: 'Cor ou raça: parda', ci: 'Cor ou raça: indígena', it: 'Pessoas de 18 anos ou mais (base de instrução)', i1: 'Sem instrução e fundamental incompleto', i2: 'Fundamental completo e médio incompleto',
+                    i3: 'Médio completo e superior incompleto', i4: 'Superior completo', n10: 'Pessoas indígenas 2010', n22: 'Pessoas indígenas 2022', nh: 'Indígenas homens', nm: 'Indígenas mulheres', q: 'Pessoas quilombolas', qh: 'Quilombolas homens', qm: 'Quilombolas mulheres'};
+                const pos = {}; EXP_MUN().forEach((c, i) => { pos[c] = i; });
+                return [['Código IBGE', 'Município', 'UF', ...D.c.map(k => L[k] || k)], ...D.m.map((c, j) => [pos[c] !== undefined ? expCod(pos[c]) : '', expNome(c), expUF(c), ...D.d[j]])];
+            }},
+            {id: 'cempre', g: 'socio', aba: 'Cempre_Municipios', t: 'Cadastro Central de Empresas (Cempre 2024) por município', f: 'IBGE · Cempre', b: () => {
+                const C = CEMPRE, pos = {}; EXP_MUN().forEach((c, i) => { pos[c] = i; });
+                return [['Código IBGE', 'Município', 'UF', 'Unidades locais', 'Pessoal ocupado total', 'Pessoal assalariado', 'Pessoal assalariado médio', 'Salários e outras remunerações (R$ mil)', 'Salário médio mensal (salários mínimos)', 'Salário médio mensal (R$)', 'Empresas'],
+                    ...C.mun.n.map((c, j) => [pos[c] !== undefined ? expCod(pos[c]) : '', expNome(c), expUF(c), ...C.mun.v[j]])];
+            }},
+            {id: 'cempreuf', g: 'socio', aba: 'Cempre_UF_Setor', t: 'Cempre por UF e seção da CNAE (e Brasil por ano)', f: 'IBGE · Cempre', b: () => {
+                const C = CEMPRE, H = ['Nível', 'Ano', 'UF', 'Código CNAE', 'Atividade', 'Unidades locais', 'Pessoal ocupado total', 'Pessoal assalariado', 'Pessoal assalariado médio', 'Salários (R$ mil)', 'Salário médio (s.m.)', 'Salário médio (R$)'], out = [H];
+                Object.entries(C.br).forEach(([y, o]) => { if (!o || !o.tot) return; out.push(['Brasil', y, 'BR', 'Total', 'Total', ...o.tot]);
+                    [['sec', C.secs], ['div', C.divs], ['grp', C.grps]].forEach(([k, N]) => Object.entries(o[k] || {}).forEach(([c, v]) => out.push(['Brasil · ' + {sec: 'seção', div: 'divisão', grp: 'grupo'}[k], y, 'BR', c, N[c] || '', ...v]))); });
+                Object.entries(C.uf).forEach(([u, o]) => { out.push(['UF', '2024', u, 'Total', 'Total', ...o.tot]);
+                    Object.entries(o.sec || {}).forEach(([c, v]) => out.push(['UF · seção', '2024', u, c, C.secs[c] || '', ...v]));
+                    Object.entries(o.div || {}).forEach(([c, v]) => out.push(['UF · divisão', '2024', u, c, C.divs[c] || '', ...v])); });
+                return out;
+            }},
+            {id: 'comex', g: 'socio', aba: 'Comex_Municipios', t: 'Exportações e importações por município, 2016–2025 (US$ mil FOB)', f: 'MDIC · Comex Stat', b: () => {
+                const X = COMEX, H = ['Município', 'UF', ...X.anos.map(y => 'Exportações ' + y + ' (US$ mil FOB)'), ...X.anos.map(y => 'Importações ' + y + ' (US$ mil FOB)')];
+                return [H, ...X.mun.n.map((c, j) => [expNome(c), expUF(c), ...(X.mun.e[j] || []), ...(X.mun.i[j] || [])])];
+            }},
+            {id: 'comexuf', g: 'socio', aba: 'Comex_UF_Mensal', t: 'Exportações e importações por UF e mês, 2016–2025', f: 'MDIC · Comex Stat', b: () => {
+                const X = COMEX, out = [['UF / origem', 'Ano', 'Mês', 'Exportações totais (US$ mil FOB)', 'Exportações do agronegócio (US$ mil FOB)', 'Importações totais (US$ mil FOB)', 'Importações do agronegócio (US$ mil FOB)']];
+                const ufs = [...new Set([...Object.keys(X.ym), ...Object.keys(COMEX_IMP.ym)])].sort();
+                ufs.forEach(u => X.anos.forEach((y, yi) => { for (let m = 0; m < 12; m++) { const k = yi * 12 + m, e = (X.ym[u] || [])[k] || [null, null], im = (COMEX_IMP.ym[u] || [])[k] || [null, null];
+                    out.push([X.esp[u] ? `${u} · ${X.esp[u]}` : u, y, m + 1, e[0], e[1], im[0], im[1]]); } }));
+                return out;
+            }},
+            {id: 'amb', g: 'territorio', aba: 'Ambiente_Municipios', t: 'Solo, clima, chuva e temperatura por município', f: 'IBGE (Mapa de Solos e Mapa de Clima 1:5.000.000), ANA (isoietas), TerraClimate 1991–2020', b: () => {
+                const S = ESP_SC, n = (a, j) => j >= 0 && a ? a[j] : '', T = S.tm, H = ['Código IBGE', 'Município', 'UF', 'Ordem de solo predominante', 'Textura predominante', 'Fertilidade natural', 'Profundidade efetiva', 'Drenagem',
+                    'Zona climática', 'Classe de temperatura (IBGE)', 'Umidade', 'Chuva média anual (mm)', 'Classe de chuva', 'Temperatura média anual (°C)', 'Temperatura das áreas de lavoura?',
+                    ...TM_MES.map(m => 'Tmed ' + m), ...TM_MES.map(m => 'Tmax ' + m), ...TM_MES.map(m => 'Tmin ' + m)];
+                return [H, ...EXP_MUN().map((c, i) => { const b = i * 36, ok = T && T[b] != null;
+                    return [expCod(i), expNome(c), expUF(c), n(S.son, S.so[i]), n(S.sotn, S.sot && S.sot[i]), n(S.sofn, S.sof && S.sof[i]), n(S.sopn, S.sop && S.sop[i]), n(S.sodn, S.sod && S.sod[i]),
+                        n(S.zn, S.clz[i]), n(S.tn, S.clt[i]), n(S.un, S.clu[i]), S.pcp ? expR(S.pcp[i], 0) : '', n(S.pcn, S.pcl[i]), ok ? expR(tmMun(i).a, 1) : '', ok ? (S.tml[i] ? 'Sim' : 'Não') : '',
+                        ...Array.from({length: 36}, (_, k) => ok ? T[b + k] / 10 : null)]; })];
+            }},
+            {id: 'cm', g: 'territorio', aba: 'Cobertura_Movel', t: 'Cobertura móvel por município (% da área e dos moradores)', f: typeof CM_D !== 'undefined' ? CM_D.fonte + ' · ' + CM_D.per : 'Anatel', b: () => {
+                const D = CM_D, tec = ['qualquer tecnologia', '4G ou 5G', '5G'], H = ['Código IBGE', 'Município', 'UF'];
+                tec.forEach(t => H.push(`% da área coberta (${t})`, `% dos moradores cobertos (${t})`, `% dos domicílios cobertos (${t})`));
+                H.push('Operadoras com 4G', 'Área (km²)', 'Moradores', 'Domicílios');
+                return [H, ...EXP_MUN().map((c, i) => { const r = D.d[i]; if (!r) return [expCod(i), expNome(c), expUF(c)];
+                    return [r[13], expNome(c), expUF(c), ...r.slice(0, 9).map(v => v / 10), D.ops.filter((o, k) => r[9] & (1 << k)).join(', '), r[10], r[11], r[12]]; })];
+            }},
+            {id: 'sb', g: 'inst', aba: 'Sebrae_Unidades', t: 'Unidades do Sebrae', f: SB_D.fonte, b: () => [['Unidade', 'UF', 'Cidade', 'Endereço', 'Telefone', 'WhatsApp', 'E-mail', 'Observação', 'Município no painel', 'Tipo', 'Localização aproximada?'],
+                ...SB_D.r.map(r => [r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8] >= 0 ? EXP_MUN()[r[8]] : '', r[9], r[10] ? 'Sim' : 'Não'])]},
+            {id: 'ies', g: 'inst', aba: 'IES_eMEC', t: 'Instituições de ensino superior ativas', f: OI_IES.fonte, b: () => {
+                const D = OI_IES, H = ['Código IES', 'Instituição', 'Sigla', 'Código mantenedora', 'Mantenedora', 'CNPJ', 'Natureza jurídica', 'Organização acadêmica', 'Categoria administrativa', 'Município-sede', 'UF', 'Modalidades (P, E, L, G)',
+                    'Ano de criação', 'CI', 'Ano CI', 'CI-EaD', 'Ano CI-EaD', 'IGC', 'Ano IGC', 'Sítio', 'Telefone', 'Sinalizações vigentes', 'Endereço', 'Nº de registros'];
+                return [H, ...D.rows.map(r => [r[0], r[1], r[2], r[3], r[4], r[5], D.nat[r[6]], D.org[r[7]], D.adm[r[8]], r[9] >= 0 ? expNome(EXP_MUN()[r[9]]) : (r[11] || ''), r[10], r[13], r[14], r[15], r[16], r[17], r[18], r[19], r[20], r[21], r[22], r[23], r[24], r[25]])];
+            }},
+            {id: 'campi', g: 'inst', aba: 'Universidades_Campi', t: 'Sedes e campi das universidades públicas', f: OI_CAMPI.fonte, b: () => {
+                const D = OI_IES, by = {}; D.rows.forEach((r, k) => { by[r[0]] = k; });
+                return [['Código e-MEC', 'Universidade', 'Sigla', 'Campus / unidade', 'Município', 'UF', 'Sede?', 'Fonte'], ...OI_CAMPI.rows.map(c => { const r = D.rows[by[c[0]]] || [];
+                    return [c[0], r[1] || '', r[2] || '', c[1], c[2] >= 0 ? expNome(citiesCompact.cidades[c[2]]) : c[3], c[4], c[5] ? 'Sim' : 'Não', OI_CAMPI.fontes[c[6]] || '']; })];
+            }},
+            {id: 'coop', g: 'inst', aba: 'Cooperativas_BA', t: 'Cooperativas e associações (editais do Projeto Bahia que Produz)', f: OI_COOP.fonte, b: () => {
+                const D = OI_COOP; return [['Organização', 'Tipo', 'Município', 'CNPJ', 'Edital', 'Resultado (padronizado)', 'Resultado (original)', 'Documento-fonte', 'Observação'],
+                    ...D.regs.map(g => { const o = D.orgs[g[0]] || []; return [o[0], D.tipos[o[1]], o[2], o[3], D.editais[g[1]], D.sit[g[2]], g[3], D.docs[g[4]], o[5]]; })];
+            }},
+            {id: 'zarc', g: 'inst', aba: 'ZARC_Indice', t: 'Culturas do Zoneamento Agrícola de Risco Climático disponíveis no painel', f: 'MAPA · ZARC', b: () => [['Cultura', 'Arquivo', 'Safra/portaria', 'Municípios com zoneamento', 'Cultura correspondente na PAM'],
+                ...ZARC_IDX.map(z => [z.n, z.f, z.t, z.nm, z.pam || ''])]},
+            {id: 'news', g: 'mercado', aba: 'Radar_Noticias', t: 'Notícias do Radar de Mercado', f: 'Veículos listados (feeds RSS e curadoria)', b: () => [['Data', 'Título', 'Veículo', 'Órgão', 'Culturas', 'Temas', 'Resumo', 'Endereço (URL)', 'Coleta'],
+                ...RD.data.itens.map(x => [x.data, x.titulo, x.veiculo, x.orgao || '', (x.culturas || []).join(', '), (x.temas || []).join(', '), x.resumo || '', x.url, x.auto ? 'automática' : x.aoVivo ? 'ao vivo' : 'curadoria'])]},
+            {id: 'sint', g: 'mercado', aba: 'Radar_Sinteses', t: 'Sínteses de mercado por cultura', f: 'Radar de Mercado', b: () => { const S = RD.data.sinteses || {};
+                return [['Cultura', 'Data', 'Sinais', 'Texto'], ...Object.entries(S).filter(([k]) => k !== '_data').map(([k, o]) => [k, S._data || '', (o.sinais || []).map(s => `${s.k} (${{up: 'alta', down: 'queda', flat: 'estável', alert: 'alerta'}[s.d] || s.d})`).join('; '), o.texto || ''])]; }},
+            {id: 'ceasa', g: 'mercado', aba: 'Precos_Ceasas', t: 'Cotações de atacado nas Ceasas', f: 'Notícias Agrícolas e Agrolink', b: () => {
+                const out = [['Cultura', 'Produto', 'Unidade', 'Ceasa / praça', 'UF', 'Data', 'Frequência', 'Preço (R$)', 'Variação informada (%)', 'Fonte', 'Endereço (URL)']];
+                (PC.data.ceasa || []).forEach(b => b.rows.forEach(r => out.push([b.cult, b.produto, b.unidade, r.praca, r.uf, r.data, r.freq || '', r.preco, r.var === undefined ? null : r.var, b.fonte || '', b.url]))); return out;
+            }},
+            {id: 'hf', g: 'mercado', aba: 'Precos_Indicadores', t: 'Indicadores semanais (fécula de mandioca, Cepea)', f: 'Notícias Agrícolas (dados Cepea/Esalq)', b: () => {
+                const out = [['Cultura', 'Série', 'Produto', 'Região', 'Unidade', 'Data (fim da semana)', 'Período', 'Valor (R$)', 'Fonte']];
+                (PC.data.hf || []).forEach(b => b.rows.forEach(r => b.cols.forEach((d, k) => { if (r.v[k] !== null && r.v[k] !== undefined) out.push([b.cult, b.titulo || '', r.produto, r.regiao, r.unidade, d, b.periodo ? b.periodo[k] : '', r.v[k], b.fonte]); }))); return out;
+            }}
+        ];
+        const EXP_G = {producao: '🌾 Produção (PAM, PEVS, PPM e UFs)', socio: '👥 Socioeconomia (Censo Agro, PIB, Censo 2022, Cempre, Comex)', territorio: '🗺️ Território e ambiente (municípios, solo, clima, cobertura)', inst: '🏛️ Instituições (Sebrae, IES, campi, cooperativas, ZARC)', mercado: '📡 Mercado (notícias, sínteses e preços)'};
+        const EXP_GF = {producao: 'producao', socio: 'socioeconomia', territorio: 'territorio_ambiente', inst: 'instituicoes', mercado: 'mercado'};
+        // produção municipal em formato largo: uma linha por município × produto; colunas = métrica × ano
+        function expProd(tp) {
+            const P = PCOMP[tp]; if (!P) return [['Tipo de produção indisponível']];
+            const M = P.metricas, Y = P.anos.slice().sort((a, b) => a - b), yPos = P.anos.map(y => Y.indexOf(y)), nc = M.length * Y.length, map = new Map();
+            P.groups.forEach(([y, c, m, ds, vs]) => { let k = 0; for (let j = 0; j < ds.length; j++) { k += ds[j]; const key = k * 1000 + c; let a = map.get(key); if (!a) { a = new Array(nc).fill(null); map.set(key, a); } a[m * Y.length + yPos[y]] = (a[m * Y.length + yPos[y]] || 0) + vs[j]; } });
+            const un = {'Área Plantada': 'ha', 'Área Colhida': 'ha', 'Valor da Produção': 'R$ mil', 'Efetivo dos Rebanhos': 'cabeças'};
+            const H = ['Código IBGE', 'Município', 'UF', 'Produto', 'Unidade da quantidade', ...M.flatMap(m => Y.map(y => `${m}${un[m] ? ' (' + un[m] + ')' : m === 'Produtividade' ? ' (kg/ha; frutos/ha nos produtos com *)' : ''} ${y}`))];
+            const keys = [...map.keys()].sort((a, b) => Math.floor(a / 1000) - Math.floor(b / 1000) || P.culturas[a % 1000].localeCompare(P.culturas[b % 1000], 'pt-BR'));
+            return [H, ...keys.map(key => { const i = Math.floor(key / 1000), c = P.culturas[key % 1000];
+                return [expCod(i), expNome(P.cidades[i]), expUF(P.cidades[i]), c, tp === 'pec' ? 'cabeças' : qtyUnitFor([c], PROD_TYPES[tp]), ...map.get(key).map(v => expR(v, 3))]; })];
+        }
+        function expLeiame(ids) {
+            const hoje = new Date().toLocaleString('pt-BR');
+            const L = [['Painel de Produção Agropecuária e Análise Territorial — exportação de dados'], [`Gerado em ${hoje} a partir de ${location.href.split('?')[0]}`], [],
+                ['Como usar e recuperar'], ['Cada aba é uma tabela “arrumada”: uma linha por registro, uma coluna por variável, sem células mescladas. Municípios trazem o código IBGE de 7 dígitos, que serve de chave para juntar abas e para carregar em outro painel (Power BI, Excel, R, Python, QGIS).'],
+                ['Para restaurar o próprio painel exatamente como publicado, use a “cópia de segurança completa (.zip)”, que guarda os arquivos originais (index.html, dados-*.js, zarc/, radar.json, precos.json e scripts); estas planilhas são a versão legível e reutilizável dos mesmos dados.'],
+                ['Valores monetários em reais correntes (sem correção pela inflação), salvo indicação; vazio = sem dado na fonte.'], [], ['Aba', 'Conteúdo', 'Fonte', 'Linhas']];
+            ids.forEach(o => L.push([o.aba, o.t, o.f, o.n]));
+            return L;
+        }
+        function expSheet(rows) {
+            const ws = XLSX.utils.aoa_to_sheet(rows, {dense: true});
+            const H = rows[0] || []; ws['!cols'] = H.map((h, j) => ({wch: Math.min(48, Math.max(10, String(h || '').length + 2, ...rows.slice(1, 40).map(r => String(r[j] === null || r[j] === undefined ? '' : r[j]).length + 1)))}));
+            if (rows.length > 1) ws['!autofilter'] = {ref: XLSX.utils.encode_range({s: {r: 0, c: 0}, e: {r: rows.length - 1, c: Math.max(0, H.length - 1)}})};
+            return ws;
+        }
+        const expDate = () => new Date().toISOString().slice(0, 10);
+        function expSave(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
+        async function expRun(sel, modo, say) {
+            await expLib('xlsx'); await expLib('zip');
+            const ds = EXP_DS.filter(d => sel.has(d.id)), feitos = [];
+            const books = {};   // arquivo -> {wb, itens}
+            for (let k = 0; k < ds.length; k++) {
+                const d = ds[k]; say(`Montando “${d.aba}” (${k + 1} de ${ds.length})…`); await expTick();
+                let rows; try { rows = d.b(); } catch (e) { console.warn('exportação', d.id, e); rows = [['Não foi possível montar esta tabela: ' + e.message]]; }
+                d.n = Math.max(0, rows.length - 1); feitos.push(d);
+                if (rows.length > 1048575) rows = rows.slice(0, 1048575);
+                const f = modo === 'one' ? 'painel_dados' : 'painel_' + EXP_GF[d.g];
+                if (!books[f]) books[f] = {wb: XLSX.utils.book_new(), itens: []};
+                XLSX.utils.book_append_sheet(books[f].wb, expSheet(rows), d.aba.slice(0, 31)); books[f].itens.push(d);
+                await expTick();
+            }
+            const zip = modo === 'zip' ? new JSZip() : null, files = Object.entries(books);
+            for (let k = 0; k < files.length; k++) {
+                const [f, B] = files[k]; say(`Gravando ${f}.xlsx (${k + 1} de ${files.length})…`); await expTick();
+                const ws = expSheet(expLeiame(B.itens)); B.wb.SheetNames.unshift('LEIAME'); B.wb.Sheets.LEIAME = ws;
+                let out = XLSX.write(B.wb, {bookType: 'xlsx', type: 'array', compression: true});
+                say(`Compactando ${f}.xlsx…`); await expTick();
+                { const zi = await JSZip.loadAsync(out), zo = new JSZip(); for (const nm of Object.keys(zi.files)) { const fz = zi.files[nm]; if (!fz.dir) zo.file(nm, await fz.async('uint8array')); }   // recompacta no nível máximo: arquivo ~60% menor
+                  out = await zo.generateAsync({type: 'uint8array', compression: 'DEFLATE', compressionOptions: {level: 9}}); }
+                if (zip) zip.file(`${f}_${expDate()}.xlsx`, out); else expSave(new Blob([out], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}), `${f}_${expDate()}.xlsx`);
+            }
+            if (zip) { say('Compactando…'); expSave(await zip.generateAsync({type: 'blob'}), `painel_planilhas_${expDate()}.zip`); }
+            return feitos;
+        }
+        // ---------- cópia de segurança completa: todos os arquivos publicados do painel, num .zip ----------
+        async function expBackup(say) {
+            await expLib('zip'); const zip = new JSZip(), base = location.href.replace(/[?#].*$/, '').replace(/[^/]*$/, ''), pag = location.pathname.split('/').pop() || 'index.html';
+            const local = [...document.scripts].map(s => s.getAttribute('src')).filter(s => s && !/^https?:|^\/\//.test(s)).map(s => s.replace(/[?#].*$/, ''));
+            const zarc = Array.from({length: 40}, (_, k) => `zarc/pacote-${String(k + 1).padStart(2, '0')}.js`);
+            const lista = [...new Set([pag, ...local, 'dados-censo22.js', 'dados-solos.js', 'dados-clima.js', 'radar.json', 'precos.json', 'radar_scraper.py', 'precos_scraper.py', '.github/workflows/atualizar.yml', 'README.md', ...zarc])];
+            const ok = [], falta = [];
+            for (let k = 0; k < lista.length; k++) {
+                const f = lista[k]; say(`Copiando ${f} (${k + 1} de ${lista.length})…`);
+                try { const r = await fetch(base + f + '?v=' + Date.now(), {cache: 'no-store'}); if (!r.ok) throw 0; zip.file(f === pag ? 'index.html' : f, await r.arrayBuffer()); ok.push(f); }
+                catch (e) { if (!f.startsWith('zarc/') && !['dados-clima.js', 'README.md', '.github/workflows/atualizar.yml'].includes(f)) falta.push(f); }
+            }
+            zip.file('COMO_RESTAURAR.txt', `Cópia de segurança do Painel de Produção Agropecuária e Análise Territorial\r\nGerada em ${new Date().toLocaleString('pt-BR')} a partir de ${base}\r\n\r\n` +
+                `Para restaurar: descompacte e envie TODOS os arquivos e pastas (inclusive zarc/ e .github/) para a raiz de um repositório do GitHub com o GitHub Pages ativo, ou abra o index.html num servidor web.\r\n` +
+                `Arquivos copiados (${ok.length}):\r\n${ok.join('\r\n')}\r\n` + (falta.length ? `\r\nNão encontrados no servidor: ${falta.join(', ')}\r\n` : ''));
+            say('Compactando…'); expSave(await zip.generateAsync({type: 'blob', compression: 'DEFLATE', compressionOptions: {level: 6}}), `painel_copia_de_seguranca_${expDate()}.zip`);
+            return {ok, falta};
+        }
+        function expDialog() {
+            let d = document.getElementById('expDlg'); if (d) d.remove();
+            d = document.createElement('div'); d.id = 'expDlg'; d.className = 'gh-dlg';
+            const grupos = Object.entries(EXP_G).map(([g, nome]) => `<fieldset><legend><label><input type="checkbox" data-g="${g}" checked> ${nome}</label></legend>${EXP_DS.filter(x => x.g === g).map(x => `<label class="exp-it"><input type="checkbox" data-id="${x.id}" checked> <b>${x.aba}</b> <small>${rdEsc(x.t)}</small></label>`).join('')}</fieldset>`).join('');
+            d.innerHTML = `<div class="gh-box exp-box" role="dialog" aria-label="Exportar dados"><h3>📥 Exportar os dados do painel</h3>
+                <p>Planilhas Excel com tabelas prontas para análise e para carregar em outro painel: uma linha por registro, código IBGE dos municípios e uma aba LEIAME com fontes e unidades.</p>
+                <div class="exp-grid">${grupos}</div>
+                <div class="exp-modo"><b>Formato:</b> <label><input type="radio" name="expModo" value="one" checked> um arquivo Excel com uma aba por tabela</label>
+                    <label><input type="radio" name="expModo" value="zip"> um arquivo Excel por grupo (.zip)</label><label><input type="radio" name="expModo" value="files"> um arquivo Excel por grupo (downloads separados)</label></div>
+                <p class="gh-note">A produção municipal tem dezenas de milhares de linhas por tipo: a exportação completa leva de 30 segundos a alguns minutos, conforme o computador.</p>
+                <div class="exp-bk"><b>🗄️ Cópia de segurança completa (.zip)</b> — todos os arquivos publicados (index.html, dados-*.js, zarc/, radar.json, precos.json e scripts), exatamente como estão no site, para restaurar o painel. <button type="button" id="expBkBtn" class="gh-sec">Baixar cópia de segurança</button></div>
+                <div class="exp-msg" id="expMsg"></div>
+                <div class="gh-act"><span></span><button type="button" id="expCancel" class="gh-sec">Fechar</button><button type="button" id="expOk">Exportar planilhas</button></div></div>`;
+            document.body.appendChild(d);
+            const msg = t => { document.getElementById('expMsg').innerHTML = t; };
+            d.addEventListener('click', e => { if (e.target === d) d.remove(); });
+            d.querySelector('#expCancel').onclick = () => d.remove();
+            d.querySelectorAll('input[data-g]').forEach(c => c.onchange = () => d.querySelectorAll(`fieldset:has(input[data-g="${c.dataset.g}"]) input[data-id]`).forEach(x => { x.checked = c.checked; }));
+            const busy = on => d.querySelectorAll('button').forEach(b => { if (b.id !== 'expCancel') b.disabled = on; });
+            d.querySelector('#expOk').onclick = async () => {
+                const sel = new Set([...d.querySelectorAll('input[data-id]:checked')].map(x => x.dataset.id)); if (!sel.size) { msg('Marque ao menos uma tabela.'); return; }
+                busy(true); const t0 = Date.now();
+                try { const F = await expRun(sel, d.querySelector('input[name=expModo]:checked').value, t => msg('⏳ ' + t));
+                    msg(`✅ Pronto em ${Math.round((Date.now() - t0) / 1000)} s: ${F.length} tabela(s), ${F.reduce((s, x) => s + x.n, 0).toLocaleString('pt-BR')} linhas. Confira a pasta de downloads.`); }
+                catch (e) { msg('⚠ Não foi possível exportar: ' + rdEsc(e.message || String(e))); }
+                busy(false);
+            };
+            d.querySelector('#expBkBtn').onclick = async () => {
+                if (!/^https?:$/.test(location.protocol)) { msg('⚠ A cópia de segurança precisa do painel publicado (endereço https://…); aberto como arquivo local, o navegador não deixa ler os outros arquivos.'); return; }
+                busy(true);
+                try { const R = await expBackup(t => msg('⏳ ' + t)); msg(`✅ Cópia de segurança baixada: ${R.ok.length} arquivo(s).${R.falta.length ? ` Não encontrados: ${R.falta.join(', ')}.` : ''}`); }
+                catch (e) { msg('⚠ Não foi possível gerar a cópia: ' + rdEsc(e.message || String(e))); }
+                busy(false);
+            };
+        }
+        // ---------- dados de mercado sempre atuais em todas as abas ----------
+        // radar.json e precos.json são lidos logo ao abrir o painel (não só na aba Radar): as análises da Análise Crítica,
+        // do Comparativo e de Mandioca e Fruticultura usam as notícias, sínteses e cotações mais recentes que o robô publicou.
+        async function painelDadosVivos() {
+            if (!/^https?:$/.test(location.protocol)) return;
+            const [r, p] = await Promise.all([ghJson('radar.json'), ghJson('precos.json')]);
+            let mud = false;
+            if (p && (Array.isArray(p.ceasa) || Array.isArray(p.hf)) && (p.coletado || '') > (PC.data.coletado || '')) { p.hf = pcSemHF(p.hf); PC.data = p; PC.src = 'precos.json'; mud = true; }
+            if (r && Array.isArray(r.itens) && r.itens.length && (r.atualizado || '') > (RD.data.atualizado || '')) { rdMergeJson(r); mud = true; }
+            if (mud) painelReanalisa();
+        }
+        function painelReanalisa() {
+            try { ghStatus(); if (currentTab === 'ac') renderAC(); else if (currentTab === 'cp') cpRender(); else if (currentTab === 'mf') mfRender(false); else if (currentTab === 'radar') renderPrecos(); } catch (e) { console.warn('reanálise', e); }
+        }
+        window.addEventListener('load', () => setTimeout(painelDadosVivos, 1200));
         document.addEventListener('DOMContentLoaded', initDashboard);
     </script>
 
