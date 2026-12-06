@@ -1,0 +1,45 @@
+# Robô de atualização do Radar de Mercado (notícias + preços)
+# Coloque este arquivo no repositório do GitHub Pages em:  .github/workflows/atualizar.yml
+# (na raiz do repositório devem estar também index.html, radar_scraper.py e precos_scraper.py).
+#
+# Roda sozinho de segunda a sábado às 06:20 (Brasília) e, a qualquer momento, pelo botão
+# "🔄 Atualizar todos os dados" do painel (aba Radar de Mercado) ou por Actions → Run workflow.
+# Requer: Settings → Actions → General → Workflow permissions = "Read and write permissions".
+name: Atualizar dados do radar e dos precos
+on:
+  schedule:
+    - cron: "20 9 * * 1-6"
+  workflow_dispatch:
+    inputs:
+      paginas:
+        description: "Páginas por busca de notícias (1 = coleta diária; 5 a 10 = carga do histórico)"
+        default: "1"
+permissions:
+  contents: write
+concurrency:
+  group: atualizar-dados
+  cancel-in-progress: false
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests beautifulsoup4 lxml pandas openpyxl xlrd
+      - name: Notícias (radar.json)
+        run: python radar_scraper.py --paginas "${{ github.event.inputs.paginas || '1' }}" --manter-dias 730 --saida radar.json
+        continue-on-error: true
+      - name: Preços (precos.json)
+        run: python precos_scraper.py
+        continue-on-error: true
+      - name: Publicar
+        run: |
+          git config user.name "radar-bot"
+          git config user.email "radar-bot@users.noreply.github.com"
+          git add radar.json precos.json
+          git diff --cached --quiet || git commit -m "Radar e preços: atualização automática $(date +%F)"
+          git pull --rebase --autostash || true
+          git push
