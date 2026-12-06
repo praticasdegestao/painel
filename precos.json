@@ -1,6 +1,6 @@
 {
- "coletado": "2026-11-02",
- "src": "embutido",
+ "coletado": "2026-12-06",
+ "src": "precos.json",
  "cepea": [
   {
    "cult": "Mandioca",
@@ -28,7 +28,10 @@
     "2026-09-11",
     "2026-09-25",
     "2026-10-09",
-    "2026-10-16"
+    "2026-10-16",
+    "2026-10-30",
+    "2026-11-13",
+    "2026-11-20"
    ],
    "periodo": [
     "13 - 17/07/2026",
@@ -40,7 +43,10 @@
     "7 - 11/09/2026",
     "21 - 25/09/2026",
     "5 - 09/10/2026",
-    "12 - 16/10/2026"
+    "12 - 16/10/2026",
+    "26 - 30/10/2026",
+    "9 - 13/11/2026",
+    "16 - 20/11/2026"
    ],
    "fechamento": [
     "24/07/2026",
@@ -69,7 +75,10 @@
       3136.42,
       3175.31,
       3225.79,
-      3222.2
+      3222.2,
+      3191.36,
+      3262.37,
+      3262.85
      ]
     },
     {
@@ -86,7 +95,10 @@
       3172.27,
       3165.28,
       3180.61,
-      3190.77
+      3190.77,
+      3169.57,
+      3237.93,
+      3239.82
      ]
     },
     {
@@ -103,7 +115,10 @@
       3408.14,
       3451.95,
       3451.22,
-      3451.22
+      3451.22,
+      3520.91,
+      3628.82,
+      3674.22
      ]
     },
     {
@@ -120,7 +135,10 @@
       3217.9,
       3190.78,
       3212.74,
-      3226.52
+      3226.52,
+      3249.23,
+      3266.13,
+      3280.43
      ]
     },
     {
@@ -137,7 +155,10 @@
       3260.76,
       3260.79,
       3262.37,
-      3239.19
+      3239.19,
+      3265.05,
+      3304.43,
+      3330.81
      ]
     },
     {
@@ -154,13 +175,3709 @@
       3302.57,
       3318.05,
       3323.99,
-      3328.91
+      3328.91,
+      3317.97,
+      3331.02,
+      3333.4
      ]
     }
    ]
   }
  ],
  "ceasa": [
+  {
+   "cult": "Banana",
+   "produto": "Banana nanica",
+   "unidade": "kg",
+   "url": "https://www.noticiasagricolas.com.br/cotacoes/frutas/banana-nanica-prata-ceasas",
+   "fonte": "Notícias Agrícolas (Ceasas de Campinas, Belo Horizonte e Ceagesp)",
+   "total": null,
+   "hist": true,
+   "rows": [
+    {
+     "produto": "Banana nanica",
+     "praca": "Ceasa Campinas · Nanica-Extra",
+     "uf": "SP",
+     "data": "2026-12-04",
+     "freq": "Diário",
+     "preco": 3.67,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana nanica",
+     "praca": "Ceasa Campinas · Nanica-Extra",
+     "uf": "SP",
+     "data": "2026-12-03",
+     "freq": "Diário",
+     "preco": 3.67,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana nanica",
+     "praca": "Ceasa Campinas · Nanica-Extra",
+     "uf": "SP",
+     "data": "2026-12-02",
+     "freq": "Diário",
+     "preco": 3.67,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana nanica",
+     "praca": "Ceasa Campinas · Nanica-Extra",
+     "uf": "SP",
+     "data": "2026-12-01",
+     "freq": "Diário",
+     "preco": 3.67,
+     "var": 10.21
+    },
+    {
+     "produto": "Banana nanica",
+     "praca": "Ceasa Campinas · Nanica-Extra",
+     "uf": "SP",
+     "data": "2026-11-30",
+     "freq": "Diário",
+     "preco": 3.33,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana nanica",
+     "praca": "Ceasa Campinas · Nanica-Extra",
+     "uf": "SP",
+     "data": "2026-11-27",
+     "freq": "Diário",
+     "preco": 3.33,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana nanica",
+     "praca": "Ceasa Campinas · Nanica-Extra",
+     "uf": "SP",
+     "data": "2026-11-26",
+     "freq": "Diário",
+     "preco": 3.33,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana nanica",
+     "praca": "Ceasa Campinas · Nanica-Extra",
+     "uf": "SP",
+     "data": "2026-11-25",
+     "freq": "Diário",
+     "preco": 3.33,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana nanica",
+     "praca": "Ceasa Campinas · Nanica-Extra",
+     "uf": "SP",
+     "data": "2026-11-24",
+     "freq": "Diário",
+     "preco": 3.33,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana nanica",
+     "praca": "Ceasa Campinas · Nanica-Extra",
+     "uf": "SP",
+     "data": "2026-11-23",
+     "freq": "Diário",
+     "preco": 3.33,
+     "var": null
+    },
+    {
+     "produto": "Banana nanica",
+     "praca": "Ceasa Belo Horizonte · Nanica Climatizada 1ª",
+     "uf": "MG",
+     "data": "2026-12-04",
+     "freq": "Diário",
+     "preco": 2.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana nanica",
+     "praca": "Ceasa Belo Horizonte · Nanica Climatizada 1ª",
+     "uf": "MG",
+     "data": "2026-12-03",
+     "freq": "Diário",
+     "preco": 2.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana nanica",
+     "praca": "Ceasa Belo Horizonte · Nanica Climatizada 1ª",
+     "uf": "MG",
+     "data": "2026-12-02",
+     "freq": "Diário",
+     "preco": 2.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana nanica",
+     "praca": "Ceasa Belo Horizonte · Nanica Climatizada 1ª",
+     "uf": "MG",
+     "data": "2026-12-01",
+     "freq": "Diário",
+     "preco": 2.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana nanica",
+     "praca": "Ceasa Belo Horizonte · Nanica Climatizada 1ª",
+     "uf": "MG",
+     "data": "2026-11-30",
+     "freq": "Diário",
+     "preco": 2.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana nanica",
+     "praca": "Ceasa Belo Horizonte · Nanica Climatizada 1ª",
+     "uf": "MG",
+     "data": "2026-11-27",
+     "freq": "Diário",
+     "preco": 2.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana nanica",
+     "praca": "Ceasa Belo Horizonte · Nanica Climatizada 1ª",
+     "uf": "MG",
+     "data": "2026-11-26",
+     "freq": "Diário",
+     "preco": 2.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana nanica",
+     "praca": "Ceasa Belo Horizonte · Nanica Climatizada 1ª",
+     "uf": "MG",
+     "data": "2026-11-25",
+     "freq": "Diário",
+     "preco": 2.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana nanica",
+     "praca": "Ceasa Belo Horizonte · Nanica Climatizada 1ª",
+     "uf": "MG",
+     "data": "2026-11-24",
+     "freq": "Diário",
+     "preco": 2.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana nanica",
+     "praca": "Ceasa Belo Horizonte · Nanica Climatizada 1ª",
+     "uf": "MG",
+     "data": "2026-11-23",
+     "freq": "Diário",
+     "preco": 2.5,
+     "var": null
+    },
+    {
+     "produto": "Banana nanica",
+     "praca": "Ceagesp · Nanica 1ª",
+     "uf": "SP",
+     "data": "2026-12-04",
+     "freq": "Diário",
+     "preco": 3.14,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana nanica",
+     "praca": "Ceagesp · Nanica 1ª",
+     "uf": "SP",
+     "data": "2026-12-03",
+     "freq": "Diário",
+     "preco": 3.14,
+     "var": -2.18
+    },
+    {
+     "produto": "Banana nanica",
+     "praca": "Ceagesp · Nanica 1ª",
+     "uf": "SP",
+     "data": "2026-12-02",
+     "freq": "Diário",
+     "preco": 3.21,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana nanica",
+     "praca": "Ceagesp · Nanica 1ª",
+     "uf": "SP",
+     "data": "2026-12-01",
+     "freq": "Diário",
+     "preco": 3.21,
+     "var": 2.88
+    },
+    {
+     "produto": "Banana nanica",
+     "praca": "Ceagesp · Nanica 1ª",
+     "uf": "SP",
+     "data": "2026-11-30",
+     "freq": "Diário",
+     "preco": 3.12,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana nanica",
+     "praca": "Ceagesp · Nanica 1ª",
+     "uf": "SP",
+     "data": "2026-11-27",
+     "freq": "Diário",
+     "preco": 3.12,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana nanica",
+     "praca": "Ceagesp · Nanica 1ª",
+     "uf": "SP",
+     "data": "2026-11-26",
+     "freq": "Diário",
+     "preco": 3.12,
+     "var": 0.65
+    },
+    {
+     "produto": "Banana nanica",
+     "praca": "Ceagesp · Nanica 1ª",
+     "uf": "SP",
+     "data": "2026-11-25",
+     "freq": "Diário",
+     "preco": 3.1,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana nanica",
+     "praca": "Ceagesp · Nanica 1ª",
+     "uf": "SP",
+     "data": "2026-11-24",
+     "freq": "Diário",
+     "preco": 3.1,
+     "var": 1.31
+    },
+    {
+     "produto": "Banana nanica",
+     "praca": "Ceagesp · Nanica 1ª",
+     "uf": "SP",
+     "data": "2026-11-23",
+     "freq": "Diário",
+     "preco": 3.06,
+     "var": null
+    }
+   ]
+  },
+  {
+   "cult": "Banana",
+   "produto": "Banana prata",
+   "unidade": "kg",
+   "url": "https://www.noticiasagricolas.com.br/cotacoes/frutas/banana-nanica-prata-ceasas",
+   "fonte": "Notícias Agrícolas (Ceasas de Campinas, Belo Horizonte e Ceagesp)",
+   "total": null,
+   "hist": true,
+   "rows": [
+    {
+     "produto": "Banana prata",
+     "praca": "Ceasa Campinas · Prata-Extra",
+     "uf": "SP",
+     "data": "2026-12-04",
+     "freq": "Diário",
+     "preco": 5.33,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana prata",
+     "praca": "Ceasa Campinas · Prata-Extra",
+     "uf": "SP",
+     "data": "2026-12-03",
+     "freq": "Diário",
+     "preco": 5.33,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana prata",
+     "praca": "Ceasa Campinas · Prata-Extra",
+     "uf": "SP",
+     "data": "2026-12-02",
+     "freq": "Diário",
+     "preco": 5.33,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana prata",
+     "praca": "Ceasa Campinas · Prata-Extra",
+     "uf": "SP",
+     "data": "2026-12-01",
+     "freq": "Diário",
+     "preco": 5.33,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana prata",
+     "praca": "Ceasa Campinas · Prata-Extra",
+     "uf": "SP",
+     "data": "2026-11-30",
+     "freq": "Diário",
+     "preco": 5.33,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana prata",
+     "praca": "Ceasa Campinas · Prata-Extra",
+     "uf": "SP",
+     "data": "2026-11-27",
+     "freq": "Diário",
+     "preco": 5.33,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana prata",
+     "praca": "Ceasa Campinas · Prata-Extra",
+     "uf": "SP",
+     "data": "2026-11-26",
+     "freq": "Diário",
+     "preco": 5.33,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana prata",
+     "praca": "Ceasa Campinas · Prata-Extra",
+     "uf": "SP",
+     "data": "2026-11-25",
+     "freq": "Diário",
+     "preco": 5.33,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana prata",
+     "praca": "Ceasa Campinas · Prata-Extra",
+     "uf": "SP",
+     "data": "2026-11-24",
+     "freq": "Diário",
+     "preco": 5.33,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana prata",
+     "praca": "Ceasa Campinas · Prata-Extra",
+     "uf": "SP",
+     "data": "2026-11-23",
+     "freq": "Diário",
+     "preco": 5.33,
+     "var": null
+    },
+    {
+     "produto": "Banana prata",
+     "praca": "Ceasa Belo Horizonte · Prata Climatizada 1ª",
+     "uf": "MG",
+     "data": "2026-12-04",
+     "freq": "Diário",
+     "preco": 4.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana prata",
+     "praca": "Ceasa Belo Horizonte · Prata Climatizada 1ª",
+     "uf": "MG",
+     "data": "2026-12-03",
+     "freq": "Diário",
+     "preco": 4.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana prata",
+     "praca": "Ceasa Belo Horizonte · Prata Climatizada 1ª",
+     "uf": "MG",
+     "data": "2026-12-02",
+     "freq": "Diário",
+     "preco": 4.5,
+     "var": 12.5
+    },
+    {
+     "produto": "Banana prata",
+     "praca": "Ceasa Belo Horizonte · Prata Climatizada 1ª",
+     "uf": "MG",
+     "data": "2026-12-01",
+     "freq": "Diário",
+     "preco": 4.0,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana prata",
+     "praca": "Ceasa Belo Horizonte · Prata Climatizada 1ª",
+     "uf": "MG",
+     "data": "2026-11-30",
+     "freq": "Diário",
+     "preco": 4.0,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana prata",
+     "praca": "Ceasa Belo Horizonte · Prata Climatizada 1ª",
+     "uf": "MG",
+     "data": "2026-11-27",
+     "freq": "Diário",
+     "preco": 4.0,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana prata",
+     "praca": "Ceasa Belo Horizonte · Prata Climatizada 1ª",
+     "uf": "MG",
+     "data": "2026-11-26",
+     "freq": "Diário",
+     "preco": 4.0,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana prata",
+     "praca": "Ceasa Belo Horizonte · Prata Climatizada 1ª",
+     "uf": "MG",
+     "data": "2026-11-25",
+     "freq": "Diário",
+     "preco": 4.0,
+     "var": 14.29
+    },
+    {
+     "produto": "Banana prata",
+     "praca": "Ceasa Belo Horizonte · Prata Climatizada 1ª",
+     "uf": "MG",
+     "data": "2026-11-24",
+     "freq": "Diário",
+     "preco": 3.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana prata",
+     "praca": "Ceasa Belo Horizonte · Prata Climatizada 1ª",
+     "uf": "MG",
+     "data": "2026-11-23",
+     "freq": "Diário",
+     "preco": 3.5,
+     "var": null
+    },
+    {
+     "produto": "Banana prata",
+     "praca": "Ceagesp · Prata/SP 1ª",
+     "uf": "SP",
+     "data": "2026-12-04",
+     "freq": "Diário",
+     "preco": 3.97,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana prata",
+     "praca": "Ceagesp · Prata/SP 1ª",
+     "uf": "SP",
+     "data": "2026-12-03",
+     "freq": "Diário",
+     "preco": 3.97,
+     "var": -2.22
+    },
+    {
+     "produto": "Banana prata",
+     "praca": "Ceagesp · Prata/SP 1ª",
+     "uf": "SP",
+     "data": "2026-12-02",
+     "freq": "Diário",
+     "preco": 4.06,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana prata",
+     "praca": "Ceagesp · Prata/SP 1ª",
+     "uf": "SP",
+     "data": "2026-12-01",
+     "freq": "Diário",
+     "preco": 4.06,
+     "var": -10.38
+    },
+    {
+     "produto": "Banana prata",
+     "praca": "Ceagesp · Prata/SP 1ª",
+     "uf": "SP",
+     "data": "2026-11-30",
+     "freq": "Diário",
+     "preco": 4.53,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana prata",
+     "praca": "Ceagesp · Prata/SP 1ª",
+     "uf": "SP",
+     "data": "2026-11-27",
+     "freq": "Diário",
+     "preco": 4.53,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana prata",
+     "praca": "Ceagesp · Prata/SP 1ª",
+     "uf": "SP",
+     "data": "2026-11-26",
+     "freq": "Diário",
+     "preco": 4.53,
+     "var": -0.44
+    },
+    {
+     "produto": "Banana prata",
+     "praca": "Ceagesp · Prata/SP 1ª",
+     "uf": "SP",
+     "data": "2026-11-25",
+     "freq": "Diário",
+     "preco": 4.55,
+     "var": 0.0
+    },
+    {
+     "produto": "Banana prata",
+     "praca": "Ceagesp · Prata/SP 1ª",
+     "uf": "SP",
+     "data": "2026-11-24",
+     "freq": "Diário",
+     "preco": 4.55,
+     "var": 4.36
+    },
+    {
+     "produto": "Banana prata",
+     "praca": "Ceagesp · Prata/SP 1ª",
+     "uf": "SP",
+     "data": "2026-11-23",
+     "freq": "Diário",
+     "preco": 4.36,
+     "var": null
+    }
+   ]
+  },
+  {
+   "cult": "Abacaxi",
+   "produto": "Abacaxi pérola",
+   "unidade": "kg",
+   "url": "https://www.noticiasagricolas.com.br/cotacoes/frutas/abacaxi-ceasas",
+   "fonte": "Notícias Agrícolas (Ceasas de Campinas, Belo Horizonte e Ceagesp)",
+   "total": null,
+   "hist": true,
+   "rows": [
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceasa Campinas · Pérola-Graúdo",
+     "uf": "SP",
+     "data": "2026-12-04",
+     "freq": "Diário",
+     "preco": 4.17,
+     "var": 0.0
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceasa Campinas · Pérola-Graúdo",
+     "uf": "SP",
+     "data": "2026-12-03",
+     "freq": "Diário",
+     "preco": 4.17,
+     "var": 0.0
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceasa Campinas · Pérola-Graúdo",
+     "uf": "SP",
+     "data": "2026-12-02",
+     "freq": "Diário",
+     "preco": 4.17,
+     "var": 0.0
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceasa Campinas · Pérola-Graúdo",
+     "uf": "SP",
+     "data": "2026-12-01",
+     "freq": "Diário",
+     "preco": 4.17,
+     "var": 0.0
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceasa Campinas · Pérola-Graúdo",
+     "uf": "SP",
+     "data": "2026-11-30",
+     "freq": "Diário",
+     "preco": 4.17,
+     "var": 0.0
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceasa Campinas · Pérola-Graúdo",
+     "uf": "SP",
+     "data": "2026-11-27",
+     "freq": "Diário",
+     "preco": 4.17,
+     "var": 0.0
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceasa Campinas · Pérola-Graúdo",
+     "uf": "SP",
+     "data": "2026-11-26",
+     "freq": "Diário",
+     "preco": 4.17,
+     "var": 0.0
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceasa Campinas · Pérola-Graúdo",
+     "uf": "SP",
+     "data": "2026-11-25",
+     "freq": "Diário",
+     "preco": 4.17,
+     "var": 0.0
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceasa Campinas · Pérola-Graúdo",
+     "uf": "SP",
+     "data": "2026-11-24",
+     "freq": "Diário",
+     "preco": 4.17,
+     "var": 0.0
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceasa Campinas · Pérola-Graúdo",
+     "uf": "SP",
+     "data": "2026-11-23",
+     "freq": "Diário",
+     "preco": 4.17,
+     "var": null
+    }
+   ]
+  },
+  {
+   "cult": "Abacaxi",
+   "produto": "Abacaxi pérola",
+   "unidade": "dúzia",
+   "url": "https://www.noticiasagricolas.com.br/cotacoes/frutas/abacaxi-ceasas",
+   "fonte": "Notícias Agrícolas (Ceasas de Campinas, Belo Horizonte e Ceagesp)",
+   "total": null,
+   "hist": true,
+   "rows": [
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceasa Belo Horizonte · Pérola Médio MG",
+     "uf": "MG",
+     "data": "2026-12-04",
+     "freq": "Diário",
+     "preco": 70,
+     "var": 0.0
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceasa Belo Horizonte · Pérola Médio MG",
+     "uf": "MG",
+     "data": "2026-12-03",
+     "freq": "Diário",
+     "preco": 70,
+     "var": 0.0
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceasa Belo Horizonte · Pérola Médio MG",
+     "uf": "MG",
+     "data": "2026-12-02",
+     "freq": "Diário",
+     "preco": 70,
+     "var": 0.0
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceasa Belo Horizonte · Pérola Médio MG",
+     "uf": "MG",
+     "data": "2026-12-01",
+     "freq": "Diário",
+     "preco": 70,
+     "var": 40.0
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceasa Belo Horizonte · Pérola Médio MG",
+     "uf": "MG",
+     "data": "2026-11-30",
+     "freq": "Diário",
+     "preco": 50,
+     "var": 0.0
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceasa Belo Horizonte · Pérola Médio MG",
+     "uf": "MG",
+     "data": "2026-11-27",
+     "freq": "Diário",
+     "preco": 50,
+     "var": -28.57
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceasa Belo Horizonte · Pérola Médio MG",
+     "uf": "MG",
+     "data": "2026-11-26",
+     "freq": "Diário",
+     "preco": 70,
+     "var": 0.0
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceasa Belo Horizonte · Pérola Médio MG",
+     "uf": "MG",
+     "data": "2026-11-25",
+     "freq": "Diário",
+     "preco": 70,
+     "var": 16.67
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceasa Belo Horizonte · Pérola Médio MG",
+     "uf": "MG",
+     "data": "2026-11-24",
+     "freq": "Diário",
+     "preco": 60,
+     "var": 0.0
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceasa Belo Horizonte · Pérola Médio MG",
+     "uf": "MG",
+     "data": "2026-11-23",
+     "freq": "Diário",
+     "preco": 60,
+     "var": null
+    }
+   ]
+  },
+  {
+   "cult": "Abacaxi",
+   "produto": "Abacaxi pérola",
+   "unidade": "unidade",
+   "url": "https://www.noticiasagricolas.com.br/cotacoes/frutas/abacaxi-ceasas",
+   "fonte": "Notícias Agrícolas (Ceasas de Campinas, Belo Horizonte e Ceagesp)",
+   "total": null,
+   "hist": true,
+   "rows": [
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceagesp · Pérola - (08 Frutos)",
+     "uf": "SP",
+     "data": "2026-12-04",
+     "freq": "Diário",
+     "preco": 7.39,
+     "var": 0.0
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceagesp · Pérola - (08 Frutos)",
+     "uf": "SP",
+     "data": "2026-12-03",
+     "freq": "Diário",
+     "preco": 7.39,
+     "var": -0.81
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceagesp · Pérola - (08 Frutos)",
+     "uf": "SP",
+     "data": "2026-12-02",
+     "freq": "Diário",
+     "preco": 7.45,
+     "var": 0.0
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceagesp · Pérola - (08 Frutos)",
+     "uf": "SP",
+     "data": "2026-12-01",
+     "freq": "Diário",
+     "preco": 7.45,
+     "var": -2.23
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceagesp · Pérola - (08 Frutos)",
+     "uf": "SP",
+     "data": "2026-11-30",
+     "freq": "Diário",
+     "preco": 7.62,
+     "var": 0.0
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceagesp · Pérola - (08 Frutos)",
+     "uf": "SP",
+     "data": "2026-11-27",
+     "freq": "Diário",
+     "preco": 7.62,
+     "var": 0.0
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceagesp · Pérola - (08 Frutos)",
+     "uf": "SP",
+     "data": "2026-11-26",
+     "freq": "Diário",
+     "preco": 7.62,
+     "var": 0.79
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceagesp · Pérola - (08 Frutos)",
+     "uf": "SP",
+     "data": "2026-11-25",
+     "freq": "Diário",
+     "preco": 7.56,
+     "var": 0.0
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceagesp · Pérola - (08 Frutos)",
+     "uf": "SP",
+     "data": "2026-11-24",
+     "freq": "Diário",
+     "preco": 7.56,
+     "var": 1.75
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceagesp · Pérola - (08 Frutos)",
+     "uf": "SP",
+     "data": "2026-11-23",
+     "freq": "Diário",
+     "preco": 7.43,
+     "var": null
+    }
+   ]
+  },
+  {
+   "cult": "Mamão",
+   "produto": "Mamão formosa",
+   "unidade": "kg",
+   "url": "https://www.noticiasagricolas.com.br/cotacoes/frutas/mamao-ceasas",
+   "fonte": "Notícias Agrícolas (Ceasas de Campinas, Belo Horizonte e Ceagesp)",
+   "total": null,
+   "hist": true,
+   "rows": [
+    {
+     "produto": "Mamão formosa",
+     "praca": "Ceasa Campinas · Formosa-Extra",
+     "uf": "SP",
+     "data": "2026-12-04",
+     "freq": "Diário",
+     "preco": 7.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Mamão formosa",
+     "praca": "Ceasa Campinas · Formosa-Extra",
+     "uf": "SP",
+     "data": "2026-12-03",
+     "freq": "Diário",
+     "preco": 7.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Mamão formosa",
+     "praca": "Ceasa Campinas · Formosa-Extra",
+     "uf": "SP",
+     "data": "2026-12-02",
+     "freq": "Diário",
+     "preco": 7.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Mamão formosa",
+     "praca": "Ceasa Campinas · Formosa-Extra",
+     "uf": "SP",
+     "data": "2026-12-01",
+     "freq": "Diário",
+     "preco": 7.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Mamão formosa",
+     "praca": "Ceasa Campinas · Formosa-Extra",
+     "uf": "SP",
+     "data": "2026-11-30",
+     "freq": "Diário",
+     "preco": 7.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Mamão formosa",
+     "praca": "Ceasa Campinas · Formosa-Extra",
+     "uf": "SP",
+     "data": "2026-11-27",
+     "freq": "Diário",
+     "preco": 7.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Mamão formosa",
+     "praca": "Ceasa Campinas · Formosa-Extra",
+     "uf": "SP",
+     "data": "2026-11-26",
+     "freq": "Diário",
+     "preco": 7.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Mamão formosa",
+     "praca": "Ceasa Campinas · Formosa-Extra",
+     "uf": "SP",
+     "data": "2026-11-25",
+     "freq": "Diário",
+     "preco": 7.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Mamão formosa",
+     "praca": "Ceasa Campinas · Formosa-Extra",
+     "uf": "SP",
+     "data": "2026-11-24",
+     "freq": "Diário",
+     "preco": 7.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Mamão formosa",
+     "praca": "Ceasa Campinas · Formosa-Extra",
+     "uf": "SP",
+     "data": "2026-11-23",
+     "freq": "Diário",
+     "preco": 7.5,
+     "var": null
+    },
+    {
+     "produto": "Mamão formosa",
+     "praca": "Ceasa Belo Horizonte · Formosa Extra",
+     "uf": "MG",
+     "data": "2026-12-04",
+     "freq": "Diário",
+     "preco": 4.44,
+     "var": 0.0
+    },
+    {
+     "produto": "Mamão formosa",
+     "praca": "Ceasa Belo Horizonte · Formosa Extra",
+     "uf": "MG",
+     "data": "2026-12-03",
+     "freq": "Diário",
+     "preco": 4.44,
+     "var": 0.0
+    },
+    {
+     "produto": "Mamão formosa",
+     "praca": "Ceasa Belo Horizonte · Formosa Extra",
+     "uf": "MG",
+     "data": "2026-12-02",
+     "freq": "Diário",
+     "preco": 4.44,
+     "var": 0.0
+    },
+    {
+     "produto": "Mamão formosa",
+     "praca": "Ceasa Belo Horizonte · Formosa Extra",
+     "uf": "MG",
+     "data": "2026-12-01",
+     "freq": "Diário",
+     "preco": 4.44,
+     "var": 14.43
+    },
+    {
+     "produto": "Mamão formosa",
+     "praca": "Ceasa Belo Horizonte · Formosa Extra",
+     "uf": "MG",
+     "data": "2026-11-30",
+     "freq": "Diário",
+     "preco": 3.88,
+     "var": 0.0
+    },
+    {
+     "produto": "Mamão formosa",
+     "praca": "Ceasa Belo Horizonte · Formosa Extra",
+     "uf": "MG",
+     "data": "2026-11-27",
+     "freq": "Diário",
+     "preco": 3.88,
+     "var": 0.0
+    },
+    {
+     "produto": "Mamão formosa",
+     "praca": "Ceasa Belo Horizonte · Formosa Extra",
+     "uf": "MG",
+     "data": "2026-11-26",
+     "freq": "Diário",
+     "preco": 3.88,
+     "var": 0.0
+    },
+    {
+     "produto": "Mamão formosa",
+     "praca": "Ceasa Belo Horizonte · Formosa Extra",
+     "uf": "MG",
+     "data": "2026-11-25",
+     "freq": "Diário",
+     "preco": 3.88,
+     "var": 0.0
+    },
+    {
+     "produto": "Mamão formosa",
+     "praca": "Ceasa Belo Horizonte · Formosa Extra",
+     "uf": "MG",
+     "data": "2026-11-24",
+     "freq": "Diário",
+     "preco": 3.88,
+     "var": 0.0
+    },
+    {
+     "produto": "Mamão formosa",
+     "praca": "Ceasa Belo Horizonte · Formosa Extra",
+     "uf": "MG",
+     "data": "2026-11-23",
+     "freq": "Diário",
+     "preco": 3.88,
+     "var": null
+    },
+    {
+     "produto": "Mamão formosa",
+     "praca": "Ceagesp · Formosa (05 a 09 Frutos)",
+     "uf": "SP",
+     "data": "2026-12-04",
+     "freq": "Diário",
+     "preco": 7.2,
+     "var": 0.0
+    },
+    {
+     "produto": "Mamão formosa",
+     "praca": "Ceagesp · Formosa (05 a 09 Frutos)",
+     "uf": "SP",
+     "data": "2026-12-03",
+     "freq": "Diário",
+     "preco": 7.2,
+     "var": 8.93
+    },
+    {
+     "produto": "Mamão formosa",
+     "praca": "Ceagesp · Formosa (05 a 09 Frutos)",
+     "uf": "SP",
+     "data": "2026-12-02",
+     "freq": "Diário",
+     "preco": 6.61,
+     "var": 0.0
+    },
+    {
+     "produto": "Mamão formosa",
+     "praca": "Ceagesp · Formosa (05 a 09 Frutos)",
+     "uf": "SP",
+     "data": "2026-12-01",
+     "freq": "Diário",
+     "preco": 6.61,
+     "var": -4.76
+    },
+    {
+     "produto": "Mamão formosa",
+     "praca": "Ceagesp · Formosa (05 a 09 Frutos)",
+     "uf": "SP",
+     "data": "2026-11-30",
+     "freq": "Diário",
+     "preco": 6.94,
+     "var": 0.0
+    },
+    {
+     "produto": "Mamão formosa",
+     "praca": "Ceagesp · Formosa (05 a 09 Frutos)",
+     "uf": "SP",
+     "data": "2026-11-27",
+     "freq": "Diário",
+     "preco": 6.94,
+     "var": 0.0
+    },
+    {
+     "produto": "Mamão formosa",
+     "praca": "Ceagesp · Formosa (05 a 09 Frutos)",
+     "uf": "SP",
+     "data": "2026-11-26",
+     "freq": "Diário",
+     "preco": 6.94,
+     "var": 1.46
+    },
+    {
+     "produto": "Mamão formosa",
+     "praca": "Ceagesp · Formosa (05 a 09 Frutos)",
+     "uf": "SP",
+     "data": "2026-11-25",
+     "freq": "Diário",
+     "preco": 6.84,
+     "var": 0.0
+    },
+    {
+     "produto": "Mamão formosa",
+     "praca": "Ceagesp · Formosa (05 a 09 Frutos)",
+     "uf": "SP",
+     "data": "2026-11-24",
+     "freq": "Diário",
+     "preco": 6.84,
+     "var": -3.12
+    },
+    {
+     "produto": "Mamão formosa",
+     "praca": "Ceagesp · Formosa (05 a 09 Frutos)",
+     "uf": "SP",
+     "data": "2026-11-23",
+     "freq": "Diário",
+     "preco": 7.06,
+     "var": null
+    }
+   ]
+  },
+  {
+   "cult": "Mamão",
+   "produto": "Mamão havaí (papaya)",
+   "unidade": "kg",
+   "url": "https://www.noticiasagricolas.com.br/cotacoes/frutas/mamao-ceasas",
+   "fonte": "Notícias Agrícolas (Ceasas de Campinas, Belo Horizonte e Ceagesp)",
+   "total": null,
+   "hist": true,
+   "rows": [
+    {
+     "produto": "Mamão havaí (papaya)",
+     "praca": "Ceasa Campinas · Havaiano-Golden",
+     "uf": "SP",
+     "data": "2026-12-04",
+     "freq": "Diário",
+     "preco": 7.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Mamão havaí (papaya)",
+     "praca": "Ceasa Campinas · Havaiano-Golden",
+     "uf": "SP",
+     "data": "2026-12-03",
+     "freq": "Diário",
+     "preco": 7.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Mamão havaí (papaya)",
+     "praca": "Ceasa Campinas · Havaiano-Golden",
+     "uf": "SP",
+     "data": "2026-12-02",
+     "freq": "Diário",
+     "preco": 7.5,
+     "var": 15.38
+    },
+    {
+     "produto": "Mamão havaí (papaya)",
+     "praca": "Ceasa Campinas · Havaiano-Golden",
+     "uf": "SP",
+     "data": "2026-12-01",
+     "freq": "Diário",
+     "preco": 6.5,
+     "var": 8.33
+    },
+    {
+     "produto": "Mamão havaí (papaya)",
+     "praca": "Ceasa Campinas · Havaiano-Golden",
+     "uf": "SP",
+     "data": "2026-11-30",
+     "freq": "Diário",
+     "preco": 6.0,
+     "var": 0.0
+    },
+    {
+     "produto": "Mamão havaí (papaya)",
+     "praca": "Ceasa Campinas · Havaiano-Golden",
+     "uf": "SP",
+     "data": "2026-11-27",
+     "freq": "Diário",
+     "preco": 6.0,
+     "var": null
+    },
+    {
+     "produto": "Mamão havaí (papaya)",
+     "praca": "Ceasa Belo Horizonte · Haway Extra",
+     "uf": "MG",
+     "data": "2026-12-04",
+     "freq": "Diário",
+     "preco": 7.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Mamão havaí (papaya)",
+     "praca": "Ceasa Belo Horizonte · Haway Extra",
+     "uf": "MG",
+     "data": "2026-12-03",
+     "freq": "Diário",
+     "preco": 7.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Mamão havaí (papaya)",
+     "praca": "Ceasa Belo Horizonte · Haway Extra",
+     "uf": "MG",
+     "data": "2026-12-02",
+     "freq": "Diário",
+     "preco": 7.5,
+     "var": 71.62
+    },
+    {
+     "produto": "Mamão havaí (papaya)",
+     "praca": "Ceasa Belo Horizonte · Haway Extra",
+     "uf": "MG",
+     "data": "2026-12-01",
+     "freq": "Diário",
+     "preco": 4.37,
+     "var": -12.6
+    },
+    {
+     "produto": "Mamão havaí (papaya)",
+     "praca": "Ceasa Belo Horizonte · Haway Extra",
+     "uf": "MG",
+     "data": "2026-11-30",
+     "freq": "Diário",
+     "preco": 5.0,
+     "var": 0.0
+    },
+    {
+     "produto": "Mamão havaí (papaya)",
+     "praca": "Ceasa Belo Horizonte · Haway Extra",
+     "uf": "MG",
+     "data": "2026-11-27",
+     "freq": "Diário",
+     "preco": 5.0,
+     "var": 14.42
+    },
+    {
+     "produto": "Mamão havaí (papaya)",
+     "praca": "Ceasa Belo Horizonte · Haway Extra",
+     "uf": "MG",
+     "data": "2026-11-26",
+     "freq": "Diário",
+     "preco": 4.37,
+     "var": 0.0
+    },
+    {
+     "produto": "Mamão havaí (papaya)",
+     "praca": "Ceasa Belo Horizonte · Haway Extra",
+     "uf": "MG",
+     "data": "2026-11-25",
+     "freq": "Diário",
+     "preco": 4.37,
+     "var": 16.53
+    },
+    {
+     "produto": "Mamão havaí (papaya)",
+     "praca": "Ceasa Belo Horizonte · Haway Extra",
+     "uf": "MG",
+     "data": "2026-11-24",
+     "freq": "Diário",
+     "preco": 3.75,
+     "var": 0.0
+    },
+    {
+     "produto": "Mamão havaí (papaya)",
+     "praca": "Ceasa Belo Horizonte · Haway Extra",
+     "uf": "MG",
+     "data": "2026-11-23",
+     "freq": "Diário",
+     "preco": 3.75,
+     "var": null
+    },
+    {
+     "produto": "Mamão havaí (papaya)",
+     "praca": "Ceagesp · Havaí (15 a 18 Frutos)",
+     "uf": "SP",
+     "data": "2026-12-04",
+     "freq": "Diário",
+     "preco": 6.71,
+     "var": 0.0
+    },
+    {
+     "produto": "Mamão havaí (papaya)",
+     "praca": "Ceagesp · Havaí (15 a 18 Frutos)",
+     "uf": "SP",
+     "data": "2026-12-03",
+     "freq": "Diário",
+     "preco": 6.71,
+     "var": 10.0
+    },
+    {
+     "produto": "Mamão havaí (papaya)",
+     "praca": "Ceagesp · Havaí (15 a 18 Frutos)",
+     "uf": "SP",
+     "data": "2026-12-02",
+     "freq": "Diário",
+     "preco": 6.1,
+     "var": 0.0
+    },
+    {
+     "produto": "Mamão havaí (papaya)",
+     "praca": "Ceagesp · Havaí (15 a 18 Frutos)",
+     "uf": "SP",
+     "data": "2026-12-01",
+     "freq": "Diário",
+     "preco": 6.1,
+     "var": 21.27
+    },
+    {
+     "produto": "Mamão havaí (papaya)",
+     "praca": "Ceagesp · Havaí (15 a 18 Frutos)",
+     "uf": "SP",
+     "data": "2026-11-30",
+     "freq": "Diário",
+     "preco": 5.03,
+     "var": 0.0
+    },
+    {
+     "produto": "Mamão havaí (papaya)",
+     "praca": "Ceagesp · Havaí (15 a 18 Frutos)",
+     "uf": "SP",
+     "data": "2026-11-27",
+     "freq": "Diário",
+     "preco": 5.03,
+     "var": 0.0
+    },
+    {
+     "produto": "Mamão havaí (papaya)",
+     "praca": "Ceagesp · Havaí (15 a 18 Frutos)",
+     "uf": "SP",
+     "data": "2026-11-26",
+     "freq": "Diário",
+     "preco": 5.03,
+     "var": 5.67
+    },
+    {
+     "produto": "Mamão havaí (papaya)",
+     "praca": "Ceagesp · Havaí (15 a 18 Frutos)",
+     "uf": "SP",
+     "data": "2026-11-25",
+     "freq": "Diário",
+     "preco": 4.76,
+     "var": 0.0
+    },
+    {
+     "produto": "Mamão havaí (papaya)",
+     "praca": "Ceagesp · Havaí (15 a 18 Frutos)",
+     "uf": "SP",
+     "data": "2026-11-24",
+     "freq": "Diário",
+     "preco": 4.76,
+     "var": 2.37
+    },
+    {
+     "produto": "Mamão havaí (papaya)",
+     "praca": "Ceagesp · Havaí (15 a 18 Frutos)",
+     "uf": "SP",
+     "data": "2026-11-23",
+     "freq": "Diário",
+     "preco": 4.65,
+     "var": null
+    }
+   ]
+  },
+  {
+   "cult": "Maracujá",
+   "produto": "Maracujá azedo",
+   "unidade": "kg",
+   "url": "https://www.noticiasagricolas.com.br/cotacoes/frutas/maracuja-ceasas",
+   "fonte": "Notícias Agrícolas (Ceasas de Campinas, Belo Horizonte e Ceagesp)",
+   "total": null,
+   "hist": true,
+   "rows": [
+    {
+     "produto": "Maracujá azedo",
+     "praca": "Ceasa Campinas · Azedo-Extra",
+     "uf": "SP",
+     "data": "2026-12-04",
+     "freq": "Diário",
+     "preco": 13.64,
+     "var": 0.0
+    },
+    {
+     "produto": "Maracujá azedo",
+     "praca": "Ceasa Campinas · Azedo-Extra",
+     "uf": "SP",
+     "data": "2026-12-03",
+     "freq": "Diário",
+     "preco": 13.64,
+     "var": 0.0
+    },
+    {
+     "produto": "Maracujá azedo",
+     "praca": "Ceasa Campinas · Azedo-Extra",
+     "uf": "SP",
+     "data": "2026-12-02",
+     "freq": "Diário",
+     "preco": 13.64,
+     "var": 3.49
+    },
+    {
+     "produto": "Maracujá azedo",
+     "praca": "Ceasa Campinas · Azedo-Extra",
+     "uf": "SP",
+     "data": "2026-12-01",
+     "freq": "Diário",
+     "preco": 13.18,
+     "var": 0.0
+    },
+    {
+     "produto": "Maracujá azedo",
+     "praca": "Ceasa Campinas · Azedo-Extra",
+     "uf": "SP",
+     "data": "2026-11-30",
+     "freq": "Diário",
+     "preco": 13.18,
+     "var": 0.0
+    },
+    {
+     "produto": "Maracujá azedo",
+     "praca": "Ceasa Campinas · Azedo-Extra",
+     "uf": "SP",
+     "data": "2026-11-27",
+     "freq": "Diário",
+     "preco": 13.18,
+     "var": 3.53
+    },
+    {
+     "produto": "Maracujá azedo",
+     "praca": "Ceasa Campinas · Azedo-Extra",
+     "uf": "SP",
+     "data": "2026-11-26",
+     "freq": "Diário",
+     "preco": 12.73,
+     "var": 0.0
+    },
+    {
+     "produto": "Maracujá azedo",
+     "praca": "Ceasa Campinas · Azedo-Extra",
+     "uf": "SP",
+     "data": "2026-11-25",
+     "freq": "Diário",
+     "preco": 12.73,
+     "var": 0.0
+    },
+    {
+     "produto": "Maracujá azedo",
+     "praca": "Ceasa Campinas · Azedo-Extra",
+     "uf": "SP",
+     "data": "2026-11-24",
+     "freq": "Diário",
+     "preco": 12.73,
+     "var": 0.0
+    },
+    {
+     "produto": "Maracujá azedo",
+     "praca": "Ceasa Campinas · Azedo-Extra",
+     "uf": "SP",
+     "data": "2026-11-23",
+     "freq": "Diário",
+     "preco": 12.73,
+     "var": null
+    },
+    {
+     "produto": "Maracujá azedo",
+     "praca": "Ceasa Belo Horizonte · Azedo Extra AA",
+     "uf": "MG",
+     "data": "2026-11-30",
+     "freq": "Diário",
+     "preco": 7.77,
+     "var": 0.0
+    },
+    {
+     "produto": "Maracujá azedo",
+     "praca": "Ceasa Belo Horizonte · Azedo Extra AA",
+     "uf": "MG",
+     "data": "2026-11-27",
+     "freq": "Diário",
+     "preco": 7.77,
+     "var": 0.0
+    },
+    {
+     "produto": "Maracujá azedo",
+     "praca": "Ceasa Belo Horizonte · Azedo Extra AA",
+     "uf": "MG",
+     "data": "2026-11-26",
+     "freq": "Diário",
+     "preco": 7.77,
+     "var": 0.0
+    },
+    {
+     "produto": "Maracujá azedo",
+     "praca": "Ceasa Belo Horizonte · Azedo Extra AA",
+     "uf": "MG",
+     "data": "2026-11-25",
+     "freq": "Diário",
+     "preco": 7.77,
+     "var": 0.0
+    },
+    {
+     "produto": "Maracujá azedo",
+     "praca": "Ceasa Belo Horizonte · Azedo Extra AA",
+     "uf": "MG",
+     "data": "2026-11-24",
+     "freq": "Diário",
+     "preco": 7.77,
+     "var": 0.0
+    },
+    {
+     "produto": "Maracujá azedo",
+     "praca": "Ceasa Belo Horizonte · Azedo Extra AA",
+     "uf": "MG",
+     "data": "2026-11-23",
+     "freq": "Diário",
+     "preco": 7.77,
+     "var": null
+    },
+    {
+     "produto": "Maracujá azedo",
+     "praca": "Ceagesp · Azedo 4A",
+     "uf": "SP",
+     "data": "2026-12-04",
+     "freq": "Diário",
+     "preco": 12.74,
+     "var": 0.0
+    },
+    {
+     "produto": "Maracujá azedo",
+     "praca": "Ceagesp · Azedo 4A",
+     "uf": "SP",
+     "data": "2026-12-03",
+     "freq": "Diário",
+     "preco": 12.74,
+     "var": 4.77
+    },
+    {
+     "produto": "Maracujá azedo",
+     "praca": "Ceagesp · Azedo 4A",
+     "uf": "SP",
+     "data": "2026-12-02",
+     "freq": "Diário",
+     "preco": 12.16,
+     "var": 0.0
+    },
+    {
+     "produto": "Maracujá azedo",
+     "praca": "Ceagesp · Azedo 4A",
+     "uf": "SP",
+     "data": "2026-12-01",
+     "freq": "Diário",
+     "preco": 12.16,
+     "var": 10.75
+    },
+    {
+     "produto": "Maracujá azedo",
+     "praca": "Ceagesp · Azedo 4A",
+     "uf": "SP",
+     "data": "2026-11-30",
+     "freq": "Diário",
+     "preco": 10.98,
+     "var": 0.0
+    },
+    {
+     "produto": "Maracujá azedo",
+     "praca": "Ceagesp · Azedo 4A",
+     "uf": "SP",
+     "data": "2026-11-27",
+     "freq": "Diário",
+     "preco": 10.98,
+     "var": 0.0
+    },
+    {
+     "produto": "Maracujá azedo",
+     "praca": "Ceagesp · Azedo 4A",
+     "uf": "SP",
+     "data": "2026-11-26",
+     "freq": "Diário",
+     "preco": 10.98,
+     "var": -0.81
+    },
+    {
+     "produto": "Maracujá azedo",
+     "praca": "Ceagesp · Azedo 4A",
+     "uf": "SP",
+     "data": "2026-11-25",
+     "freq": "Diário",
+     "preco": 11.07,
+     "var": 0.0
+    },
+    {
+     "produto": "Maracujá azedo",
+     "praca": "Ceagesp · Azedo 4A",
+     "uf": "SP",
+     "data": "2026-11-24",
+     "freq": "Diário",
+     "preco": 11.07,
+     "var": 6.14
+    },
+    {
+     "produto": "Maracujá azedo",
+     "praca": "Ceagesp · Azedo 4A",
+     "uf": "SP",
+     "data": "2026-11-23",
+     "freq": "Diário",
+     "preco": 10.43,
+     "var": null
+    }
+   ]
+  },
+  {
+   "cult": "Maracujá",
+   "produto": "Maracujá doce",
+   "unidade": "kg",
+   "url": "https://www.noticiasagricolas.com.br/cotacoes/frutas/maracuja-ceasas",
+   "fonte": "Notícias Agrícolas (Ceasas de Campinas, Belo Horizonte e Ceagesp)",
+   "total": null,
+   "hist": true,
+   "rows": [
+    {
+     "produto": "Maracujá doce",
+     "praca": "Ceasa Campinas · Doce (T 06-15)",
+     "uf": "SP",
+     "data": "2026-12-04",
+     "freq": "Diário",
+     "preco": 18.33,
+     "var": 0.0
+    },
+    {
+     "produto": "Maracujá doce",
+     "praca": "Ceasa Campinas · Doce (T 06-15)",
+     "uf": "SP",
+     "data": "2026-12-03",
+     "freq": "Diário",
+     "preco": 18.33,
+     "var": 0.0
+    },
+    {
+     "produto": "Maracujá doce",
+     "praca": "Ceasa Campinas · Doce (T 06-15)",
+     "uf": "SP",
+     "data": "2026-12-02",
+     "freq": "Diário",
+     "preco": 18.33,
+     "var": 0.0
+    },
+    {
+     "produto": "Maracujá doce",
+     "praca": "Ceasa Campinas · Doce (T 06-15)",
+     "uf": "SP",
+     "data": "2026-12-01",
+     "freq": "Diário",
+     "preco": 18.33,
+     "var": 0.0
+    },
+    {
+     "produto": "Maracujá doce",
+     "praca": "Ceasa Campinas · Doce (T 06-15)",
+     "uf": "SP",
+     "data": "2026-11-30",
+     "freq": "Diário",
+     "preco": 18.33,
+     "var": 0.0
+    },
+    {
+     "produto": "Maracujá doce",
+     "praca": "Ceasa Campinas · Doce (T 06-15)",
+     "uf": "SP",
+     "data": "2026-11-27",
+     "freq": "Diário",
+     "preco": 18.33,
+     "var": 0.0
+    },
+    {
+     "produto": "Maracujá doce",
+     "praca": "Ceasa Campinas · Doce (T 06-15)",
+     "uf": "SP",
+     "data": "2026-11-26",
+     "freq": "Diário",
+     "preco": 18.33,
+     "var": 0.0
+    },
+    {
+     "produto": "Maracujá doce",
+     "praca": "Ceasa Campinas · Doce (T 06-15)",
+     "uf": "SP",
+     "data": "2026-11-25",
+     "freq": "Diário",
+     "preco": 18.33,
+     "var": 0.0
+    },
+    {
+     "produto": "Maracujá doce",
+     "praca": "Ceasa Campinas · Doce (T 06-15)",
+     "uf": "SP",
+     "data": "2026-11-24",
+     "freq": "Diário",
+     "preco": 18.33,
+     "var": 0.0
+    },
+    {
+     "produto": "Maracujá doce",
+     "praca": "Ceasa Campinas · Doce (T 06-15)",
+     "uf": "SP",
+     "data": "2026-11-23",
+     "freq": "Diário",
+     "preco": 18.33,
+     "var": null
+    },
+    {
+     "produto": "Maracujá doce",
+     "praca": "Ceasa Belo Horizonte · Doce",
+     "uf": "MG",
+     "data": "2026-12-04",
+     "freq": "Diário",
+     "preco": 30,
+     "var": 0.0
+    },
+    {
+     "produto": "Maracujá doce",
+     "praca": "Ceasa Belo Horizonte · Doce",
+     "uf": "MG",
+     "data": "2026-12-03",
+     "freq": "Diário",
+     "preco": 30,
+     "var": 0.0
+    },
+    {
+     "produto": "Maracujá doce",
+     "praca": "Ceasa Belo Horizonte · Doce",
+     "uf": "MG",
+     "data": "2026-12-02",
+     "freq": "Diário",
+     "preco": 30,
+     "var": 0.0
+    },
+    {
+     "produto": "Maracujá doce",
+     "praca": "Ceasa Belo Horizonte · Doce",
+     "uf": "MG",
+     "data": "2026-12-01",
+     "freq": "Diário",
+     "preco": 30,
+     "var": 0.0
+    },
+    {
+     "produto": "Maracujá doce",
+     "praca": "Ceasa Belo Horizonte · Doce",
+     "uf": "MG",
+     "data": "2026-11-30",
+     "freq": "Diário",
+     "preco": 30,
+     "var": 0.0
+    },
+    {
+     "produto": "Maracujá doce",
+     "praca": "Ceasa Belo Horizonte · Doce",
+     "uf": "MG",
+     "data": "2026-11-27",
+     "freq": "Diário",
+     "preco": 30,
+     "var": null
+    },
+    {
+     "produto": "Maracujá doce",
+     "praca": "Ceagesp · Doce (10 a 15 frutos)",
+     "uf": "SP",
+     "data": "2026-12-04",
+     "freq": "Diário",
+     "preco": 12,
+     "var": 0.0
+    },
+    {
+     "produto": "Maracujá doce",
+     "praca": "Ceagesp · Doce (10 a 15 frutos)",
+     "uf": "SP",
+     "data": "2026-12-03",
+     "freq": "Diário",
+     "preco": 12,
+     "var": 0.0
+    },
+    {
+     "produto": "Maracujá doce",
+     "praca": "Ceagesp · Doce (10 a 15 frutos)",
+     "uf": "SP",
+     "data": "2026-12-02",
+     "freq": "Diário",
+     "preco": 12,
+     "var": 0.0
+    },
+    {
+     "produto": "Maracujá doce",
+     "praca": "Ceagesp · Doce (10 a 15 frutos)",
+     "uf": "SP",
+     "data": "2026-12-01",
+     "freq": "Diário",
+     "preco": 12,
+     "var": 9.09
+    },
+    {
+     "produto": "Maracujá doce",
+     "praca": "Ceagesp · Doce (10 a 15 frutos)",
+     "uf": "SP",
+     "data": "2026-11-25",
+     "freq": "Diário",
+     "preco": 11,
+     "var": 0.0
+    },
+    {
+     "produto": "Maracujá doce",
+     "praca": "Ceagesp · Doce (10 a 15 frutos)",
+     "uf": "SP",
+     "data": "2026-11-24",
+     "freq": "Diário",
+     "preco": 11,
+     "var": -50.0
+    },
+    {
+     "produto": "Maracujá doce",
+     "praca": "Ceagesp · Doce (10 a 15 frutos)",
+     "uf": "SP",
+     "data": "2026-11-23",
+     "freq": "Diário",
+     "preco": 22,
+     "var": null
+    }
+   ]
+  },
+  {
+   "cult": "Citros",
+   "produto": "Laranja pêra",
+   "unidade": "kg",
+   "url": "https://www.noticiasagricolas.com.br/cotacoes/laranja/laranja-ceasas",
+   "fonte": "Notícias Agrícolas (Ceasas de Campinas, Belo Horizonte e Ceagesp)",
+   "total": null,
+   "hist": true,
+   "rows": [
+    {
+     "produto": "Laranja pêra",
+     "praca": "Ceasa Campinas · Laranja Pera Gde (11-12 DZ)",
+     "uf": "SP",
+     "data": "2026-12-04",
+     "freq": "Diário",
+     "preco": 2.2,
+     "var": 0.0
+    },
+    {
+     "produto": "Laranja pêra",
+     "praca": "Ceasa Campinas · Laranja Pera Gde (11-12 DZ)",
+     "uf": "SP",
+     "data": "2026-12-03",
+     "freq": "Diário",
+     "preco": 2.2,
+     "var": 0.0
+    },
+    {
+     "produto": "Laranja pêra",
+     "praca": "Ceasa Campinas · Laranja Pera Gde (11-12 DZ)",
+     "uf": "SP",
+     "data": "2026-12-02",
+     "freq": "Diário",
+     "preco": 2.2,
+     "var": 0.0
+    },
+    {
+     "produto": "Laranja pêra",
+     "praca": "Ceasa Campinas · Laranja Pera Gde (11-12 DZ)",
+     "uf": "SP",
+     "data": "2026-12-01",
+     "freq": "Diário",
+     "preco": 2.2,
+     "var": 0.0
+    },
+    {
+     "produto": "Laranja pêra",
+     "praca": "Ceasa Campinas · Laranja Pera Gde (11-12 DZ)",
+     "uf": "SP",
+     "data": "2026-11-30",
+     "freq": "Diário",
+     "preco": 2.2,
+     "var": 0.0
+    },
+    {
+     "produto": "Laranja pêra",
+     "praca": "Ceasa Campinas · Laranja Pera Gde (11-12 DZ)",
+     "uf": "SP",
+     "data": "2026-11-27",
+     "freq": "Diário",
+     "preco": 2.2,
+     "var": 0.0
+    },
+    {
+     "produto": "Laranja pêra",
+     "praca": "Ceasa Campinas · Laranja Pera Gde (11-12 DZ)",
+     "uf": "SP",
+     "data": "2026-11-26",
+     "freq": "Diário",
+     "preco": 2.2,
+     "var": 0.0
+    },
+    {
+     "produto": "Laranja pêra",
+     "praca": "Ceasa Campinas · Laranja Pera Gde (11-12 DZ)",
+     "uf": "SP",
+     "data": "2026-11-25",
+     "freq": "Diário",
+     "preco": 2.2,
+     "var": 0.0
+    },
+    {
+     "produto": "Laranja pêra",
+     "praca": "Ceasa Campinas · Laranja Pera Gde (11-12 DZ)",
+     "uf": "SP",
+     "data": "2026-11-24",
+     "freq": "Diário",
+     "preco": 2.2,
+     "var": 0.0
+    },
+    {
+     "produto": "Laranja pêra",
+     "praca": "Ceasa Campinas · Laranja Pera Gde (11-12 DZ)",
+     "uf": "SP",
+     "data": "2026-11-23",
+     "freq": "Diário",
+     "preco": 2.2,
+     "var": null
+    },
+    {
+     "produto": "Laranja pêra",
+     "praca": "Ceasa Belo Horizonte · Laranja Pera Extra",
+     "uf": "MG",
+     "data": "2026-12-04",
+     "freq": "Diário",
+     "preco": 2.25,
+     "var": 0.0
+    },
+    {
+     "produto": "Laranja pêra",
+     "praca": "Ceasa Belo Horizonte · Laranja Pera Extra",
+     "uf": "MG",
+     "data": "2026-12-03",
+     "freq": "Diário",
+     "preco": 2.25,
+     "var": 0.0
+    },
+    {
+     "produto": "Laranja pêra",
+     "praca": "Ceasa Belo Horizonte · Laranja Pera Extra",
+     "uf": "MG",
+     "data": "2026-12-02",
+     "freq": "Diário",
+     "preco": 2.25,
+     "var": 0.0
+    },
+    {
+     "produto": "Laranja pêra",
+     "praca": "Ceasa Belo Horizonte · Laranja Pera Extra",
+     "uf": "MG",
+     "data": "2026-12-01",
+     "freq": "Diário",
+     "preco": 2.25,
+     "var": 0.0
+    },
+    {
+     "produto": "Laranja pêra",
+     "praca": "Ceasa Belo Horizonte · Laranja Pera Extra",
+     "uf": "MG",
+     "data": "2026-11-30",
+     "freq": "Diário",
+     "preco": 2.25,
+     "var": 0.0
+    },
+    {
+     "produto": "Laranja pêra",
+     "praca": "Ceasa Belo Horizonte · Laranja Pera Extra",
+     "uf": "MG",
+     "data": "2026-11-27",
+     "freq": "Diário",
+     "preco": 2.25,
+     "var": 0.0
+    },
+    {
+     "produto": "Laranja pêra",
+     "praca": "Ceasa Belo Horizonte · Laranja Pera Extra",
+     "uf": "MG",
+     "data": "2026-11-26",
+     "freq": "Diário",
+     "preco": 2.25,
+     "var": 0.0
+    },
+    {
+     "produto": "Laranja pêra",
+     "praca": "Ceasa Belo Horizonte · Laranja Pera Extra",
+     "uf": "MG",
+     "data": "2026-11-25",
+     "freq": "Diário",
+     "preco": 2.25,
+     "var": 0.0
+    },
+    {
+     "produto": "Laranja pêra",
+     "praca": "Ceasa Belo Horizonte · Laranja Pera Extra",
+     "uf": "MG",
+     "data": "2026-11-24",
+     "freq": "Diário",
+     "preco": 2.25,
+     "var": 0.0
+    },
+    {
+     "produto": "Laranja pêra",
+     "praca": "Ceasa Belo Horizonte · Laranja Pera Extra",
+     "uf": "MG",
+     "data": "2026-11-23",
+     "freq": "Diário",
+     "preco": 2.25,
+     "var": null
+    },
+    {
+     "produto": "Laranja pêra",
+     "praca": "Ceagesp · Laranja Pera (13 a 15 DZ)",
+     "uf": "SP",
+     "data": "2026-12-04",
+     "freq": "Diário",
+     "preco": 1.79,
+     "var": 0.0
+    },
+    {
+     "produto": "Laranja pêra",
+     "praca": "Ceagesp · Laranja Pera (13 a 15 DZ)",
+     "uf": "SP",
+     "data": "2026-12-03",
+     "freq": "Diário",
+     "preco": 1.79,
+     "var": -0.56
+    },
+    {
+     "produto": "Laranja pêra",
+     "praca": "Ceagesp · Laranja Pera (13 a 15 DZ)",
+     "uf": "SP",
+     "data": "2026-12-02",
+     "freq": "Diário",
+     "preco": 1.8,
+     "var": 0.0
+    },
+    {
+     "produto": "Laranja pêra",
+     "praca": "Ceagesp · Laranja Pera (13 a 15 DZ)",
+     "uf": "SP",
+     "data": "2026-12-01",
+     "freq": "Diário",
+     "preco": 1.8,
+     "var": 0.56
+    },
+    {
+     "produto": "Laranja pêra",
+     "praca": "Ceagesp · Laranja Pera (13 a 15 DZ)",
+     "uf": "SP",
+     "data": "2026-11-30",
+     "freq": "Diário",
+     "preco": 1.79,
+     "var": 0.0
+    },
+    {
+     "produto": "Laranja pêra",
+     "praca": "Ceagesp · Laranja Pera (13 a 15 DZ)",
+     "uf": "SP",
+     "data": "2026-11-27",
+     "freq": "Diário",
+     "preco": 1.79,
+     "var": 0.0
+    },
+    {
+     "produto": "Laranja pêra",
+     "praca": "Ceagesp · Laranja Pera (13 a 15 DZ)",
+     "uf": "SP",
+     "data": "2026-11-26",
+     "freq": "Diário",
+     "preco": 1.79,
+     "var": -1.65
+    },
+    {
+     "produto": "Laranja pêra",
+     "praca": "Ceagesp · Laranja Pera (13 a 15 DZ)",
+     "uf": "SP",
+     "data": "2026-11-25",
+     "freq": "Diário",
+     "preco": 1.82,
+     "var": 0.0
+    },
+    {
+     "produto": "Laranja pêra",
+     "praca": "Ceagesp · Laranja Pera (13 a 15 DZ)",
+     "uf": "SP",
+     "data": "2026-11-24",
+     "freq": "Diário",
+     "preco": 1.82,
+     "var": 0.55
+    },
+    {
+     "produto": "Laranja pêra",
+     "praca": "Ceagesp · Laranja Pera (13 a 15 DZ)",
+     "uf": "SP",
+     "data": "2026-11-23",
+     "freq": "Diário",
+     "preco": 1.81,
+     "var": null
+    }
+   ]
+  },
+  {
+   "cult": "Citros",
+   "produto": "Limão tahiti",
+   "unidade": "kg",
+   "url": "https://www.noticiasagricolas.com.br/cotacoes/frutas/limao-tahiti-ceasas",
+   "fonte": "Notícias Agrícolas (Ceasas de Campinas, Belo Horizonte e Ceagesp)",
+   "total": null,
+   "hist": true,
+   "rows": [
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Campinas · Extra",
+     "uf": "SP",
+     "data": "2026-12-04",
+     "freq": "Diário",
+     "preco": 8.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Campinas · Extra",
+     "uf": "SP",
+     "data": "2026-12-03",
+     "freq": "Diário",
+     "preco": 8.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Campinas · Extra",
+     "uf": "SP",
+     "data": "2026-12-02",
+     "freq": "Diário",
+     "preco": 8.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Campinas · Extra",
+     "uf": "SP",
+     "data": "2026-12-01",
+     "freq": "Diário",
+     "preco": 8.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Campinas · Extra",
+     "uf": "SP",
+     "data": "2026-11-30",
+     "freq": "Diário",
+     "preco": 8.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Campinas · Extra",
+     "uf": "SP",
+     "data": "2026-11-27",
+     "freq": "Diário",
+     "preco": 8.5,
+     "var": -10.53
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Campinas · Extra",
+     "uf": "SP",
+     "data": "2026-11-26",
+     "freq": "Diário",
+     "preco": 9.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Campinas · Extra",
+     "uf": "SP",
+     "data": "2026-11-25",
+     "freq": "Diário",
+     "preco": 9.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Campinas · Extra",
+     "uf": "SP",
+     "data": "2026-11-24",
+     "freq": "Diário",
+     "preco": 9.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Campinas · Extra",
+     "uf": "SP",
+     "data": "2026-11-23",
+     "freq": "Diário",
+     "preco": 9.5,
+     "var": null
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Campinas · Especial",
+     "uf": "SP",
+     "data": "2026-12-04",
+     "freq": "Diário",
+     "preco": 7.0,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Campinas · Especial",
+     "uf": "SP",
+     "data": "2026-12-03",
+     "freq": "Diário",
+     "preco": 7.0,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Campinas · Especial",
+     "uf": "SP",
+     "data": "2026-12-02",
+     "freq": "Diário",
+     "preco": 7.0,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Campinas · Especial",
+     "uf": "SP",
+     "data": "2026-12-01",
+     "freq": "Diário",
+     "preco": 7.0,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Campinas · Especial",
+     "uf": "SP",
+     "data": "2026-11-30",
+     "freq": "Diário",
+     "preco": 7.0,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Campinas · Especial",
+     "uf": "SP",
+     "data": "2026-11-27",
+     "freq": "Diário",
+     "preco": 7.0,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Campinas · Especial",
+     "uf": "SP",
+     "data": "2026-11-26",
+     "freq": "Diário",
+     "preco": 7.0,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Campinas · Especial",
+     "uf": "SP",
+     "data": "2026-11-25",
+     "freq": "Diário",
+     "preco": 7.0,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Campinas · Especial",
+     "uf": "SP",
+     "data": "2026-11-24",
+     "freq": "Diário",
+     "preco": 7.0,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Campinas · Especial",
+     "uf": "SP",
+     "data": "2026-11-23",
+     "freq": "Diário",
+     "preco": 7.0,
+     "var": null
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Campinas · Primeira",
+     "uf": "SP",
+     "data": "2026-12-04",
+     "freq": "Diário",
+     "preco": 4.0,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Campinas · Primeira",
+     "uf": "SP",
+     "data": "2026-12-03",
+     "freq": "Diário",
+     "preco": 4.0,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Campinas · Primeira",
+     "uf": "SP",
+     "data": "2026-12-02",
+     "freq": "Diário",
+     "preco": 4.0,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Campinas · Primeira",
+     "uf": "SP",
+     "data": "2026-12-01",
+     "freq": "Diário",
+     "preco": 4.0,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Campinas · Primeira",
+     "uf": "SP",
+     "data": "2026-11-30",
+     "freq": "Diário",
+     "preco": 4.0,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Campinas · Primeira",
+     "uf": "SP",
+     "data": "2026-11-27",
+     "freq": "Diário",
+     "preco": 4.0,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Campinas · Primeira",
+     "uf": "SP",
+     "data": "2026-11-26",
+     "freq": "Diário",
+     "preco": 4.0,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Campinas · Primeira",
+     "uf": "SP",
+     "data": "2026-11-25",
+     "freq": "Diário",
+     "preco": 4.0,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Campinas · Primeira",
+     "uf": "SP",
+     "data": "2026-11-24",
+     "freq": "Diário",
+     "preco": 4.0,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Campinas · Primeira",
+     "uf": "SP",
+     "data": "2026-11-23",
+     "freq": "Diário",
+     "preco": 4.0,
+     "var": null
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Belo Horizonte · Extra",
+     "uf": "MG",
+     "data": "2026-12-04",
+     "freq": "Diário",
+     "preco": 4,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Belo Horizonte · Extra",
+     "uf": "MG",
+     "data": "2026-12-03",
+     "freq": "Diário",
+     "preco": 4,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Belo Horizonte · Extra",
+     "uf": "MG",
+     "data": "2026-12-02",
+     "freq": "Diário",
+     "preco": 4,
+     "var": -11.11
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Belo Horizonte · Extra",
+     "uf": "MG",
+     "data": "2026-12-01",
+     "freq": "Diário",
+     "preco": 4.5,
+     "var": -40.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Belo Horizonte · Extra",
+     "uf": "MG",
+     "data": "2026-11-30",
+     "freq": "Diário",
+     "preco": 7.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Belo Horizonte · Extra",
+     "uf": "MG",
+     "data": "2026-11-27",
+     "freq": "Diário",
+     "preco": 7.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Belo Horizonte · Extra",
+     "uf": "MG",
+     "data": "2026-11-26",
+     "freq": "Diário",
+     "preco": 7.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Belo Horizonte · Extra",
+     "uf": "MG",
+     "data": "2026-11-25",
+     "freq": "Diário",
+     "preco": 7.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Belo Horizonte · Extra",
+     "uf": "MG",
+     "data": "2026-11-24",
+     "freq": "Diário",
+     "preco": 7.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Belo Horizonte · Extra",
+     "uf": "MG",
+     "data": "2026-11-23",
+     "freq": "Diário",
+     "preco": 7.5,
+     "var": null
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Belo Horizonte · Especial",
+     "uf": "MG",
+     "data": "2026-12-01",
+     "freq": "Diário",
+     "preco": 3,
+     "var": -14.29
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Belo Horizonte · Especial",
+     "uf": "MG",
+     "data": "2026-11-30",
+     "freq": "Diário",
+     "preco": 3.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Belo Horizonte · Especial",
+     "uf": "MG",
+     "data": "2026-11-27",
+     "freq": "Diário",
+     "preco": 3.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Belo Horizonte · Especial",
+     "uf": "MG",
+     "data": "2026-11-26",
+     "freq": "Diário",
+     "preco": 3.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Belo Horizonte · Especial",
+     "uf": "MG",
+     "data": "2026-11-25",
+     "freq": "Diário",
+     "preco": 3.5,
+     "var": -12.5
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Belo Horizonte · Especial",
+     "uf": "MG",
+     "data": "2026-11-24",
+     "freq": "Diário",
+     "preco": 4,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceasa Belo Horizonte · Especial",
+     "uf": "MG",
+     "data": "2026-11-23",
+     "freq": "Diário",
+     "preco": 4,
+     "var": null
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceagesp · 15 a 18 DZ",
+     "uf": "SP",
+     "data": "2026-12-04",
+     "freq": "Diário",
+     "preco": 5.32,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceagesp · 15 a 18 DZ",
+     "uf": "SP",
+     "data": "2026-12-03",
+     "freq": "Diário",
+     "preco": 5.32,
+     "var": -13.92
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceagesp · 15 a 18 DZ",
+     "uf": "SP",
+     "data": "2026-12-02",
+     "freq": "Diário",
+     "preco": 6.18,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceagesp · 15 a 18 DZ",
+     "uf": "SP",
+     "data": "2026-12-01",
+     "freq": "Diário",
+     "preco": 6.18,
+     "var": 7.11
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceagesp · 15 a 18 DZ",
+     "uf": "SP",
+     "data": "2026-11-30",
+     "freq": "Diário",
+     "preco": 5.77,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceagesp · 15 a 18 DZ",
+     "uf": "SP",
+     "data": "2026-11-27",
+     "freq": "Diário",
+     "preco": 5.77,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceagesp · 15 a 18 DZ",
+     "uf": "SP",
+     "data": "2026-11-26",
+     "freq": "Diário",
+     "preco": 5.77,
+     "var": -19.97
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceagesp · 15 a 18 DZ",
+     "uf": "SP",
+     "data": "2026-11-25",
+     "freq": "Diário",
+     "preco": 7.21,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceagesp · 15 a 18 DZ",
+     "uf": "SP",
+     "data": "2026-11-24",
+     "freq": "Diário",
+     "preco": 7.21,
+     "var": -3.22
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceagesp · 15 a 18 DZ",
+     "uf": "SP",
+     "data": "2026-11-23",
+     "freq": "Diário",
+     "preco": 7.45,
+     "var": null
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceagesp · 21 a 27 DZ",
+     "uf": "SP",
+     "data": "2026-12-04",
+     "freq": "Diário",
+     "preco": 3.99,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceagesp · 21 a 27 DZ",
+     "uf": "SP",
+     "data": "2026-12-03",
+     "freq": "Diário",
+     "preco": 3.99,
+     "var": -13.07
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceagesp · 21 a 27 DZ",
+     "uf": "SP",
+     "data": "2026-12-02",
+     "freq": "Diário",
+     "preco": 4.59,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceagesp · 21 a 27 DZ",
+     "uf": "SP",
+     "data": "2026-12-01",
+     "freq": "Diário",
+     "preco": 4.59,
+     "var": -0.65
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceagesp · 21 a 27 DZ",
+     "uf": "SP",
+     "data": "2026-11-30",
+     "freq": "Diário",
+     "preco": 4.62,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceagesp · 21 a 27 DZ",
+     "uf": "SP",
+     "data": "2026-11-27",
+     "freq": "Diário",
+     "preco": 4.62,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceagesp · 21 a 27 DZ",
+     "uf": "SP",
+     "data": "2026-11-26",
+     "freq": "Diário",
+     "preco": 4.62,
+     "var": -13.97
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceagesp · 21 a 27 DZ",
+     "uf": "SP",
+     "data": "2026-11-25",
+     "freq": "Diário",
+     "preco": 5.37,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceagesp · 21 a 27 DZ",
+     "uf": "SP",
+     "data": "2026-11-24",
+     "freq": "Diário",
+     "preco": 5.37,
+     "var": -2.19
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceagesp · 21 a 27 DZ",
+     "uf": "SP",
+     "data": "2026-11-23",
+     "freq": "Diário",
+     "preco": 5.49,
+     "var": null
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceagesp · Acima de 31 DZ",
+     "uf": "SP",
+     "data": "2026-12-04",
+     "freq": "Diário",
+     "preco": 2.26,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceagesp · Acima de 31 DZ",
+     "uf": "SP",
+     "data": "2026-12-03",
+     "freq": "Diário",
+     "preco": 2.26,
+     "var": -20.14
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceagesp · Acima de 31 DZ",
+     "uf": "SP",
+     "data": "2026-12-02",
+     "freq": "Diário",
+     "preco": 2.83,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceagesp · Acima de 31 DZ",
+     "uf": "SP",
+     "data": "2026-12-01",
+     "freq": "Diário",
+     "preco": 2.83,
+     "var": 0.35
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceagesp · Acima de 31 DZ",
+     "uf": "SP",
+     "data": "2026-11-30",
+     "freq": "Diário",
+     "preco": 2.82,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceagesp · Acima de 31 DZ",
+     "uf": "SP",
+     "data": "2026-11-27",
+     "freq": "Diário",
+     "preco": 2.82,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceagesp · Acima de 31 DZ",
+     "uf": "SP",
+     "data": "2026-11-26",
+     "freq": "Diário",
+     "preco": 2.82,
+     "var": -13.23
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceagesp · Acima de 31 DZ",
+     "uf": "SP",
+     "data": "2026-11-25",
+     "freq": "Diário",
+     "preco": 3.25,
+     "var": 0.0
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceagesp · Acima de 31 DZ",
+     "uf": "SP",
+     "data": "2026-11-24",
+     "freq": "Diário",
+     "preco": 3.25,
+     "var": -10.47
+    },
+    {
+     "produto": "Limão tahiti",
+     "praca": "Ceagesp · Acima de 31 DZ",
+     "uf": "SP",
+     "data": "2026-11-23",
+     "freq": "Diário",
+     "preco": 3.63,
+     "var": null
+    }
+   ]
+  },
+  {
+   "cult": "Citros",
+   "produto": "Tangerina murcote",
+   "unidade": "kg",
+   "url": "https://www.noticiasagricolas.com.br/cotacoes/frutas/tangerina-ceasas",
+   "fonte": "Notícias Agrícolas (Ceasas de Campinas, Belo Horizonte e Ceagesp)",
+   "total": null,
+   "hist": true,
+   "rows": [
+    {
+     "produto": "Tangerina murcote",
+     "praca": "Ceasa Campinas · Murcott",
+     "uf": "SP",
+     "data": "2026-12-04",
+     "freq": "Diário",
+     "preco": 5.0,
+     "var": 0.0
+    },
+    {
+     "produto": "Tangerina murcote",
+     "praca": "Ceasa Campinas · Murcott",
+     "uf": "SP",
+     "data": "2026-12-03",
+     "freq": "Diário",
+     "preco": 5.0,
+     "var": 0.0
+    },
+    {
+     "produto": "Tangerina murcote",
+     "praca": "Ceasa Campinas · Murcott",
+     "uf": "SP",
+     "data": "2026-12-02",
+     "freq": "Diário",
+     "preco": 5.0,
+     "var": 0.0
+    },
+    {
+     "produto": "Tangerina murcote",
+     "praca": "Ceasa Campinas · Murcott",
+     "uf": "SP",
+     "data": "2026-12-01",
+     "freq": "Diário",
+     "preco": 5.0,
+     "var": 0.0
+    },
+    {
+     "produto": "Tangerina murcote",
+     "praca": "Ceasa Campinas · Murcott",
+     "uf": "SP",
+     "data": "2026-11-30",
+     "freq": "Diário",
+     "preco": 5.0,
+     "var": 0.0
+    },
+    {
+     "produto": "Tangerina murcote",
+     "praca": "Ceasa Campinas · Murcott",
+     "uf": "SP",
+     "data": "2026-11-27",
+     "freq": "Diário",
+     "preco": 5.0,
+     "var": 0.0
+    },
+    {
+     "produto": "Tangerina murcote",
+     "praca": "Ceasa Campinas · Murcott",
+     "uf": "SP",
+     "data": "2026-11-26",
+     "freq": "Diário",
+     "preco": 5.0,
+     "var": 0.0
+    },
+    {
+     "produto": "Tangerina murcote",
+     "praca": "Ceasa Campinas · Murcott",
+     "uf": "SP",
+     "data": "2026-11-25",
+     "freq": "Diário",
+     "preco": 5.0,
+     "var": 0.0
+    },
+    {
+     "produto": "Tangerina murcote",
+     "praca": "Ceasa Campinas · Murcott",
+     "uf": "SP",
+     "data": "2026-11-24",
+     "freq": "Diário",
+     "preco": 5.0,
+     "var": 0.0
+    },
+    {
+     "produto": "Tangerina murcote",
+     "praca": "Ceasa Campinas · Murcott",
+     "uf": "SP",
+     "data": "2026-11-23",
+     "freq": "Diário",
+     "preco": 5.0,
+     "var": null
+    },
+    {
+     "produto": "Tangerina murcote",
+     "praca": "Ceasa Belo Horizonte · Murcott Graúda",
+     "uf": "MG",
+     "data": "2026-12-04",
+     "freq": "Diário",
+     "preco": 4,
+     "var": 0.0
+    },
+    {
+     "produto": "Tangerina murcote",
+     "praca": "Ceasa Belo Horizonte · Murcott Graúda",
+     "uf": "MG",
+     "data": "2026-12-03",
+     "freq": "Diário",
+     "preco": 4,
+     "var": 0.0
+    },
+    {
+     "produto": "Tangerina murcote",
+     "praca": "Ceasa Belo Horizonte · Murcott Graúda",
+     "uf": "MG",
+     "data": "2026-12-02",
+     "freq": "Diário",
+     "preco": 4,
+     "var": -20.0
+    },
+    {
+     "produto": "Tangerina murcote",
+     "praca": "Ceasa Belo Horizonte · Murcott Graúda",
+     "uf": "MG",
+     "data": "2026-12-01",
+     "freq": "Diário",
+     "preco": 5,
+     "var": -16.67
+    },
+    {
+     "produto": "Tangerina murcote",
+     "praca": "Ceasa Belo Horizonte · Murcott Graúda",
+     "uf": "MG",
+     "data": "2026-11-30",
+     "freq": "Diário",
+     "preco": 6,
+     "var": 0.0
+    },
+    {
+     "produto": "Tangerina murcote",
+     "praca": "Ceasa Belo Horizonte · Murcott Graúda",
+     "uf": "MG",
+     "data": "2026-11-27",
+     "freq": "Diário",
+     "preco": 6,
+     "var": -16.9
+    },
+    {
+     "produto": "Tangerina murcote",
+     "praca": "Ceasa Belo Horizonte · Murcott Graúda",
+     "uf": "MG",
+     "data": "2026-11-26",
+     "freq": "Diário",
+     "preco": 7.22,
+     "var": 0.0
+    },
+    {
+     "produto": "Tangerina murcote",
+     "praca": "Ceasa Belo Horizonte · Murcott Graúda",
+     "uf": "MG",
+     "data": "2026-11-25",
+     "freq": "Diário",
+     "preco": 7.22,
+     "var": 20.33
+    },
+    {
+     "produto": "Tangerina murcote",
+     "praca": "Ceasa Belo Horizonte · Murcott Graúda",
+     "uf": "MG",
+     "data": "2026-11-24",
+     "freq": "Diário",
+     "preco": 6,
+     "var": 0.0
+    },
+    {
+     "produto": "Tangerina murcote",
+     "praca": "Ceasa Belo Horizonte · Murcott Graúda",
+     "uf": "MG",
+     "data": "2026-11-23",
+     "freq": "Diário",
+     "preco": 6,
+     "var": null
+    },
+    {
+     "produto": "Tangerina murcote",
+     "praca": "Ceagesp · Murcote (03 a 04 DZ)",
+     "uf": "SP",
+     "data": "2026-12-04",
+     "freq": "Diário",
+     "preco": 4.95,
+     "var": 0.0
+    },
+    {
+     "produto": "Tangerina murcote",
+     "praca": "Ceagesp · Murcote (03 a 04 DZ)",
+     "uf": "SP",
+     "data": "2026-12-03",
+     "freq": "Diário",
+     "preco": 4.95,
+     "var": 15.12
+    },
+    {
+     "produto": "Tangerina murcote",
+     "praca": "Ceagesp · Murcote (03 a 04 DZ)",
+     "uf": "SP",
+     "data": "2026-12-02",
+     "freq": "Diário",
+     "preco": 4.3,
+     "var": 0.0
+    },
+    {
+     "produto": "Tangerina murcote",
+     "praca": "Ceagesp · Murcote (03 a 04 DZ)",
+     "uf": "SP",
+     "data": "2026-12-01",
+     "freq": "Diário",
+     "preco": 4.3,
+     "var": -36.01
+    },
+    {
+     "produto": "Tangerina murcote",
+     "praca": "Ceagesp · Murcote (03 a 04 DZ)",
+     "uf": "SP",
+     "data": "2026-11-30",
+     "freq": "Diário",
+     "preco": 6.72,
+     "var": 0.0
+    },
+    {
+     "produto": "Tangerina murcote",
+     "praca": "Ceagesp · Murcote (03 a 04 DZ)",
+     "uf": "SP",
+     "data": "2026-11-27",
+     "freq": "Diário",
+     "preco": 6.72,
+     "var": 0.0
+    },
+    {
+     "produto": "Tangerina murcote",
+     "praca": "Ceagesp · Murcote (03 a 04 DZ)",
+     "uf": "SP",
+     "data": "2026-11-26",
+     "freq": "Diário",
+     "preco": 6.72,
+     "var": 7.87
+    },
+    {
+     "produto": "Tangerina murcote",
+     "praca": "Ceagesp · Murcote (03 a 04 DZ)",
+     "uf": "SP",
+     "data": "2026-11-25",
+     "freq": "Diário",
+     "preco": 6.23,
+     "var": 0.0
+    },
+    {
+     "produto": "Tangerina murcote",
+     "praca": "Ceagesp · Murcote (03 a 04 DZ)",
+     "uf": "SP",
+     "data": "2026-11-24",
+     "freq": "Diário",
+     "preco": 6.23,
+     "var": 28.19
+    },
+    {
+     "produto": "Tangerina murcote",
+     "praca": "Ceagesp · Murcote (03 a 04 DZ)",
+     "uf": "SP",
+     "data": "2026-11-23",
+     "freq": "Diário",
+     "preco": 4.86,
+     "var": null
+    }
+   ]
+  },
+  {
+   "cult": "Citros",
+   "produto": "Tangerina ponkan",
+   "unidade": "kg",
+   "url": "https://www.noticiasagricolas.com.br/cotacoes/frutas/tangerina-ceasas",
+   "fonte": "Notícias Agrícolas (Ceasas de Campinas, Belo Horizonte e Ceagesp)",
+   "total": null,
+   "hist": true,
+   "rows": [
+    {
+     "produto": "Tangerina ponkan",
+     "praca": "Ceasa Belo Horizonte · Ponkan Graúda",
+     "uf": "MG",
+     "data": "2026-12-04",
+     "freq": "Diário",
+     "preco": 6.66,
+     "var": 0.0
+    },
+    {
+     "produto": "Tangerina ponkan",
+     "praca": "Ceasa Belo Horizonte · Ponkan Graúda",
+     "uf": "MG",
+     "data": "2026-12-03",
+     "freq": "Diário",
+     "preco": 6.66,
+     "var": 0.0
+    },
+    {
+     "produto": "Tangerina ponkan",
+     "praca": "Ceasa Belo Horizonte · Ponkan Graúda",
+     "uf": "MG",
+     "data": "2026-12-02",
+     "freq": "Diário",
+     "preco": 6.66,
+     "var": 0.0
+    },
+    {
+     "produto": "Tangerina ponkan",
+     "praca": "Ceasa Belo Horizonte · Ponkan Graúda",
+     "uf": "MG",
+     "data": "2026-12-01",
+     "freq": "Diário",
+     "preco": 6.66,
+     "var": 0.0
+    },
+    {
+     "produto": "Tangerina ponkan",
+     "praca": "Ceasa Belo Horizonte · Ponkan Graúda",
+     "uf": "MG",
+     "data": "2026-11-30",
+     "freq": "Diário",
+     "preco": 6.66,
+     "var": 0.0
+    },
+    {
+     "produto": "Tangerina ponkan",
+     "praca": "Ceasa Belo Horizonte · Ponkan Graúda",
+     "uf": "MG",
+     "data": "2026-11-27",
+     "freq": "Diário",
+     "preco": 6.66,
+     "var": 0.0
+    },
+    {
+     "produto": "Tangerina ponkan",
+     "praca": "Ceasa Belo Horizonte · Ponkan Graúda",
+     "uf": "MG",
+     "data": "2026-11-26",
+     "freq": "Diário",
+     "preco": 6.66,
+     "var": 0.0
+    },
+    {
+     "produto": "Tangerina ponkan",
+     "praca": "Ceasa Belo Horizonte · Ponkan Graúda",
+     "uf": "MG",
+     "data": "2026-11-25",
+     "freq": "Diário",
+     "preco": 6.66,
+     "var": 0.0
+    },
+    {
+     "produto": "Tangerina ponkan",
+     "praca": "Ceasa Belo Horizonte · Ponkan Graúda",
+     "uf": "MG",
+     "data": "2026-11-24",
+     "freq": "Diário",
+     "preco": 6.66,
+     "var": 0.0
+    },
+    {
+     "produto": "Tangerina ponkan",
+     "praca": "Ceasa Belo Horizonte · Ponkan Graúda",
+     "uf": "MG",
+     "data": "2026-11-23",
+     "freq": "Diário",
+     "preco": 6.66,
+     "var": null
+    }
+   ]
+  },
+  {
+   "cult": "Mandioca",
+   "produto": "Mandioca descascada e embalada",
+   "unidade": "kg",
+   "url": "https://www.noticiasagricolas.com.br/cotacoes/mandioca/mandioca-ceasas",
+   "fonte": "Notícias Agrícolas (Ceasas de Campinas, Belo Horizonte e Ceagesp)",
+   "total": null,
+   "hist": true,
+   "rows": [
+    {
+     "produto": "Mandioca descascada e embalada",
+     "praca": "Ceasa Campinas · Descascada e embalada",
+     "uf": "SP",
+     "data": "2026-12-04",
+     "freq": "Diário",
+     "preco": 5.0,
+     "var": 0.0
+    },
+    {
+     "produto": "Mandioca descascada e embalada",
+     "praca": "Ceasa Campinas · Descascada e embalada",
+     "uf": "SP",
+     "data": "2026-12-03",
+     "freq": "Diário",
+     "preco": 5.0,
+     "var": 0.0
+    },
+    {
+     "produto": "Mandioca descascada e embalada",
+     "praca": "Ceasa Campinas · Descascada e embalada",
+     "uf": "SP",
+     "data": "2026-12-02",
+     "freq": "Diário",
+     "preco": 5.0,
+     "var": 0.0
+    },
+    {
+     "produto": "Mandioca descascada e embalada",
+     "praca": "Ceasa Campinas · Descascada e embalada",
+     "uf": "SP",
+     "data": "2026-12-01",
+     "freq": "Diário",
+     "preco": 5.0,
+     "var": 0.0
+    },
+    {
+     "produto": "Mandioca descascada e embalada",
+     "praca": "Ceasa Campinas · Descascada e embalada",
+     "uf": "SP",
+     "data": "2026-11-30",
+     "freq": "Diário",
+     "preco": 5.0,
+     "var": 0.0
+    },
+    {
+     "produto": "Mandioca descascada e embalada",
+     "praca": "Ceasa Campinas · Descascada e embalada",
+     "uf": "SP",
+     "data": "2026-11-27",
+     "freq": "Diário",
+     "preco": 5.0,
+     "var": 0.0
+    },
+    {
+     "produto": "Mandioca descascada e embalada",
+     "praca": "Ceasa Campinas · Descascada e embalada",
+     "uf": "SP",
+     "data": "2026-11-26",
+     "freq": "Diário",
+     "preco": 5.0,
+     "var": 0.0
+    },
+    {
+     "produto": "Mandioca descascada e embalada",
+     "praca": "Ceasa Campinas · Descascada e embalada",
+     "uf": "SP",
+     "data": "2026-11-25",
+     "freq": "Diário",
+     "preco": 5.0,
+     "var": 0.0
+    },
+    {
+     "produto": "Mandioca descascada e embalada",
+     "praca": "Ceasa Campinas · Descascada e embalada",
+     "uf": "SP",
+     "data": "2026-11-24",
+     "freq": "Diário",
+     "preco": 5.0,
+     "var": 0.0
+    },
+    {
+     "produto": "Mandioca descascada e embalada",
+     "praca": "Ceasa Campinas · Descascada e embalada",
+     "uf": "SP",
+     "data": "2026-11-23",
+     "freq": "Diário",
+     "preco": 5.0,
+     "var": null
+    }
+   ]
+  },
+  {
+   "cult": "Mandioca",
+   "produto": "Mandioca / aipim",
+   "unidade": "kg",
+   "url": "https://www.noticiasagricolas.com.br/cotacoes/mandioca/mandioca-ceasas",
+   "fonte": "Notícias Agrícolas (Ceasas de Campinas, Belo Horizonte e Ceagesp)",
+   "total": null,
+   "hist": true,
+   "rows": [
+    {
+     "produto": "Mandioca / aipim",
+     "praca": "Ceasa Campinas · Extra",
+     "uf": "SP",
+     "data": "2026-12-04",
+     "freq": "Diário",
+     "preco": 1.74,
+     "var": 0.0
+    },
+    {
+     "produto": "Mandioca / aipim",
+     "praca": "Ceasa Campinas · Extra",
+     "uf": "SP",
+     "data": "2026-12-03",
+     "freq": "Diário",
+     "preco": 1.74,
+     "var": 0.0
+    },
+    {
+     "produto": "Mandioca / aipim",
+     "praca": "Ceasa Campinas · Extra",
+     "uf": "SP",
+     "data": "2026-12-02",
+     "freq": "Diário",
+     "preco": 1.74,
+     "var": 0.0
+    },
+    {
+     "produto": "Mandioca / aipim",
+     "praca": "Ceasa Campinas · Extra",
+     "uf": "SP",
+     "data": "2026-12-01",
+     "freq": "Diário",
+     "preco": 1.74,
+     "var": 0.0
+    },
+    {
+     "produto": "Mandioca / aipim",
+     "praca": "Ceasa Campinas · Extra",
+     "uf": "SP",
+     "data": "2026-11-30",
+     "freq": "Diário",
+     "preco": 1.74,
+     "var": 0.0
+    },
+    {
+     "produto": "Mandioca / aipim",
+     "praca": "Ceasa Campinas · Extra",
+     "uf": "SP",
+     "data": "2026-11-27",
+     "freq": "Diário",
+     "preco": 1.74,
+     "var": 0.0
+    },
+    {
+     "produto": "Mandioca / aipim",
+     "praca": "Ceasa Campinas · Extra",
+     "uf": "SP",
+     "data": "2026-11-26",
+     "freq": "Diário",
+     "preco": 1.74,
+     "var": 0.0
+    },
+    {
+     "produto": "Mandioca / aipim",
+     "praca": "Ceasa Campinas · Extra",
+     "uf": "SP",
+     "data": "2026-11-25",
+     "freq": "Diário",
+     "preco": 1.74,
+     "var": 0.0
+    },
+    {
+     "produto": "Mandioca / aipim",
+     "praca": "Ceasa Campinas · Extra",
+     "uf": "SP",
+     "data": "2026-11-24",
+     "freq": "Diário",
+     "preco": 1.74,
+     "var": 0.0
+    },
+    {
+     "produto": "Mandioca / aipim",
+     "praca": "Ceasa Campinas · Extra",
+     "uf": "SP",
+     "data": "2026-11-23",
+     "freq": "Diário",
+     "preco": 1.74,
+     "var": null
+    },
+    {
+     "produto": "Mandioca / aipim",
+     "praca": "Ceasa Belo Horizonte · Mandioca Amarela Extra",
+     "uf": "MG",
+     "data": "2026-12-04",
+     "freq": "Diário",
+     "preco": 1.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Mandioca / aipim",
+     "praca": "Ceasa Belo Horizonte · Mandioca Amarela Extra",
+     "uf": "MG",
+     "data": "2026-12-03",
+     "freq": "Diário",
+     "preco": 1.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Mandioca / aipim",
+     "praca": "Ceasa Belo Horizonte · Mandioca Amarela Extra",
+     "uf": "MG",
+     "data": "2026-12-02",
+     "freq": "Diário",
+     "preco": 1.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Mandioca / aipim",
+     "praca": "Ceasa Belo Horizonte · Mandioca Amarela Extra",
+     "uf": "MG",
+     "data": "2026-12-01",
+     "freq": "Diário",
+     "preco": 1.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Mandioca / aipim",
+     "praca": "Ceasa Belo Horizonte · Mandioca Amarela Extra",
+     "uf": "MG",
+     "data": "2026-11-30",
+     "freq": "Diário",
+     "preco": 1.5,
+     "var": 0.0
+    },
+    {
+     "produto": "Mandioca / aipim",
+     "praca": "Ceasa Belo Horizonte · Mandioca Amarela Extra",
+     "uf": "MG",
+     "data": "2026-11-27",
+     "freq": "Diário",
+     "preco": 1.5,
+     "var": -14.29
+    },
+    {
+     "produto": "Mandioca / aipim",
+     "praca": "Ceasa Belo Horizonte · Mandioca Amarela Extra",
+     "uf": "MG",
+     "data": "2026-11-26",
+     "freq": "Diário",
+     "preco": 1.75,
+     "var": 0.0
+    },
+    {
+     "produto": "Mandioca / aipim",
+     "praca": "Ceasa Belo Horizonte · Mandioca Amarela Extra",
+     "uf": "MG",
+     "data": "2026-11-25",
+     "freq": "Diário",
+     "preco": 1.75,
+     "var": 0.0
+    },
+    {
+     "produto": "Mandioca / aipim",
+     "praca": "Ceasa Belo Horizonte · Mandioca Amarela Extra",
+     "uf": "MG",
+     "data": "2026-11-24",
+     "freq": "Diário",
+     "preco": 1.75,
+     "var": 0.0
+    },
+    {
+     "produto": "Mandioca / aipim",
+     "praca": "Ceasa Belo Horizonte · Mandioca Amarela Extra",
+     "uf": "MG",
+     "data": "2026-11-23",
+     "freq": "Diário",
+     "preco": 1.75,
+     "var": null
+    },
+    {
+     "produto": "Mandioca / aipim",
+     "praca": "Ceagesp · Graúda",
+     "uf": "SP",
+     "data": "2026-12-04",
+     "freq": "Diário",
+     "preco": 1.65,
+     "var": 0.0
+    },
+    {
+     "produto": "Mandioca / aipim",
+     "praca": "Ceagesp · Graúda",
+     "uf": "SP",
+     "data": "2026-12-03",
+     "freq": "Diário",
+     "preco": 1.65,
+     "var": 2.48
+    },
+    {
+     "produto": "Mandioca / aipim",
+     "praca": "Ceagesp · Graúda",
+     "uf": "SP",
+     "data": "2026-12-02",
+     "freq": "Diário",
+     "preco": 1.61,
+     "var": 0.0
+    },
+    {
+     "produto": "Mandioca / aipim",
+     "praca": "Ceagesp · Graúda",
+     "uf": "SP",
+     "data": "2026-12-01",
+     "freq": "Diário",
+     "preco": 1.61,
+     "var": 0.0
+    },
+    {
+     "produto": "Mandioca / aipim",
+     "praca": "Ceagesp · Graúda",
+     "uf": "SP",
+     "data": "2026-11-30",
+     "freq": "Diário",
+     "preco": 1.61,
+     "var": 0.0
+    },
+    {
+     "produto": "Mandioca / aipim",
+     "praca": "Ceagesp · Graúda",
+     "uf": "SP",
+     "data": "2026-11-27",
+     "freq": "Diário",
+     "preco": 1.61,
+     "var": 0.0
+    },
+    {
+     "produto": "Mandioca / aipim",
+     "praca": "Ceagesp · Graúda",
+     "uf": "SP",
+     "data": "2026-11-26",
+     "freq": "Diário",
+     "preco": 1.61,
+     "var": 2.55
+    },
+    {
+     "produto": "Mandioca / aipim",
+     "praca": "Ceagesp · Graúda",
+     "uf": "SP",
+     "data": "2026-11-25",
+     "freq": "Diário",
+     "preco": 1.57,
+     "var": 0.0
+    },
+    {
+     "produto": "Mandioca / aipim",
+     "praca": "Ceagesp · Graúda",
+     "uf": "SP",
+     "data": "2026-11-24",
+     "freq": "Diário",
+     "preco": 1.57,
+     "var": -3.09
+    },
+    {
+     "produto": "Mandioca / aipim",
+     "praca": "Ceagesp · Graúda",
+     "uf": "SP",
+     "data": "2026-11-23",
+     "freq": "Diário",
+     "preco": 1.62,
+     "var": null
+    },
+    {
+     "produto": "Mandioca / aipim",
+     "praca": "Ceagesp · Miúda",
+     "uf": "SP",
+     "data": "2026-12-04",
+     "freq": "Diário",
+     "preco": 1.53,
+     "var": 0.0
+    },
+    {
+     "produto": "Mandioca / aipim",
+     "praca": "Ceagesp · Miúda",
+     "uf": "SP",
+     "data": "2026-12-03",
+     "freq": "Diário",
+     "preco": 1.53,
+     "var": 6.25
+    },
+    {
+     "produto": "Mandioca / aipim",
+     "praca": "Ceagesp · Miúda",
+     "uf": "SP",
+     "data": "2026-12-02",
+     "freq": "Diário",
+     "preco": 1.44,
+     "var": 0.0
+    },
+    {
+     "produto": "Mandioca / aipim",
+     "praca": "Ceagesp · Miúda",
+     "uf": "SP",
+     "data": "2026-12-01",
+     "freq": "Diário",
+     "preco": 1.44,
+     "var": -5.26
+    },
+    {
+     "produto": "Mandioca / aipim",
+     "praca": "Ceagesp · Miúda",
+     "uf": "SP",
+     "data": "2026-11-30",
+     "freq": "Diário",
+     "preco": 1.52,
+     "var": 0.0
+    },
+    {
+     "produto": "Mandioca / aipim",
+     "praca": "Ceagesp · Miúda",
+     "uf": "SP",
+     "data": "2026-11-27",
+     "freq": "Diário",
+     "preco": 1.52,
+     "var": 0.0
+    },
+    {
+     "produto": "Mandioca / aipim",
+     "praca": "Ceagesp · Miúda",
+     "uf": "SP",
+     "data": "2026-11-26",
+     "freq": "Diário",
+     "preco": 1.52,
+     "var": 2.7
+    },
+    {
+     "produto": "Mandioca / aipim",
+     "praca": "Ceagesp · Miúda",
+     "uf": "SP",
+     "data": "2026-11-25",
+     "freq": "Diário",
+     "preco": 1.48,
+     "var": 0.0
+    },
+    {
+     "produto": "Mandioca / aipim",
+     "praca": "Ceagesp · Miúda",
+     "uf": "SP",
+     "data": "2026-11-24",
+     "freq": "Diário",
+     "preco": 1.48,
+     "var": 4.23
+    },
+    {
+     "produto": "Mandioca / aipim",
+     "praca": "Ceagesp · Miúda",
+     "uf": "SP",
+     "data": "2026-11-23",
+     "freq": "Diário",
+     "preco": 1.42,
+     "var": null
+    }
+   ]
+  },
   {
    "cult": "Mandioca",
    "produto": "Mandioca / aipim",
@@ -1972,8 +5689,8 @@
   }
  ],
  "obs": [
-  "Agrolink: as listas por praça mostram as 20 primeiras de cada página (o restante fica atrás do botão “Carregar mais”); nas páginas com histórico (laranja pêra, maracujá azedo e mamão) foram lidas as 30 cotações mais recentes.",
-  "A página https://www.agrolink.com.br/cotacoes/frutas/maracuja (cotações de caixas em Juazeiro/BA e Jaguaquara/BA) não exibia os valores no HTML no momento da coleta, por isso não entrou.",
+  "Ceasas: Notícias Agrícolas (Campinas, Belo Horizonte e Ceagesp, cotação diária, até 04/12/2026) e Agrolink (até 19 Ceasas; o site não publica cotações novas desde 04/11/2026).",
   "Agrolink informa que os preços das Ceasas são referenciais e não auditados."
- ]
+ ],
+ "erros": []
 }

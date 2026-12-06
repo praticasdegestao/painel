@@ -1,7 +1,254 @@
 {
- "atualizado": "2026-11-29",
+ "atualizado": "2026-12-06",
  "metodo": "Curadoria manual (matérias abertas e conferidas) + coleta automática diária nos feeds RSS dos veículos (canal geral e busca por cultura); cultura e tema por palavras-chave.",
  "itens": [
+  {
+   "data": "2026-12-05",
+   "titulo": "GR Responde: A produção de abacaxi está perdendo a qualidade?",
+   "veiculo": "Globo Rural",
+   "orgao": "",
+   "culturas": [
+    "Abacaxi"
+   ],
+   "temas": [
+    "Produção",
+    "Mercado"
+   ],
+   "resumo": "Leitor de Bauru (SP) relata dificuldade para achar abacaxi em bom estado; a revista discute o que afeta a qualidade da fruta que chega ao varejo.",
+   "url": "https://globorural.globo.com/vida-na-fazenda/gr-responde/noticia/2026/12/gr-responde-a-producao-de-abacaxi-esta-perdendo-a-qualidade.ghtml"
+  },
+  {
+   "data": "2026-12-04",
+   "titulo": "Preços da laranja de mesa e do limão tahiti caem no início de dezembro",
+   "veiculo": "Globo Rural",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Preços"
+   ],
+   "resumo": "Indicadores do Cepea mostram laranja de mesa e limão tahiti ainda em queda no começo de dezembro.",
+   "url": "https://globorural.globo.com/agricultura/laranja/noticia/2026/12/precos-da-laranja-de-mesa-e-do-limao-tahiti-caem-no-inicio-de-dezembro.ghtml"
+  },
+  {
+   "data": "2026-12-04",
+   "titulo": "Banana desvaloriza quase 50% em SC, produtores enfrentam prejuízo nas lavouras e Joinville pode decretar emergência",
+   "veiculo": "ND+",
+   "orgao": "",
+   "culturas": [
+    "Banana"
+   ],
+   "temas": [
+    "Preços",
+    "Políticas"
+   ],
+   "resumo": "Com o preço quase pela metade, bananicultores catarinenses operam no prejuízo; a Câmara de Joinville cobra decreto de emergência para viabilizar renegociação de dívidas e apoio aos agricultores.",
+   "url": "https://ndmais.com.br/economia/agronegocios/banana-desvaloriza-produtores-prejuizo-lavouras-decretar-emergencia/"
+  },
+  {
+   "data": "2026-12-04",
+   "titulo": "BANANA/CEPEA: Clima favorável ameniza queda sazonal da oferta e preços sobem em Delfinópolis",
+   "veiculo": "HF Brasil (Cepea)",
+   "orgao": "",
+   "culturas": [
+    "Banana"
+   ],
+   "temas": [
+    "Preços",
+    "Clima"
+   ],
+   "resumo": "Na semana de 30/11 a 04/12, a prata de primeira chegou a R$ 3,65/kg em Delfinópolis (MG), 17% acima da semana anterior: oferta restrita, mas maior que o esperado graças ao clima; há expectativa de novas altas com a demanda do início do mês.",
+   "url": "https://www.hfbrasil.org.br/br/banana-cepea-clima-favoravel-ameniza-queda-sazonal-da-oferta-e-precos-sobem-em-delfinopolis.aspx"
+  },
+  {
+   "data": "2026-12-04",
+   "titulo": "Primeiras bananas cultivadas na Rússia chegam aos supermercados de Moscovo",
+   "veiculo": "Agroportal (Portugal)",
+   "orgao": "",
+   "culturas": [
+    "Banana"
+   ],
+   "temas": [
+    "Mercado",
+    "P&D"
+   ],
+   "resumo": "Produção experimental em Sochi, faixa subtropical entre o Mar Negro e o Cáucaso, com apoio do Ministério da Agricultura russo, chega ao varejo de Moscou.",
+   "url": "https://www.agroportal.pt/primeiras-bananas-cultivadas-na-russia-chegam-aos-supermercados-de-moscovo/"
+  },
+  {
+   "data": "2026-12-04",
+   "titulo": "Fundecitrus participa da abertura do Projeto Viva Citros, em Frutal (MG)",
+   "veiculo": "Fundecitrus",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Sanidade",
+    "Políticas"
+   ],
+   "resumo": "Iniciativa do IMA na regional de Uberaba reforça a fiscalização e a defesa fitossanitária dos citros no Triângulo Mineiro.",
+   "url": "https://www.fundecitrus.com.br/noticias/fundecitrus-participa-da-abertura-do-projeto-viva-citros-em-frutal-mg/"
+  },
+  {
+   "data": "2026-12-03",
+   "titulo": "Banana não tem semente? Entenda origem das variedades que consumimos",
+   "veiculo": "Globo Rural",
+   "orgao": "",
+   "culturas": [
+    "Banana"
+   ],
+   "temas": [
+    "P&D"
+   ],
+   "resumo": "Explica por que as bananas comerciais não têm sementes viáveis e de onde vêm as variedades cultivadas — base do problema de variabilidade genética diante de doenças como a fusariose.",
+   "url": "https://globorural.globo.com/vida-na-fazenda/gr-responde/noticia/2026/12/banana-nao-tem-semente-entenda-origem-das-variedades-que-consumimos.ghtml"
+  },
+  {
+   "data": "2026-12-03",
+   "titulo": "Maracujá irrigado pode superar 50 toneladas por hectare",
+   "veiculo": "Abrafrutas",
+   "orgao": "",
+   "culturas": [
+    "Maracujá"
+   ],
+   "temas": [
+    "Produção",
+    "P&D"
+   ],
+   "resumo": "Com irrigação e espaçamento adequado, cultivares como a BRS Gigante Amarelo rendem de 30 a 49 t/ha já no primeiro ano.",
+   "url": "https://abrafrutas.org/2026/12/maracuja-irrigado-pode-superar-50-toneladas-por-hectare/"
+  },
+  {
+   "data": "2026-12-03",
+   "titulo": "Representantes do USDA visitam Fundecitrus para discutir perspectivas da citricultura",
+   "veiculo": "Fundecitrus",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Mercado"
+   ],
+   "resumo": "Equipe do Departamento de Agricultura dos EUA conheceu o trabalho da instituição e discutiu as perspectivas do cinturão citrícola.",
+   "url": "https://www.fundecitrus.com.br/noticias/representantes-do-usda-visitam-fundecitrus-para-discutir-perspectivas-da-citricultura/"
+  },
+  {
+   "data": "2026-12-03",
+   "titulo": "Quais frutas devem ser colhidas verdes porque amadurecem só depois?",
+   "veiculo": "Abrafrutas",
+   "orgao": "",
+   "culturas": [
+    "Banana"
+   ],
+   "temas": [
+    "P&D"
+   ],
+   "resumo": "Banana, abacate e manga seguem amadurecendo depois da colheita — o ponto de colheita define a qualidade e a vida de prateleira.",
+   "url": "https://abrafrutas.org/2026/12/quais-frutas-devem-ser-colhidas-verdes-porque-amadurecem-so-depois/"
+  },
+  {
+   "data": "2026-12-02",
+   "titulo": "Alerta Psilídeo registra baixa população do inseto em novembro",
+   "veiculo": "Fundecitrus",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Sanidade"
+   ],
+   "resumo": "Captura de psilídeos no cinturão citrícola na 2ª quinzena de novembro foi a menor desde julho de 2020.",
+   "url": "https://www.fundecitrus.com.br/noticias/alerta-psilideo-registra-baixa-populacao-do-inseto-em-novembro/"
+  },
+  {
+   "data": "2026-12-01",
+   "titulo": "Brasil sediará congresso internacional de virologia dos citros e HLB em 2027",
+   "veiculo": "Fundecitrus",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "P&D",
+    "Sanidade"
+   ],
+   "resumo": "O país recebe em outubro de 2027 a conferência da IOCV e a conferência internacional de pesquisa sobre huanglongbing (greening).",
+   "url": "https://www.fundecitrus.com.br/noticias/brasil-sediara-congresso-internacional-de-virologia-dos-citros-e-hlb-em-2027/"
+  },
+  {
+   "data": "2026-12-01",
+   "titulo": "As frutas que estão na safra e podem pesar menos no bolso antes do Natal",
+   "veiculo": "Abrafrutas",
+   "orgao": "",
+   "culturas": [
+    "Maracujá"
+   ],
+   "temas": [
+    "Mercado",
+    "Preços"
+   ],
+   "resumo": "Manga, maracujá e outras frutas em plena safra tendem a ficar mais baratas para o consumidor antes do Natal.",
+   "url": "https://abrafrutas.org/2026/12/as-frutas-que-estao-na-safra-e-podem-pesar-menos-no-bolso-antes-do-natal/"
+  },
+  {
+   "data": "2026-11-30",
+   "titulo": "Preço da banana não cobre custos e preocupa produtores de Santa Catarina",
+   "veiculo": "ND+",
+   "orgao": "",
+   "culturas": [
+    "Banana"
+   ],
+   "temas": [
+    "Preços"
+   ],
+   "resumo": "Reportagem mostra a crise dos bananicultores catarinenses com preços recebidos abaixo do custo de produção.",
+   "url": "https://ndmais.com.br/video/preco-da-banana-nao-cobre-custos-e-preocupa-produtores-de-santa-catarina/"
+  },
+  {
+   "data": "2026-11-30",
+   "titulo": "Setor da banana sob pressão: Abastecimento europeu pode estar em risco",
+   "veiculo": "Agroportal (Portugal)",
+   "orgao": "",
+   "culturas": [
+    "Banana"
+   ],
+   "temas": [
+    "Mercado",
+    "Clima"
+   ],
+   "resumo": "Mudança do clima, El Niño, alta dos custos e práticas comerciais desleais pressionam a cadeia e podem ameaçar o abastecimento de banana na Europa — sinal relevante para exportadores.",
+   "url": "https://www.agroportal.pt/setor-da-banana-sob-pressao-abastecimento-europeu-pode-estar-em-risco/"
+  },
+  {
+   "data": "2026-11-30",
+   "titulo": "Equipe de Transferência de Tecnologia do Fundecitrus visita fábrica da Jacto",
+   "veiculo": "Fundecitrus",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Agricultura digital"
+   ],
+   "resumo": "Visita à fábrica em Pompeia (SP) para conhecer máquinas e tecnologias de aplicação usadas na citricultura.",
+   "url": "https://www.fundecitrus.com.br/noticias/equipe-de-transferencia-de-tecnologia-do-fundecitrus-visita-fabrica-da-jacto/"
+  },
+  {
+   "data": "2026-11-27",
+   "titulo": "Queda no preço da banana gera prejuízo para 600 produtores em Corupá",
+   "veiculo": "ND+",
+   "orgao": "",
+   "culturas": [
+    "Banana"
+   ],
+   "temas": [
+    "Preços"
+   ],
+   "resumo": "Cerca de 600 famílias de bananicultores de Corupá, no Norte de SC, acumulam prejuízo com a queda de preços.",
+   "url": "https://ndmais.com.br/video/queda-no-preco-da-banana-gera-prejuizo-para-600-produtores-em-corupa/"
+  },
   {
    "data": "2026-11-27",
    "titulo": "Fundecitrus realiza palestra para técnicos da Agrodefesa em Goiás",
@@ -74,6 +321,21 @@
    ],
    "resumo": "Vaga de pós-doutorado em epidemiologia do HLB, com inscrições até janeiro de 2027.",
    "url": "https://www.fundecitrus.com.br/noticias/fundecitrus-abre-processo-seletivo-para-pos-doutorado-na-area-de-fitopatologia-epidemiologia/"
+  },
+  {
+   "data": "2026-11-25",
+   "titulo": "‘O agricultor não pode pagar essa conta’: preço da banana despenca e cidade de SC decreta emergência para socorrer produtores",
+   "veiculo": "ND+",
+   "orgao": "",
+   "culturas": [
+    "Banana"
+   ],
+   "temas": [
+    "Preços",
+    "Políticas"
+   ],
+   "resumo": "Schroeder, no Norte de SC, decreta emergência pela queda no preço da banana e busca apoio regional aos produtores.",
+   "url": "https://ndmais.com.br/economia/agronegocios/preco-banana-despenca-cidade-sc-decreta-emergencia-produtores/"
   },
   {
    "data": "2026-11-25",
@@ -1237,7 +1499,7 @@
   }
  ],
  "sinteses": {
-  "_data": "2026-11-29",
+  "_data": "2026-12-06",
   "Mandioca": {
    "sinais": [
     {
@@ -1257,28 +1519,28 @@
      "d": "alert"
     }
    ],
-   "texto": "Raiz em alta pelo 4º mês seguido (out/26) e firme em novembro: as chuvas no PR e no oeste paulista travaram a colheita e o esmagamento, e a oferta segue abaixo da demanda de fecularias e farinheiras. No PR a colheita passou de 80% com produtividade menor. Derivados oscilaram: fraqueza em setembro, reposição de estoques em novembro."
+   "texto": "Preços firmes: segundo o Cepea, a colheita avança pouco e a oferta ajustada à demanda sustenta raiz, fécula e farinha. A fécula subiu nas últimas semanas (COP-PR R$ 3.674/t em 16–20/11, +1,3%); no atacado, a mandioca graúda está em R$ 1,65/kg na Ceagesp. Raiz em alta pelo 4º mês seguido (out/26) e firme em novembro: as chuvas no PR e no oeste paulista travaram a colheita e o esmagamento, e a oferta segue abaixo da demanda de fecularias e farinheiras. No PR a colheita passou de 80% com produtividade menor. Derivados oscilaram: fraqueza em setembro, reposição de estoques em novembro."
   },
   "Banana": {
    "sinais": [
     {
-     "k": "Atacado (out)",
+     "k": "Produtor SC (−50%)",
      "d": "down"
     },
     {
-     "k": "Temporais no ES",
+     "k": "Emergência em Schroeder",
      "d": "alert"
     },
     {
-     "k": "Fusariose / moko",
-     "d": "alert"
-    },
-    {
-     "k": "Cultivares resistentes",
+     "k": "Prata em MG (+17%)",
      "d": "up"
+    },
+    {
+     "k": "Ceasas: nanica firme",
+     "d": "flat"
     }
    ],
-   "texto": "Preços em queda nas Ceasas em outubro (Conab). Temporais no fim de novembro destruíram bananais no interior capixaba. A pauta sanitária segue forte: intercâmbio RS–SC sobre fusariose e moko, alerta para a broca-do-rizoma e as BRS Princesa e Platina resistentes à raça 4 tropical."
+   "texto": "Crise de preço no Norte de SC: a banana perdeu quase metade do valor ao produtor e ficou abaixo do custo; Schroeder decretou emergência e Joinville discute o mesmo para renegociar dívidas. Em MG, a prata subiu 17% em Delfinópolis na semana de 30/11 a 04/12 (Cepea), com oferta restrita. Nas Ceasas, a nanica ficou firme (Campinas R$ 3,67/kg, +10% em 01/12; Ceagesp R$ 3,14/kg) e a prata recuou na Ceagesp (de R$ 4,53 para R$ 3,97/kg). No exterior, clima, El Niño e custos pressionam o abastecimento europeu."
   },
   "Abacaxi": {
    "sinais": [
@@ -1295,7 +1557,7 @@
      "d": "up"
     }
    ],
-   "texto": "Cobertura ainda escassa nas fontes com feed. Destaques: a produção paraibana superou R$ 1 bilhão em 2025, com debate sobre a margem do produtor; projetos do Incaper de adaptação ao calor e à seca. Para preços, acompanhar o boletim de frutas da Ceasa Minas e as Ceasas no painel de preços."
+   "texto": "Pérola estável no atacado (Ceagesp R$ 7,39 a unidade; Campinas R$ 4,17/kg). Consumidores relatam dificuldade em achar fruta de boa qualidade (Globo Rural, 05/12). Cobertura ainda escassa nas fontes com feed. Destaques: a produção paraibana superou R$ 1 bilhão em 2025, com debate sobre a margem do produtor; projetos do Incaper de adaptação ao calor e à seca. Para preços, acompanhar o boletim de frutas da Ceasa Minas e as Ceasas no painel de preços."
   },
   "Mamão": {
    "sinais": [
@@ -1316,45 +1578,45 @@
      "d": "alert"
     }
    ],
-   "texto": "Havaí voltou a cair no fim de outubro com mais oferta e antracnose no norte capixaba, enquanto o formosa se sustentou pela oferta curta no sul da BA e norte do ES. Exportações recuaram em outubro, mas a receita acumulada do ano cresce. Novos mercados abertos (Kuwait e outros) e concorrência das Ilhas Canárias na Europa."
+   "texto": "Havaí em forte alta no atacado: na Ceagesp passou de R$ 4,65 para R$ 6,71/kg entre 23/11 e 04/12 (+44%); o formosa ficou em torno de R$ 7,20/kg. Havaí voltou a cair no fim de outubro com mais oferta e antracnose no norte capixaba, enquanto o formosa se sustentou pela oferta curta no sul da BA e norte do ES. Exportações recuaram em outubro, mas a receita acumulada do ano cresce. Novos mercados abertos (Kuwait e outros) e concorrência das Ilhas Canárias na Europa."
   },
   "Citros": {
    "sinais": [
     {
-     "k": "Laranja ao produtor",
+     "k": "Mesa e tahiti em queda",
      "d": "down"
     },
     {
-     "k": "Estoques de suco",
+     "k": "Psilídeo no menor nível desde 2020",
      "d": "up"
     },
     {
-     "k": "Exportação (volume)",
-     "d": "up"
-    },
-    {
-     "k": "Greening",
+     "k": "Resistência da pinta preta",
      "d": "alert"
+    },
+    {
+     "k": "Congresso HLB 2027",
+     "d": "up"
     }
    ],
-   "texto": "Indústria comprando menos no spot e estoques de suco 162% maiores (383 mil t, CitrusBR) pressionam o preço da laranja; exportações crescem em volume, mas a receita cai. Chuvas pioraram a qualidade da fruta atual e favorecem a próxima safra. Greening domina a agenda: testes de biocontrole, manejo do psilídeo e eventos do Fundecitrus em SP, GO e MS."
+   "texto": "Laranja de mesa e limão tahiti seguem em queda no início de dezembro (Cepea); na Ceagesp, o tahiti graúdo caiu de R$ 7,45 para R$ 5,32/kg entre 23/11 e 04/12, e a laranja pêra está estável perto de R$ 1,80/kg. Na sanidade, o Alerta Psilídeo registrou a menor captura desde julho de 2020, mas o Fundecitrus achou resistência parcial da pinta preta às estrobilurinas. O Brasil sediará em 2027 os congressos internacionais de virologia dos citros e de HLB."
   },
   "Maracujá": {
    "sinais": [
     {
-     "k": "P&D de cultivares",
+     "k": "Azedo em alta (Ceagesp)",
      "d": "up"
     },
     {
-     "k": "Assistência técnica",
-     "d": "up"
+     "k": "Safra: oferta maior",
+     "d": "flat"
     },
     {
-     "k": "Cobertura recente",
-     "d": "alert"
+     "k": "BRS Gigante Amarelo irrigado",
+     "d": "up"
     }
    ],
-   "texto": "Notícias concentradas em pesquisa e assistência técnica: dia de campo do BRS Pérola do Cerrado (Embrapa), mudas mais baratas com substratos alternativos (Incaper), novo registro de inseticida para a cultura e oficinas do Senar em SC e MT. Para preços, ver o maracujá azedo nas Ceasas no painel de preços."
+   "texto": "O maracujá azedo subiu na Ceagesp de R$ 10,43 para R$ 12,74/kg entre 23/11 e 04/12 e está em R$ 13,64/kg em Campinas, mesmo com a fruta em plena safra. Na produção, cultivares como a BRS Gigante Amarelo, com irrigação, rendem de 30 a 49 t/ha no primeiro ano."
   }
  },
  "fontes": [
@@ -1368,6 +1630,9 @@
   "Agência Brasil",
   "Conab",
   "MAPA",
-  "Compre Rural"
+  "Compre Rural",
+  "Globo Rural",
+  "ND+",
+  "Agroportal (Portugal)"
  ]
 }
