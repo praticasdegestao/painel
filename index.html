@@ -1364,12 +1364,63 @@
         .exp-bk button { margin-top: 6px; border: 1px solid #117a65; background: #fff; color: #117a65; border-radius: 8px; padding: 6px 12px; font-weight: 700; cursor: pointer; }
         .exp-msg { margin-top: 10px; font-size: .86rem; font-weight: 600; color: #0b3d2e; min-height: 1.2em; }
         .ix-fresh { color: #95a5a6; font-weight: 500; }
+        .ia-fab { position: fixed; right: 22px; bottom: 22px; z-index: 300; border: none; border-radius: 30px; padding: 13px 20px; font: 700 15px/1 inherit; font-family: inherit; color: #fff; cursor: pointer;
+            background: linear-gradient(120deg, #0b8f6a, #0a6fb8 55%, #6c3fb0); box-shadow: 0 10px 26px rgba(10,111,184,.38); display: flex; align-items: center; gap: 8px; transition: transform .15s; }
+        .ia-fab:hover { transform: translateY(-2px); } body.ia-open .ia-fab { display: none !important; }
+        .ia-panel { position: fixed; top: 0; right: 0; height: 100vh; width: min(520px, 100vw); z-index: 320; background: #f4f7fa; box-shadow: -14px 0 40px rgba(0,0,0,.22); display: flex; flex-direction: column; transform: translateX(105%); transition: transform .28s ease; }
+        .ia-panel.on { transform: none; }
+        .ia-head { background: linear-gradient(120deg, #0b3d2e, #0a6fb8 55%, #6c3fb0); color: #fff; padding: 16px 16px 14px 20px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+        .ia-head b { font-size: 1.12rem; display: block; } .ia-head small { opacity: .85; font-size: .78rem; }
+        .ia-head-bt { display: flex; gap: 6px; } .ia-head-bt button { background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3); color: #fff; border-radius: 8px; width: 34px; height: 34px; cursor: pointer; font-size: .95rem; }
+        .ia-head-bt button:hover { background: rgba(255,255,255,.3); }
+        .ia-kpis { display: flex; gap: 6px; flex-wrap: wrap; padding: 8px 14px; background: #fff; border-bottom: 1px solid #e3e9ee; }
+        .ia-kpis span { font-size: .72rem; font-weight: 700; padding: 3px 9px; border-radius: 20px; background: #eef7f2; color: #0b6e4f; } .ia-kpis span:nth-child(2) { background: #e8f1fb; color: #0a5a96; } .ia-kpis span:nth-child(3) { background: #f3ecfb; color: #5b34a0; } .ia-kpis span:nth-child(4) { background: #fff4e5; color: #9a5b00; }
+        .ia-msgs { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+        .ia-m { max-width: 92%; padding: 10px 13px; border-radius: 14px; font-size: .88rem; line-height: 1.5; box-shadow: 0 1px 3px rgba(0,0,0,.06); word-wrap: break-word; }
+        .ia-m p { margin: 0 0 7px; } .ia-m p:last-child { margin-bottom: 0; } .ia-m ul { margin: 4px 0 6px 18px; padding: 0; } .ia-m h3, .ia-m h4, .ia-m h5 { margin: 8px 0 4px; color: #0b3d2e; font-size: .95rem; }
+        .ia-user { align-self: flex-end; background: linear-gradient(120deg, #0a6fb8, #6c3fb0); color: #fff; border-bottom-right-radius: 4px; }
+        .ia-bot { align-self: flex-start; background: #fff; border-left: 4px solid #0b8f6a; border-bottom-left-radius: 4px; } .ia-bot.ia-mid { border-left-color: #b2bec3; color: #636e72; font-size: .82rem; } .ia-bot.ia-err { border-left-color: #d63031; color: #a01c1c; }
+        .ia-status { align-self: flex-start; background: transparent; box-shadow: none; color: #0a6fb8; font-weight: 600; font-size: .82rem; padding: 2px 4px; }
+        .ia-dots i { display: inline-block; width: 6px; height: 6px; margin-right: 3px; border-radius: 50%; background: #0a6fb8; animation: iaDot 1s infinite alternate; } .ia-dots i:nth-child(2) { animation-delay: .2s; } .ia-dots i:nth-child(3) { animation-delay: .4s; }
+        @keyframes iaDot { from { opacity: .2; transform: translateY(0); } to { opacity: 1; transform: translateY(-3px); } }
+        .ia-sug { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; } .ia-sug button { text-align: left; border: 1px solid #cfe2f3; background: #f5f9fd; color: #0a5a96; border-radius: 10px; padding: 7px 10px; font: inherit; font-size: .8rem; cursor: pointer; }
+        .ia-sug button:hover { background: #e3effa; }
+        .ia-rel { display: flex; gap: 12px; align-items: center; } .ia-rel-ic { font-size: 2rem; } .ia-rel b { display: block; color: #1e272e; } .ia-rel small { color: #636e72; }
+        .ia-rel-bt { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 7px; } .ia-rel-bt a, .ia-rel-bt button { border: none; border-radius: 8px; padding: 6px 11px; font: 700 .78rem inherit; font-family: inherit; color: #fff; background: #0b8f6a; cursor: pointer; text-decoration: none; }
+        .ia-rel-pdf .ia-rel-bt a, .ia-rel-pdf .ia-rel-bt button { background: #c0392b; } .ia-rel-doc .ia-rel-bt a { background: #2b5797; } .ia-rel-xls .ia-rel-bt a { background: #1e7145; } .ia-rel-html .ia-rel-bt a, .ia-rel-html .ia-rel-bt button { background: #6c3fb0; }
+        .ia-fmt { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; padding: 6px 12px; background: #fff; border-top: 1px solid #e3e9ee; font-size: .74rem; color: #636e72; }
+        .ia-fmt button { border: 1px solid #dfe6e9; background: #fff; border-radius: 14px; padding: 3px 9px; font: inherit; font-size: .74rem; cursor: pointer; color: #2d3436; } .ia-fmt button.on { background: #0b3d2e; color: #fff; border-color: #0b3d2e; }
+        .ia-in { display: flex; gap: 8px; padding: 10px 12px 14px; background: #fff; } .ia-in textarea { flex: 1; resize: none; border: 1px solid #cfd8dc; border-radius: 12px; padding: 9px 11px; font: inherit; font-size: .9rem; }
+        .ia-in textarea:focus { outline: 2px solid #0a6fb8; border-color: transparent; }
+        .ia-in button { width: 46px; border: none; border-radius: 12px; background: linear-gradient(120deg, #0b8f6a, #0a6fb8); color: #fff; font-size: 1.2rem; cursor: pointer; } .ia-in button:disabled { opacity: .5; }
+        .ia-cfg h4 { margin: 4px 0 6px; } .ia-cfg-sec { background: #f7f9fa; border-radius: 10px; padding: 10px 12px; } .ia-cfg select, .ia-cfg #iaModelOutro { display: block; width: 100%; margin-top: 4px; padding: 8px; border: 1px solid #cfd8dc; border-radius: 8px; font: inherit; box-sizing: border-box; }
+        @media print { .ia-fab, .ia-panel { display: none !important; } }
+        .mob-an-halo { fill: none; stroke: rgba(255,255,255,.9); }
+        .mob-an-ring { fill: none; }
+        .mob-an-pulse { fill: none; transform-box: fill-box; transform-origin: center; animation: mobAnP 1.3s ease-out infinite; }
+        @keyframes mobAnP { from { transform: scale(1); opacity: .95; } to { transform: scale(2.3); opacity: 0; } }
+        .mob-an-lab { font-weight: 800; paint-order: stroke; stroke: rgba(255,255,255,.96); }
+        .mob-an-ter { fill-opacity: .16; stroke-opacity: .9; stroke-linejoin: round; animation: mobAnT 1.3s ease-in-out infinite alternate; }
+        @keyframes mobAnT { from { fill-opacity: .06; } to { fill-opacity: .3; } }
+        .mob-an-badge { position: absolute; top: 14px; left: 14px; z-index: 3; background: rgba(255,255,255,.94); border-radius: 10px; padding: 7px 11px; font-size: .78rem; box-shadow: 0 3px 12px rgba(0,0,0,.12); border-left: 4px solid #00a86b; max-width: 62%; pointer-events: none; }
+        .mob-an-badge.hot { border-left-color: #e63946; } .mob-an-badge b { display: block; font-size: .82rem; color: #1e272e; } .mob-an-badge span { color: #636e72; }
+        .mob-an-badge i, .mob-an-y i { font-style: normal; font-weight: 800; } i.up { color: #00a86b; } i.dn { color: #e63946; }
+        .mob-an-list { display: flex; flex-direction: column; gap: 4px; }
+        .mob-an-it { display: grid; grid-template-columns: 18px 1fr auto; gap: 6px; align-items: center; font-size: .8rem; padding: 4px 7px; border-radius: 7px; background: #f1faf5; }
+        .mob-an-it.queda, .mob-an-it.saiu { background: #fdf0f1; } .mob-an-it.novo { background: #eef5fd; }
+        .mob-an-it .k { font-weight: 800; color: #00a86b; } .mob-an-it.queda .k, .mob-an-it.saiu .k { color: #e63946; } .mob-an-it.novo .k { color: #0984e3; }
+        .mob-an-it .n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .mob-an-it em { font-style: normal; font-size: .68rem; font-weight: 800; background: #1e272e; color: #fff; border-radius: 4px; padding: 0 4px; }
+        .mob-an-it .p { font-weight: 800; }
+        .mob-an-det { margin-top: 12px; } .mob-an-det summary { cursor: pointer; font-weight: 700; color: #0b3d2e; padding: 6px 0; }
+        .mob-an-years { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; } .mob-an-y { background: #f4f7f9; border-radius: 8px; padding: 4px 9px; font-size: .8rem; display: inline-flex; gap: 7px; }
+        .mob-an-tw { max-height: 420px; overflow: auto; }
+        .mob-an-tag { font-size: .72rem; font-weight: 700; border-radius: 10px; padding: 1px 8px; color: #fff; background: #00a86b; white-space: nowrap; } .mob-an-tag.queda { background: #e63946; } .mob-an-tag.saiu { background: #8e1b25; } .mob-an-tag.novo { background: #0984e3; }
     </style>
 </head>
 <body>
     <div class="header header-hero" role="banner">
         <h1>🌾 Painel de Produção Agropecuária e Análise Territorial</h1>
-        <div class="hdr-acts"><button class="print-btn" type="button" onclick="expDialog()" title="Baixar todos os dados em planilhas Excel ou uma cópia de segurança completa">📥 Exportar dados</button><button class="print-btn" type="button" onclick="window.print()">🖨️ Imprimir / salvar PDF</button></div>
+        <div class="hdr-acts"><button class="print-btn" type="button" onclick="expDialog()" title="Baixar todos os dados em planilhas Excel ou uma cópia de segurança completa">📥 Exportar dados</button><button class="print-btn" type="button" onclick="window.print()">🖨️ Imprimir / salvar PDF</button><button class="print-btn" type="button" onclick="iaConfig()" title="Configurações (assistente de consulta)">⚙️</button></div>
     </div>
 
     <div class="container">
@@ -2024,6 +2075,11 @@
                                 <span class="switch-track"><span class="switch-thumb"></span></span>
                                 <span class="switch-text">Centro de gravidade</span>
                             </label>
+                            <label class="switch" title="Destacar no mapa os aumentos e reduções anormais de um ano para o outro">
+                                <input type="checkbox" id="mobAnToggle" checked>
+                                <span class="switch-track"><span class="switch-thumb"></span></span>
+                                <span class="switch-text">⚠ Variações anormais</span>
+                            </label>
                             <div class="mode-toggle" id="mobMapMode">
                                 <button type="button" data-mode="value" class="active">Valor do ano</button>
                                 <button type="button" data-mode="var">Variação vs 1º ano</button>
@@ -2040,9 +2096,10 @@
                     </div>
                     <div class="chart-note" id="mobMapNote"></div>
                     <div class="map-wrap">
-                        <div class="map-box"><svg id="mobMap" role="img" aria-label="Mapa da evolução espacial da produção"></svg><div class="map-legend" id="mobMapLegend"></div></div>
+                        <div class="map-box"><div class="mob-an-badge" id="mobAnBadge" hidden></div><svg id="mobMap" role="img" aria-label="Mapa da evolução espacial da produção"></svg><div class="map-legend" id="mobMapLegend"></div></div>
                         <div class="map-side" id="mobMapSide"></div>
                     </div>
+                    <details class="mob-an-det"><summary id="mobAnSum">📋 Todas as variações anormais da série</summary><div id="mobAnTbl"></div></details>
                 </div>
                 <div class="chart-card full" style="--accent:#0984e3" id="mobLnCard">
                     <div class="chart-head">
@@ -7671,14 +7728,15 @@
             // mapa
             const svg = document.getElementById('mobMap');
             svg.setAttribute('viewBox', `0 0 ${GEO.W} ${GEO.H}`);
-            const gBg = svgEl('g', {}), gReg = svgEl('g', {}), gG = svgEl('g', {id: 'mobGhosts'}), gC = svgEl('g', {id: 'mobCircles'}), gT = svgEl('g', {id: 'mobTrail'}), gTer = svgEl('g', {id: 'mobTerr', 'pointer-events': 'none'}), gLab = svgEl('g', {id: 'mobLabels', 'pointer-events': 'none'});
+            const gAT = svgEl('g', {id: 'mobAnTer', 'pointer-events': 'none'}), gAn = svgEl('g', {id: 'mobAnom', 'pointer-events': 'none'}), gBg = svgEl('g', {}), gReg = svgEl('g', {}), gG = svgEl('g', {id: 'mobGhosts'}), gC = svgEl('g', {id: 'mobCircles'}), gT = svgEl('g', {id: 'mobTrail'}), gTer = svgEl('g', {id: 'mobTerr', 'pointer-events': 'none'}), gLab = svgEl('g', {id: 'mobLabels', 'pointer-events': 'none'});
             Object.entries(GEO.states).forEach(([uf, o]) => gBg.appendChild(svgEl('path', {d: o.d, class: 'cm-state', 'data-uf': uf})));
             Object.values(GEO.regions).forEach(o => gReg.appendChild(svgEl('path', {d: o.d, class: 'gm-region-line'})));
             for (let i = 0; i < PMUN.cidades.length; i++) {
                 const c = svgEl('circle', {cx: GEO.cxy[2 * i], cy: GEO.cxy[2 * i + 1], r: 0, 'data-i': i, class: 'cm-dot'});
                 MOB.dots.push(c); gC.appendChild(c);
             }
-            svg.append(gBg, gReg, gTer, gG, gC, gT, gLab);
+            svg.append(gBg, gReg, gAT, gTer, gG, gC, gAn, gT, gLab);
+            document.getElementById('mobAnToggle').addEventListener('change', () => mobRenderYear());
             gC.addEventListener('mousemove', ev => { const i = ev.target.dataset && ev.target.dataset.i; mapTip(i !== undefined ? mobTip(+i) : null, ev); });
             gC.addEventListener('mouseleave', () => mapTip(null));
             MOB.built = true;
@@ -7720,13 +7778,17 @@
         function mobPlay() {
             if (MOB.yi >= MOB.years.length - 1) mobSetYear(0);
             const b = document.getElementById('mobPlay'); b.textContent = '❚❚'; b.classList.add('on');
-            MOB.timer = setInterval(() => {
+            // anos com variações anormais ficam mais tempo na tela, para dar tempo de ler os destaques
+            const passo = () => {
                 if (MOB.yi >= MOB.years.length - 1) { mobStop(); return; }
                 mobSetYear(MOB.yi + 1);
-            }, 1600);
+                const st = MOB.st, n = st && st.an && document.getElementById('mobAnToggle').checked ? st.an.ev.filter(e => e.t === MOB.yi).length + st.an.ter.filter(e => e.t === MOB.yi).length : 0;
+                MOB.timer = setTimeout(passo, n ? 2800 : 1600);
+            };
+            MOB.timer = setTimeout(passo, 1600);
         }
         function mobStop() {
-            if (MOB.timer) clearInterval(MOB.timer);
+            if (MOB.timer) clearTimeout(MOB.timer);
             MOB.timer = null;
             const b = document.getElementById('mobPlay'); if (b) { b.textContent = '▶'; b.classList.remove('on'); }
         }
@@ -7786,6 +7848,7 @@
             mobCharts();
             try { mobLines(); } catch (e) { console.warn('mobLines', e); }
             mobCgTable();
+            try { mobAnCalc(); mobAnTable(); } catch (e) { console.warn('mobAn', e); }
             mobEvoMaps();
             mobRenderYear();
         }
@@ -7895,6 +7958,7 @@
             document.getElementById('mobMapLegend').innerHTML = leg + `<div class="lg-title" style="margin-top:8px">Tamanho = ${isProd ? 'área colhida' : st.met.sub}</div><div class="lg-sizes">${sizeLeg}</div>
                 <div class="lg-na" style="margin-top:6px"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#f5c342;border:2px solid #1e272e"></span>centro de gravidade no ano</div>`;
             mobSide(P, Pprev, rankArr, isProd);
+            try { mobAnDraw(); const sa = mobAnSide(); if (sa) document.getElementById('mobMapSide').insertAdjacentHTML('afterbegin', sa + '<div style="height:10px"></div>'); } catch (e) { console.warn('mobAnDraw', e); }
             mobKpis();
             mobInsight();
             // tabela: destaca ano
@@ -7916,7 +7980,100 @@
             }
             const pc = st.pctMap[i];
             h += `<br>${pc === undefined ? `sem dado em ${st.per[0].y}` : `${mobPct(pc)} vs ${st.per[0].y}`}`;
+            const an = st.an && MOB.yi ? st.an.ev.find(e => e.t === MOB.yi && e.i === i) : null;
+            if (an) h += `<br><b style="color:${MOB_AN_COR[an.k]}">⚠ ${MOB_AN_TXT[an.k]} vs ${st.per[MOB.yi - 1].y}: ${mobAnPct(an)}</b> (${mobAnFmt(an.a)} → ${mobAnFmt(an.b)})`;
             return h + `<br><span class="tip-hint">${serie} (${isProd ? st.pUnit : st.qUnit === 'R$' ? 'R$' : st.qUnit})</span>`;
+        }
+        // ---------- variações anormais na animação (municípios e territórios) ----------
+        // Para cada ano t (a partir do 2º), compara com t-1. Um município é "anormal" quando:
+        //  · é relevante no recorte (≥ 0,2% do total ou entre os 30 maiores num dos dois anos) e
+        //  · variou ≥ +40% ou ≤ −30% e o desvio é atípico em relação aos demais municípios no mesmo ano
+        //    (z robusto ≥ 2,5: mediana e desvio absoluto mediano das variações em log), ou
+        //  · entrou (sem registro em t-1) ou saiu (sem registro em t) sendo relevante.
+        // Territórios (UF no recorte Brasil/região; Territórios de Identidade na Bahia): variação ≥ 25%,
+        // peso ≥ 1% do recorte e atípica entre os territórios (z ≥ 2, ou ≥ 50% com z ≥ 1,2).
+        // No recorte de um só município, a referência é a própria série dele.
+        const MOB_AN = {up: Math.log(1.4), dn: Math.log(0.7), z: 2.5, sh: 0.002, top: 30};
+        function mobRob(a) { if (!a.length) return {m: 0, s: 1}; const s = [...a].sort((x, y) => x - y), md = s[s.length >> 1], d = a.map(x => Math.abs(x - md)).sort((x, y) => x - y); return {m: md, s: Math.max(0.08, 1.4826 * d[d.length >> 1])}; }
+        function mobAnCalc() {
+            const st = MOB.st, isProd = st.variable === 'Produtividade', ev = [], ter = [];
+            const V = P => isProd ? P.p : P.q, Wt = P => isProd ? P.a : P.q;
+            for (let t = 1; t < st.per.length; t++) {
+                const A = st.per[t - 1], B = st.per[t], va = V(A), vb = V(B), wa = Wt(A), wb = Wt(B);
+                let ta = 0, tb = 0; st.idx.forEach(i => { if (wa[i] > 0) ta += wa[i]; if (wb[i] > 0) tb += wb[i]; });
+                const rk = new Set([...st.idx].filter(i => wa[i] > 0).sort((x, y) => wa[y] - wa[x]).slice(0, MOB_AN.top).concat([...st.idx].filter(i => wb[i] > 0).sort((x, y) => wb[y] - wb[x]).slice(0, MOB_AN.top)));
+                const mat = i => st.munI >= 0 || rk.has(i) || (ta && wa[i] / ta >= MOB_AN.sh) || (tb && wb[i] / tb >= MOB_AN.sh);
+                const cand = st.idx.filter(i => (va[i] > 0 || vb[i] > 0) && mat(i));
+                const rs = cand.filter(i => va[i] > 0 && vb[i] > 0).map(i => Math.log(vb[i] / va[i]));
+                let R = mobRob(rs);
+                if (st.munI >= 0) { const i = st.munI, own = []; for (let k = 1; k < st.per.length; k++) { const p = V(st.per[k - 1])[i], q = V(st.per[k])[i]; if (p > 0 && q > 0) own.push(Math.log(q / p)); } R = mobRob(own); }
+                cand.forEach(i => {
+                    const a = va[i] || 0, b = vb[i] || 0, imp = Math.abs((wb[i] || 0) - (wa[i] || 0)), sh = Math.max(ta ? (wa[i] || 0) / ta : 0, tb ? (wb[i] || 0) / tb : 0);
+                    if (isProd && (!(a > 0) || !(b > 0))) return;   // produtividade: só compara quando há colheita nos dois anos
+                    if (!(a > 0)) { ev.push({t, i, k: 'novo', a, b, pct: null, z: null, imp, sh}); return; }
+                    if (!(b > 0)) { ev.push({t, i, k: 'saiu', a, b, pct: -100, z: null, imp, sh}); return; }
+                    const r = Math.log(b / a), z = (r - R.m) / R.s;
+                    if ((r >= MOB_AN.up || r <= MOB_AN.dn) && Math.abs(z) >= MOB_AN.z) ev.push({t, i, k: r > 0 ? 'alta' : 'queda', a, b, pct: (b / a - 1) * 100, z, imp, sh});
+                });
+                // territórios
+                const lvl = st.munI >= 0 ? null : st.selUF === 'BA' ? 'ti' : (st.scope === 'BR' || st.scope.startsWith('R:')) ? 'uf' : null;
+                if (lvl) {
+                    const G = {}; st.idx.forEach(i => { const g = lvl === 'ti' ? MOB.ti[i] : MOB.uf[i]; if (!g) return; const o = G[g] || (G[g] = {qa: 0, qb: 0, aa: 0, ab: 0});
+                        o.qa += A.q[i] > 0 ? A.q[i] : 0; o.qb += B.q[i] > 0 ? B.q[i] : 0; o.aa += A.a[i] > 0 ? A.a[i] : 0; o.ab += B.a[i] > 0 ? B.a[i] : 0; });
+                    const L = Object.entries(G).map(([g, o]) => { const a = isProd ? (o.aa ? o.qa / o.aa : 0) : o.qa, b = isProd ? (o.ab ? o.qb / o.ab : 0) : o.qb, wA = isProd ? o.aa : o.qa, wB = isProd ? o.ab : o.qb;
+                        return {g, a, b, sh: Math.max(ta ? wA / ta : 0, tb ? wB / tb : 0), imp: Math.abs(wB - wA)}; }).filter(x => x.a > 0 && x.b > 0);
+                    const RT = mobRob(L.filter(x => x.sh >= 0.01).map(x => Math.log(x.b / x.a)));
+                    L.forEach(x => { const r = Math.log(x.b / x.a), z = (r - RT.m) / RT.s, pct = (x.b / x.a - 1) * 100;
+                        if (x.sh >= 0.01 && Math.abs(pct) >= 25 && (Math.abs(z) >= 2 || (Math.abs(pct) >= 50 && Math.abs(z) >= 1.2))) ter.push({t, lvl, g: x.g, k: r > 0 ? 'alta' : 'queda', a: x.a, b: x.b, pct, z, imp: x.imp, sh: x.sh}); });
+                }
+            }
+            ev.sort((x, y) => y.imp - x.imp); ter.sort((x, y) => y.imp - x.imp);
+            st.an = {ev, ter, isProd};
+        }
+        const MOB_AN_COR = {alta: '#00a86b', novo: '#0984e3', queda: '#e63946', saiu: '#8e1b25'};
+        const MOB_AN_TXT = {alta: 'salto', novo: 'novo produtor', queda: 'queda abrupta', saiu: 'deixou de registrar'};
+        function mobAnFmt(e) { const st = MOB.st; return st.an.isProd ? Math.round(e).toLocaleString('pt-BR') + ' ' + st.pUnit : mobFmtQ(e); }
+        function mobAnNome(x) { return x.lvl === 'ti' ? 'TI ' + MOB_TI_NOME[+x.g] : x.lvl === 'uf' ? UF_NAME[x.g] : mobCityName(PMUN.cidades[x.i]); }
+        function mobAnPct(x) { return x.k === 'novo' ? 'novo' : x.k === 'saiu' ? 'zerou' : mobPct(x.pct); }
+        function mobAnDraw() {
+            const st = MOB.st, g = document.getElementById('mobAnom'), gT = document.getElementById('mobAnTer'), badge = document.getElementById('mobAnBadge');
+            if (!g || !st) return; g.innerHTML = ''; gT.innerHTML = '';
+            const on = document.getElementById('mobAnToggle').checked, t = MOB.yi;
+            if (!st.an) mobAnCalc();
+            const E = st.an.ev.filter(e => e.t === t), T = st.an.ter.filter(e => e.t === t), z = st.z;
+            if (!on || !t) { badge.hidden = true; return; }
+            T.forEach(x => { const d = x.lvl === 'uf' ? (GEO.states[x.g] || {}).d : (tibaGeo.terr[x.g] || {}).d; if (!d) return;
+                gT.appendChild(svgEl('path', {d, class: 'mob-an-ter', fill: MOB_AN_COR[x.k], stroke: MOB_AN_COR[x.k], 'stroke-width': 2.6 * z})); });
+            const rOf = i => { const c = MOB.dots[i]; return +c.getAttribute('r') || (st.per[t - 1] && (1.2 + Math.sqrt((st.per[t - 1][st.sizeKey][i] || 0) / st.maxS) * 18) * z) || 3 * z; };
+            E.slice().reverse().forEach(e => { const cx = GEO.cxy[2 * e.i], cy = GEO.cxy[2 * e.i + 1], r = rOf(e.i) + 3 * z, c = MOB_AN_COR[e.k];
+                g.appendChild(svgEl('circle', {cx, cy, r, class: 'mob-an-halo', 'stroke-width': 4.5 * z}));
+                g.appendChild(svgEl('circle', {cx, cy, r, class: 'mob-an-ring' + (e.k === 'saiu' ? ' dash' : ''), stroke: c, 'stroke-width': 2.4 * z, 'stroke-dasharray': e.k === 'saiu' ? `${3 * z} ${2 * z}` : null}));
+                g.appendChild(svgEl('circle', {cx, cy, r, class: 'mob-an-pulse', stroke: c, 'stroke-width': 2 * z})); });
+            // rótulos dos 6 de maior impacto
+            E.slice(0, 6).forEach(e => { const x = GEO.cxy[2 * e.i], y = GEO.cxy[2 * e.i + 1] + rOf(e.i) + 14 * z;
+                const tx = svgEl('text', {x, y, class: 'mob-an-lab', 'text-anchor': 'middle', fill: MOB_AN_COR[e.k]}); tx.style.fontSize = (13 * z) + 'px'; tx.style.strokeWidth = (3.4 * z) + 'px';
+                tx.textContent = `${e.k === 'alta' || e.k === 'novo' ? '▲' : '▼'} ${mobAnNome(e)} ${mobAnPct(e)}`; g.appendChild(tx); });
+            const nUp = E.filter(e => e.k === 'alta' || e.k === 'novo').length, nDn = E.length - nUp, tUp = T.filter(x => x.k === 'alta').length, tDn = T.length - tUp;
+            badge.hidden = false; badge.className = 'mob-an-badge' + (E.length || T.length ? ' hot' : '');
+            badge.innerHTML = E.length || T.length ? `<b>⚠ Variações anormais ${st.per[t].y} vs ${st.per[t - 1].y}</b><span><i class="up">▲ ${nUp}</i> saltos/novos · <i class="dn">▼ ${nDn}</i> quedas/saídas${T.length ? ` · territórios: <i class="up">▲ ${tUp}</i> <i class="dn">▼ ${tDn}</i>` : ''}</span>`
+                : `<b>✓ ${st.per[t].y}: sem variações anormais</b><span>em relação a ${st.per[t - 1].y}</span>`;
+        }
+        function mobAnSide() {
+            const st = MOB.st, t = MOB.yi; if (!st || !st.an || !t || !document.getElementById('mobAnToggle').checked) return '';
+            const L = [...st.an.ter.filter(e => e.t === t), ...st.an.ev.filter(e => e.t === t)].slice(0, 10);
+            if (!L.length) return '';
+            return `<div class="side-title">⚠ Variações anormais <span>${st.per[t].y} vs ${st.per[t - 1].y}</span></div><div class="mob-an-list">` + L.map(x => `<div class="mob-an-it ${x.k}" title="${x.lvl ? 'Território' : 'Município'} · ${MOB_AN_TXT[x.k]} · ${mobAnFmt(x.a)} → ${mobAnFmt(x.b)}${x.z !== null && x.z !== undefined ? ` · z robusto ${x.z.toFixed(1)}` : ''}">
+                <span class="k">${x.k === 'alta' || x.k === 'novo' ? '▲' : '▼'}</span><span class="n">${x.lvl ? '<em>' + (x.lvl === 'uf' ? 'UF' : 'TI') + '</em> ' : ''}${mobAnNome(x)}</span><span class="p">${mobAnPct(x)}</span></div>`).join('') + '</div>';
+        }
+        function mobAnTable() {
+            const st = MOB.st, el = document.getElementById('mobAnTbl'); if (!el || !st) return; if (!st.an) mobAnCalc();
+            const L = [...st.an.ter, ...st.an.ev].sort((a, b) => a.t - b.t || b.imp - a.imp), y = t => st.per[t].y;
+            document.getElementById('mobAnSum').textContent = `📋 Todas as variações anormais da série ${y(0)}–${y(st.per.length - 1)} · ${st.an.ev.length.toLocaleString('pt-BR')} em municípios${st.an.ter.length ? ` e ${st.an.ter.length} em territórios` : ''}`;
+            const porAno = st.per.slice(1).map((P, k) => { const t = k + 1, e = st.an.ev.filter(x => x.t === t); return `<span class="mob-an-y"><b>${P.y}</b><i class="up">▲${e.filter(x => x.k === 'alta' || x.k === 'novo').length}</i><i class="dn">▼${e.filter(x => x.k === 'queda' || x.k === 'saiu').length}</i></span>`; }).join('');
+            el.innerHTML = `<div class="mob-an-years">${porAno}</div><p class="chart-note">Critério: município relevante no recorte (≥ 0,2% do total ou entre os 30 maiores) com variação anual ≥ +40% ou ≤ −30% e atípica frente aos demais municípios no mesmo ano (z robusto ≥ 2,5), além de entradas e saídas relevantes${st.munI >= 0 ? ' — no recorte de um município, a referência é a própria série' : ''}. Territórios: variação ≥ 25%, peso ≥ 1% e atípica frente aos demais territórios (z ≥ 2, ou ≥ 50% com z ≥ 1,2). Ordenado por ano e impacto absoluto. Saltos e quedas isolados costumam refletir clima, preço, pragas ou revisões e lacunas de registro na pesquisa municipal do IBGE — confira antes de concluir.</p>` +
+                (L.length ? `<div class="mob-an-tw"><table class="mob-ln-tb"><thead><tr><th>Ano</th><th>Local</th><th>Tipo</th><th class="num">Ano anterior</th><th class="num">Ano</th><th class="num">Variação</th><th class="num">Peso no recorte</th><th class="num">z</th></tr></thead><tbody>` +
+                L.slice(0, 400).map(x => `<tr><td>${y(x.t)}</td><td>${x.lvl ? '<b>' + mobAnNome(x) + '</b>' : rdEsc(PMUN.cidades[x.i])}</td><td><span class="mob-an-tag ${x.k}">${MOB_AN_TXT[x.k]}</span></td><td class="num">${mobAnFmt(x.a)}</td><td class="num">${mobAnFmt(x.b)}</td><td class="num"><b style="color:${MOB_AN_COR[x.k]}">${mobAnPct(x)}</b></td><td class="num">${(x.sh * 100).toLocaleString('pt-BR', {maximumFractionDigits: 1})}%</td><td class="num">${x.z === null || x.z === undefined ? '—' : x.z.toFixed(1)}</td></tr>`).join('') +
+                `</tbody></table></div>${L.length > 400 ? '<p class="chart-note">Mostrando as 400 primeiras.</p>' : ''}` : '<div class="no-data" style="padding:12px">Nenhuma variação anormal no recorte.</div>');
         }
         function mobSide(P, Pprev, rankArr, isProd) {
             const el = document.getElementById('mobMapSide'), top = rankArr.slice(0, 20);
@@ -15951,6 +16108,328 @@
             try { ghStatus(); if (currentTab === 'ac') renderAC(); else if (currentTab === 'cp') cpRender(); else if (currentTab === 'mf') mfRender(false); else if (currentTab === 'radar') renderPrecos(); } catch (e) { console.warn('reanálise', e); }
         }
         window.addEventListener('load', () => setTimeout(painelDadosVivos, 1200));
+        // ================= ASSISTENTE DE CONSULTA (Claude) · habilitado por configuração com senha =================
+        // O assistente roda no navegador de quem o habilitou: a chave da API fica só neste navegador e é enviada apenas
+        // para api.anthropic.com. Ele consulta a base do painel por "ferramentas" (as mesmas tabelas da exportação)
+        // e pode gerar relatórios gerenciais em HTML, PDF, Word e Excel.
+        const IA_HASH = '314f7f2b6a29360fea99e9d1fd7447e4b91c7b95d7e8c2074a82869619f920a8';   // SHA-256 da senha de habilitação
+        const IA_KEY = 'painelAssistenteIA.v1';
+        const IA_MODELOS = [['claude-sonnet-5-5', 'Claude Sonnet 5.5 — equilíbrio (recomendado)'], ['claude-opus-5-5', 'Claude Opus 5.5 — análises mais profundas'], ['claude-haiku-5-5', 'Claude Haiku 5.5 — mais rápido e econômico']];
+        const IA = {msgs: [], tab: {}, busy: false, rel: [], open: false};
+        function iaCfg() { try { return JSON.parse(localStorage.getItem(IA_KEY) || sessionStorage.getItem(IA_KEY) || 'null') || {}; } catch (e) { return {}; } }
+        function iaSaveCfg(c) { try { localStorage.removeItem(IA_KEY); sessionStorage.removeItem(IA_KEY); const v = JSON.stringify(c); (c.lembrar === false ? sessionStorage : localStorage).setItem(IA_KEY, v); } catch (e) {} iaSync(); }
+        async function iaSha(t) {
+            if (window.crypto && crypto.subtle) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+            // páginas sem contexto seguro (http://) não têm crypto.subtle: SHA-256 em JavaScript puro
+            const K = [], H = [], r = (x, n) => (x >>> n) | (x << (32 - n)); let p = 2;
+            for (let c = 0; c < 64; p++) { let ok = true; for (let d = 2; d * d <= p; d++) if (p % d === 0) { ok = false; break; } if (ok) { if (c < 8) H[c] = (Math.pow(p, 1 / 2) * 2 ** 32) | 0; K[c++] = (Math.pow(p, 1 / 3) * 2 ** 32) | 0; } }
+            const m = [...new TextEncoder().encode(t)], L = m.length * 8; m.push(0x80); while (m.length % 64 !== 56) m.push(0); for (let i = 7; i >= 0; i--) m.push(i > 3 ? 0 : (L >>> (i * 8)) & 255);
+            for (let o = 0; o < m.length; o += 64) { const w = []; for (let i = 0; i < 64; i++) w[i] = i < 16 ? (m[o + 4 * i] << 24 | m[o + 4 * i + 1] << 16 | m[o + 4 * i + 2] << 8 | m[o + 4 * i + 3]) : (r(w[i - 2], 17) ^ r(w[i - 2], 19) ^ (w[i - 2] >>> 10)) + w[i - 7] + (r(w[i - 15], 7) ^ r(w[i - 15], 18) ^ (w[i - 15] >>> 3)) + w[i - 16] | 0;
+                let [a, b, c, d, e, f, g, h] = H; for (let i = 0; i < 64; i++) { const t1 = h + (r(e, 6) ^ r(e, 11) ^ r(e, 25)) + (e & f ^ ~e & g) + K[i] + w[i] | 0, t2 = (r(a, 2) ^ r(a, 13) ^ r(a, 22)) + (a & b ^ a & c ^ b & c) | 0; h = g; g = f; f = e; e = d + t1 | 0; d = c; c = b; b = a; a = t1 + t2 | 0; }
+                [a, b, c, d, e, f, g, h].forEach((v, i) => { H[i] = H[i] + v | 0; }); }
+            return H.map(v => (v >>> 0).toString(16).padStart(8, '0')).join('');
+        }
+        function iaSync() { const c = iaCfg(), b = document.getElementById('iaFab'); if (b) b.style.display = c.on ? '' : 'none'; if (!c.on && IA.open) iaToggle(false); }
+        // ---------- configuração ----------
+        function iaConfig() {
+            const c = iaCfg(); let d = document.getElementById('iaCfgDlg'); if (d) d.remove();
+            d = document.createElement('div'); d.id = 'iaCfgDlg'; d.className = 'gh-dlg';
+            d.innerHTML = `<div class="gh-box ia-cfg" role="dialog" aria-label="Configurações do painel"><h3>⚙️ Configurações do painel</h3>
+                <div class="ia-cfg-sec"><h4>🤖 Assistente de consulta (Claude)</h4>
+                <p>Consulta a base do painel em linguagem natural e gera relatórios gerenciais em <b>Word, Excel, PDF e HTML</b>. Uso restrito: informe a senha de habilitação.</p>
+                <div id="iaCfgLock" ${c.on ? 'hidden' : ''}><label>Senha de habilitação<input id="iaPwd" type="password" autocomplete="off" placeholder="senha fornecida pela equipe"></label></div>
+                <div id="iaCfgBody" ${c.on ? '' : 'hidden'}>
+                    <label>Chave da API da Anthropic<input id="iaApiKey" type="password" autocomplete="off" placeholder="sk-ant-…" value="${rdEsc(c.key || '')}"></label>
+                    <p class="gh-note">Crie a chave em <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>. O uso é cobrado na conta dona da chave.</p>
+                    <label>Modelo<select id="iaModel">${IA_MODELOS.map(([v, l]) => `<option value="${v}" ${(c.model || IA_MODELOS[0][0]) === v ? 'selected' : ''}>${l}</option>`).join('')}<option value="_outro" ${c.model && !IA_MODELOS.some(m => m[0] === c.model) ? 'selected' : ''}>Outro (informar o identificador)</option></select></label>
+                    <input id="iaModelOutro" placeholder="identificador do modelo" value="${c.model && !IA_MODELOS.some(m => m[0] === c.model) ? rdEsc(c.model) : ''}" ${c.model && !IA_MODELOS.some(m => m[0] === c.model) ? '' : 'hidden'}>
+                    <label class="gh-chk"><input type="checkbox" id="iaKeep" ${c.lembrar === false ? '' : 'checked'}> Lembrar neste navegador (desmarque em computador compartilhado)</label>
+                    <p class="gh-note">⚠ A chave fica guardada só neste navegador e vai direto para api.anthropic.com. Não habilite em computadores de terceiros.</p>
+                </div><div class="exp-msg" id="iaCfgMsg"></div></div>
+                <div class="gh-act">${c.on ? '<button type="button" id="iaOff" class="gh-sec">Desabilitar assistente</button>' : ''}<span></span><button type="button" id="iaTest" class="gh-sec" ${c.on ? '' : 'hidden'}>Testar conexão</button><button type="button" id="iaCfgClose" class="gh-sec">Fechar</button><button type="button" id="iaCfgOk">${c.on ? 'Salvar' : 'Habilitar'}</button></div></div>`;
+            document.body.appendChild(d);
+            const msg = t => { d.querySelector('#iaCfgMsg').innerHTML = t; }, close = () => d.remove();
+            d.addEventListener('click', e => { if (e.target === d) close(); });
+            d.querySelector('#iaCfgClose').onclick = close;
+            const sel = d.querySelector('#iaModel'); sel.onchange = () => { d.querySelector('#iaModelOutro').hidden = sel.value !== '_outro'; };
+            const ler = () => ({...iaCfg(), on: true, key: d.querySelector('#iaApiKey').value.trim(), model: sel.value === '_outro' ? d.querySelector('#iaModelOutro').value.trim() : sel.value, lembrar: d.querySelector('#iaKeep').checked});
+            const off = d.querySelector('#iaOff'); if (off) off.onclick = () => { try { localStorage.removeItem(IA_KEY); sessionStorage.removeItem(IA_KEY); } catch (e) {} iaSync(); close(); };
+            d.querySelector('#iaTest').onclick = async () => { const cf = ler(); if (!cf.key) { msg('Informe a chave da API.'); return; } msg('⏳ Testando…');
+                try { await iaCall(cf, [{role: 'user', content: 'Responda apenas: ok'}], [], 16); msg('✅ Conexão funcionando com ' + rdEsc(cf.model) + '.'); } catch (e) { msg('⚠ ' + rdEsc(e.message)); } };
+            d.querySelector('#iaCfgOk').onclick = async () => {
+                if (!iaCfg().on) {
+                    const p = d.querySelector('#iaPwd').value; if (await iaSha(p.trim().toLowerCase()) !== IA_HASH) { msg('⚠ Senha incorreta.'); return; }
+                    iaSaveCfg({on: true, model: IA_MODELOS[0][0]}); d.querySelector('#iaCfgLock').hidden = true; d.querySelector('#iaCfgBody').hidden = false; d.querySelector('#iaTest').hidden = false;
+                    d.querySelector('#iaCfgOk').textContent = 'Salvar'; msg('✅ Assistente habilitado neste navegador. Agora informe a chave da API e salve.'); d.querySelector('#iaApiKey').focus(); return;
+                }
+                const cf = ler(); if (!cf.key) { msg('Informe a chave da API.'); return; }
+                iaSaveCfg(cf); close(); iaToggle(true);
+            };
+            setTimeout(() => (d.querySelector(c.on ? '#iaApiKey' : '#iaPwd') || {}).focus && d.querySelector(c.on ? '#iaApiKey' : '#iaPwd').focus(), 50);
+            d.querySelector('#iaPwd') && d.querySelector('#iaPwd').addEventListener('keydown', e => { if (e.key === 'Enter') d.querySelector('#iaCfgOk').click(); });
+        }
+        // ---------- API da Anthropic (chamada direta do navegador) ----------
+        async function iaCall(cf, messages, tools, maxTok = 8000) {
+            const body = {model: cf.model || IA_MODELOS[0][0], max_tokens: maxTok, system: iaSystem(), messages};
+            if (tools && tools.length) body.tools = tools;
+            const r = await fetch('https://api.anthropic.com/v1/messages', {method: 'POST', headers: {'content-type': 'application/json', 'x-api-key': cf.key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true'}, body: JSON.stringify(body)});
+            const j = await r.json().catch(() => ({}));
+            if (!r.ok) { const m = (j.error && j.error.message) || ('HTTP ' + r.status); throw new Error(r.status === 401 ? 'chave da API inválida (' + m + ')' : r.status === 404 ? 'modelo não encontrado: confira o identificador em ⚙ (' + m + ')' : r.status === 429 ? 'limite de uso atingido; aguarde um pouco (' + m + ')' : m); }
+            return j;
+        }
+        function iaSystem() {
+            const hoje = new Date().toLocaleDateString('pt-BR');
+            return `Você é o assistente de consulta do "Painel de Produção Agropecuária e Análise Territorial", usado por pesquisadores e gestores de uma empresa pública de pesquisa agropecuária no Brasil. Hoje é ${hoje}.
+Responda sempre em português do Brasil, com tom gerencial, objetivo e analítico: comece pela resposta, traga números com unidade, ano e fonte, e termine com uma leitura crítica curta (riscos, oportunidades, limites dos dados) quando fizer sentido.
+Use SEMPRE as ferramentas para obter números: nunca invente valores. Se a base não tiver o dado, diga isso claramente.
+Base disponível (via ferramentas): produção municipal 2016–2025 (PAM lavouras, PEVS, PPM rebanhos e aquicultura; valor em R$ mil correntes, área em ha), tabelas por UF, Censo Agro 2017, PIB municipal 2010–2023, Censo 2022, Cempre 2024, Comex 2016–2025 (US$ mil FOB), cadastro territorial dos municípios (biomas, Semiárido, Matopiba, Territórios de Identidade da BA, UC, TI), solo, clima, chuva e temperatura (TerraClimate 1991–2020), cobertura móvel (Anatel), Sebrae, IES, campi, cooperativas da BA, ZARC (índice), notícias, sínteses e preços de mercado (Ceasas e fécula).
+Como trabalhar: 1) se não souber as colunas, chame listar_tabelas; 2) use consultar_tabela com filtros, agrupamentos e agregações (ex.: soma do valor da produção por UF); 3) para um município use perfil_municipio; para mercado de uma cultura use resumo_mercado. Nomes de colunas devem ser copiados exatamente como listados. Prefira poucas consultas bem filtradas.
+Relatórios: quando o usuário pedir relatório, documento, planilha, PDF, Word, Excel ou HTML, primeiro levante os dados com as ferramentas e depois chame gerar_relatorio UMA vez com seções bem escritas (sumário executivo primeiro, depois análises, tabelas e gráficos, e recomendações), no formato pedido (doc, xls, pdf ou html; se não disser, use html). Depois responda em 2–4 linhas dizendo o que o relatório contém. Valores monetários são nominais (sem correção pela inflação), salvo indicação.`;
+        }
+        // ---------- ferramentas ----------
+        const IA_TOOLS = [
+            {name: 'listar_tabelas', description: 'Lista as tabelas da base do painel, com descrição, fonte, número de linhas e os nomes exatos das colunas.', input_schema: {type: 'object', properties: {}}},
+            {name: 'consultar_tabela', description: 'Consulta uma tabela da base: filtra linhas, escolhe colunas, agrupa e agrega (soma, média, máximo, mínimo, contagem), ordena e limita. Comparações de texto ignoram acentos e maiúsculas. Retorna no máximo 200 linhas.',
+                input_schema: {type: 'object', properties: {
+                    tabela: {type: 'string', description: 'Nome da tabela, como em listar_tabelas (ex.: PAM_Lavouras, PIB_Municipios, Municipios).'},
+                    filtros: {type: 'array', items: {type: 'object', properties: {coluna: {type: 'string'}, operador: {type: 'string', enum: ['=', '!=', '>', '>=', '<', '<=', 'contem', 'em']}, valor: {description: 'Valor (para "em", uma lista).'}}, required: ['coluna', 'operador', 'valor']}},
+                    colunas: {type: 'array', items: {type: 'string'}, description: 'Colunas a devolver (sem agrupamento). Omitir = todas.'},
+                    agrupar_por: {type: 'array', items: {type: 'string'}},
+                    agregacoes: {type: 'array', items: {type: 'object', properties: {coluna: {type: 'string'}, funcao: {type: 'string', enum: ['soma', 'media', 'max', 'min', 'contagem']}}, required: ['coluna', 'funcao']}},
+                    ordenar_por: {type: 'string', description: 'Coluna (ou "funcao(coluna)" de uma agregação, ex.: "soma(Valor da Produção (R$ mil) 2025)").'},
+                    ordem: {type: 'string', enum: ['desc', 'asc']}, limite: {type: 'integer'}}, required: ['tabela']}},
+            {name: 'perfil_municipio', description: 'Ficha completa de um município: território, ambiente, população, PIB, Censo Agro, empresas, cobertura móvel e principais produtos agropecuários (valor e evolução).', input_schema: {type: 'object', properties: {municipio: {type: 'string', description: 'Nome, com ou sem UF (ex.: "Corupá (SC)" ou "Petrolina").'}}, required: ['municipio']}},
+            {name: 'resumo_mercado', description: 'Mercado de uma cultura do radar (Mandioca, Banana, Abacaxi, Mamão, Citros, Maracujá): sinais e síntese, cotações recentes das Ceasas, indicadores e notícias mais recentes.', input_schema: {type: 'object', properties: {cultura: {type: 'string'}}, required: ['cultura']}},
+            {name: 'gerar_relatorio', description: 'Gera o arquivo do relatório gerencial para o usuário baixar. Formatos: html, pdf, doc (Word) ou xls (Excel). Cada seção pode ter texto em markdown simples, uma tabela e um gráfico.',
+                input_schema: {type: 'object', properties: {
+                    formato: {type: 'string', enum: ['html', 'pdf', 'doc', 'xls']}, titulo: {type: 'string'}, subtitulo: {type: 'string'},
+                    destaques: {type: 'array', description: 'Até 6 indicadores-chave para o topo do relatório.', items: {type: 'object', properties: {rotulo: {type: 'string'}, valor: {type: 'string'}, detalhe: {type: 'string'}}, required: ['rotulo', 'valor']}},
+                    secoes: {type: 'array', items: {type: 'object', properties: {titulo: {type: 'string'}, texto: {type: 'string', description: 'Markdown simples: parágrafos, **negrito**, listas com "- ".'},
+                        tabela: {type: 'object', properties: {colunas: {type: 'array', items: {type: 'string'}}, linhas: {type: 'array', items: {type: 'array'}}}, required: ['colunas', 'linhas']},
+                        grafico: {type: 'object', properties: {tipo: {type: 'string', enum: ['barras', 'linhas']}, categorias: {type: 'array', items: {type: 'string'}}, series: {type: 'array', items: {type: 'object', properties: {nome: {type: 'string'}, valores: {type: 'array', items: {type: 'number'}}}, required: ['nome', 'valores']}}, unidade: {type: 'string'}}, required: ['tipo', 'categorias', 'series']}},
+                        required: ['titulo']}},
+                    fontes: {type: 'array', items: {type: 'string'}}}, required: ['formato', 'titulo', 'secoes']}}
+        ];
+        const iaN = s => String(s === null || s === undefined ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+        function iaTab(nome) {
+            const d = EXP_DS.find(x => x.aba === nome) || EXP_DS.find(x => iaN(x.aba) === iaN(nome)) || EXP_DS.find(x => iaN(x.aba).includes(iaN(nome)));
+            if (!d) throw new Error(`tabela "${nome}" não existe; use listar_tabelas`);
+            if (!IA.tab[d.id]) { const rows = d.b(); IA.tab[d.id] = {d, H: rows[0], R: rows.slice(1)}; }
+            return IA.tab[d.id];
+        }
+        function iaCol(T, c) { let j = T.H.indexOf(c); if (j < 0) j = T.H.findIndex(h => iaN(h) === iaN(c)); if (j < 0) { const cand = T.H.filter(h => iaN(h).includes(iaN(c))); if (cand.length === 1) j = T.H.indexOf(cand[0]); } if (j < 0) throw new Error(`coluna "${c}" não existe em ${T.d.aba}. Colunas: ${T.H.join(' | ')}`); return j; }
+        const iaNum = v => typeof v === 'number' ? v : (v !== null && v !== '' && !isNaN(+v) ? +v : null);
+        function iaConsultar(a) {
+            const T = iaTab(a.tabela); let R = T.R;
+            (a.filtros || []).forEach(f => { const j = iaCol(T, f.coluna), op = f.operador, v = f.valor, vs = Array.isArray(v) ? v.map(iaN) : null, vn = iaNum(v);
+                R = R.filter(r => { const x = r[j];
+                    if (op === 'em') return (vs || [iaN(v)]).includes(iaN(x));
+                    if (op === 'contem') return iaN(x).includes(iaN(v));
+                    const xn = iaNum(x);
+                    if (op === '=' ) return vn !== null && xn !== null ? xn === vn : iaN(x) === iaN(v);
+                    if (op === '!=') return vn !== null && xn !== null ? xn !== vn : iaN(x) !== iaN(v);
+                    if (xn === null || vn === null) return false;
+                    return op === '>' ? xn > vn : op === '>=' ? xn >= vn : op === '<' ? xn < vn : xn <= vn; }); });
+            let H, out;
+            if ((a.agrupar_por && a.agrupar_por.length) || (a.agregacoes && a.agregacoes.length)) {
+                const gj = (a.agrupar_por || []).map(c => iaCol(T, c)), ag = (a.agregacoes || [{coluna: T.H[0], funcao: 'contagem'}]).map(x => ({...x, j: iaCol(T, x.coluna)})), M = new Map();
+                R.forEach(r => { const k = JSON.stringify(gj.map(j => r[j])); let o = M.get(k); if (!o) { o = {k: gj.map(j => r[j]), a: ag.map(() => ({s: 0, n: 0, mx: null, mn: null, c: 0}))}; M.set(k, o); }
+                    ag.forEach((x, q) => { const v = iaNum(r[x.j]), A = o.a[q]; A.c++; if (v !== null) { A.s += v; A.n++; A.mx = A.mx === null ? v : Math.max(A.mx, v); A.mn = A.mn === null ? v : Math.min(A.mn, v); } }); });
+                H = [...(a.agrupar_por || []), ...ag.map(x => `${x.funcao}(${T.H[x.j]})`)];
+                out = [...M.values()].map(o => [...o.k, ...o.a.map((A, q) => { const f = ag[q].funcao; const v = f === 'soma' ? A.s : f === 'media' ? (A.n ? A.s / A.n : null) : f === 'max' ? A.mx : f === 'min' ? A.mn : A.c; return typeof v === 'number' ? Math.round(v * 1000) / 1000 : v; })]);
+            } else {
+                const cj = (a.colunas && a.colunas.length ? a.colunas : T.H).map(c => iaCol(T, c)); H = cj.map(j => T.H[j]); out = R.map(r => cj.map(j => r[j]));
+            }
+            if (a.ordenar_por) { let j = H.indexOf(a.ordenar_por); if (j < 0) j = H.findIndex(h => iaN(h) === iaN(a.ordenar_por) || iaN(h).includes(iaN(a.ordenar_por)));
+                if (j >= 0) { const s = a.ordem === 'asc' ? 1 : -1; out.sort((x, y) => { const p = iaNum(x[j]), q = iaNum(y[j]); if (p !== null && q !== null) return (p - q) * s; if (p === null && q !== null) return 1; if (q === null && p !== null) return -1; return String(x[j]).localeCompare(String(y[j]), 'pt-BR') * s; }); } }
+            const lim = Math.max(1, Math.min(200, a.limite || 50));
+            return {tabela: T.d.aba, fonte: T.d.f, linhas_encontradas: out.length, linhas_retornadas: Math.min(lim, out.length), colunas: H, linhas: out.slice(0, lim)};
+        }
+        function iaAchaMun(nome) {
+            const C = EXP_MUN(), q = iaN(nome); let i = C.findIndex(c => iaN(c) === q);
+            if (i < 0) i = C.findIndex(c => iaN(expNome(c)) === q.replace(/\s*\([a-z]{2}\)$/, '') && (!/\([a-z]{2}\)$/.test(q) || iaN(c).endsWith(q.slice(-4))));
+            if (i < 0) { const L = C.map((c, k) => [c, k]).filter(([c]) => iaN(c).startsWith(q)); if (L.length) i = L[0][1]; }
+            if (i < 0) throw new Error(`município "${nome}" não encontrado`);
+            const homon = C.filter(c => iaN(expNome(c)) === iaN(expNome(C[i])));
+            return {i, nome: C[i], homonimos: homon.length > 1 ? homon : undefined};
+        }
+        function iaPerfil(a) {
+            const M = iaAchaMun(a.municipio), i = M.i, cod = expCod(i), linha = (aba, col = 'Código IBGE') => { try { const T = iaTab(aba), j = T.H.indexOf(col); const r = T.R.find(x => String(x[j]) === String(cod)); return r ? Object.fromEntries(T.H.map((h, k) => [h, r[k]]).filter(([, v]) => v !== null && v !== '')) : null; } catch (e) { return null; } };
+            const pib = (() => { try { const T = iaTab('PIB_Municipios'), j = T.H.indexOf('Código IBGE'); const rr = T.R.filter(x => String(x[j]) === String(cod)); return rr.slice(-3).map(r => Object.fromEntries(T.H.map((h, k) => [h, r[k]]))); } catch (e) { return null; } })();
+            const prod = ['agri', 'pec', 'silv', 'aqui'].map(tp => { const P = PCOMP[tp]; if (!P) return null; const ym = P.anos.indexOf(Math.max(...P.anos)), y0 = P.anos.indexOf(Math.min(...P.anos)), mv = P.metricas.indexOf(P.metricas.includes('Valor da Produção') ? 'Valor da Produção' : P.metricas[0]), T = {};
+                P.groups.forEach(([y, c, m, ds, vs]) => { if (m !== mv || (y !== ym && y !== y0)) return; let k = 0; for (let q = 0; q < ds.length; q++) { k += ds[q]; if (k === i) { const o = T[c] || (T[c] = [0, 0]); o[y === ym ? 1 : 0] += vs[q]; } } });
+                const L = Object.entries(T).filter(([c]) => !PROD_TYPES[tp].subSet || !PROD_TYPES[tp].subSet.has(P.culturas[c])).sort((x, z) => z[1][1] - x[1][1]).slice(0, 10).map(([c, v]) => ({produto: P.culturas[c], [`${P.metricas[mv]} ${P.anos[ym]}`]: Math.round(v[1] * 100) / 100, [`${P.anos[y0]}`]: Math.round(v[0] * 100) / 100}));
+                return L.length ? {tipo: PROD_TYPES[tp].nome, unidade: P.metricas[mv] === 'Valor da Produção' ? 'R$ mil' : 'cabeças', principais: L} : null; }).filter(Boolean);
+            return {municipio: M.nome, codigo_ibge: cod, homonimos: M.homonimos, territorio: linha('Municipios'), ambiente: (() => { const o = linha('Ambiente_Municipios'); if (o) Object.keys(o).filter(k => /^T(med|max|min) /.test(k)).forEach(k => { if (!/^Tmed/.test(k)) delete o[k]; }); return o; })(),
+                censo2022: linha('Censo2022'), pib_ultimos_anos: pib, censo_agro_2017: linha('CensoAgro2017'), cempre_2024: linha('Cempre_Municipios'), cobertura_movel: linha('Cobertura_Movel'), producao: prod};
+        }
+        function iaMercado(a) {
+            const q = iaN(a.cultura), rc = Object.keys(PC_CULTS).find(k => iaN(k) === q || q.includes(iaN(k)) || iaN(k).includes(q)) || (/laranj|limao|tanger/.test(q) ? 'Citros' : null);
+            if (!rc) throw new Error('cultura fora do radar; disponíveis: ' + Object.keys(PC_CULTS).join(', '));
+            const crop = {Mandioca: 'Mandioca', Banana: 'Banana (cacho)', Abacaxi: 'Abacaxi*', 'Mamão': 'Mamão', Citros: 'Laranja', 'Maracujá': 'Maracujá'}[rc], M = ixMarket(crop, null), S = (RD.data.sinteses || {})[rc] || {};
+            const txt = h => new DOMParser().parseFromString(h, 'text/html').body.textContent.replace(/\s+/g, ' ').trim();
+            const ceasas = (PC.data.ceasa || []).filter(b => b.cult === rc).map(b => ({produto: b.produto, unidade: b.unidade, fonte: b.fonte, ultimas: pcLatest(b).sort((x, y) => y.data.localeCompare(x.data)).slice(0, 8).map(r => ({praca: r.praca, uf: r.uf, data: r.data, preco: r.preco, variacao: r.v === null ? null : Math.round(r.v * 10) / 10}))}));
+            return {cultura: rc, precos_coletados_em: PC.data.coletado, noticias_ate: RD.data.atualizado, sintese: S.texto || null, sinais: (S.sinais || []).map(s => `${s.k} (${s.d})`), leitura_do_painel: M ? txt(ixMarketTxt(M)) : null, ceasas,
+                indicadores: (PC.data.hf || []).filter(b => b.cult === rc).map(b => ({titulo: b.titulo, unidade: b.rows[0] && b.rows[0].unidade, ultimas_semanas: b.cols.slice(-4), series: b.rows.map(r => ({regiao: r.regiao, valores: r.v.slice(-4)}))})),
+                noticias: RD.data.itens.filter(x => (x.culturas || []).includes(rc)).slice(0, 10).map(x => ({data: x.data, titulo: x.titulo, veiculo: x.veiculo, resumo: x.resumo, url: x.url}))};
+        }
+        async function iaExec(nome, a) {
+            await expTick();
+            if (nome === 'listar_tabelas') return EXP_DS.map(d => { const T = iaTab(d.aba); return {tabela: d.aba, descricao: d.t, fonte: d.f, linhas: T.R.length, colunas: T.H}; });
+            if (nome === 'consultar_tabela') return iaConsultar(a);
+            if (nome === 'perfil_municipio') return iaPerfil(a);
+            if (nome === 'resumo_mercado') return iaMercado(a);
+            if (nome === 'gerar_relatorio') { const R = await iaRelatorio(a); return {ok: true, arquivo: R.nome, formato: a.formato, mensagem: 'Relatório gerado e disponível para download no chat.'}; }
+            throw new Error('ferramenta desconhecida: ' + nome);
+        }
+        const IA_TOOL_TXT = {listar_tabelas: '📚 Lendo o catálogo de tabelas', consultar_tabela: '🔎 Consultando', perfil_municipio: '🏙️ Montando o perfil de', resumo_mercado: '💲 Lendo o mercado de', gerar_relatorio: '📝 Gerando o relatório'};
+        // ---------- relatórios ----------
+        const IA_PAL = ['#0b8f6a', '#0a6fb8', '#e17055', '#6c3fb0', '#f0a500', '#00a3a3', '#d63031', '#2d3436'];
+        const iaE = s => String(s === null || s === undefined ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        function iaMd(t) {   // markdown simples -> HTML
+            const lines = String(t || '').split(/\r?\n/), out = []; let ul = false;
+            const inl = s => iaE(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>').replace(/`(.+?)`/g, '<code>$1</code>').replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+            lines.forEach(l => { const m = l.match(/^\s*[-*•]\s+(.*)/), n = l.match(/^\s*(\d+)[.)]\s+(.*)/), h = l.match(/^\s*(#{1,4})\s+(.*)/);
+                if (m || n) { if (!ul) { out.push('<ul>'); ul = true; } out.push('<li>' + inl((m || n)[m ? 1 : 2]) + '</li>'); return; }
+                if (ul) { out.push('</ul>'); ul = false; }
+                if (h) out.push(`<h${Math.min(6, h[1].length + 2)}>${inl(h[2])}</h${Math.min(6, h[1].length + 2)}>`); else if (l.trim()) out.push('<p>' + inl(l) + '</p>'); });
+            if (ul) out.push('</ul>'); return out.join('');
+        }
+        const iaFmtN = v => typeof v === 'number' ? v.toLocaleString('pt-BR', {maximumFractionDigits: Math.abs(v) < 10 ? 2 : Math.abs(v) < 1000 ? 1 : 0}) : iaE(v);
+        function iaSvg(g) {   // gráfico simples em SVG (barras ou linhas)
+            const W = 760, Hh = 300, L = 70, B = 58, T = 18, R = 14, cats = g.categorias || [], S = (g.series || []).slice(0, 6);
+            const all = S.flatMap(s => s.valores.filter(v => typeof v === 'number')); if (!all.length || !cats.length) return '';
+            let mx = Math.max(0, ...all), mn = Math.min(0, ...all); if (mx === mn) mx = mn + 1;
+            const pw = W - L - R, ph = Hh - T - B, y = v => T + ph - (v - mn) / (mx - mn) * ph, bw = pw / cats.length;
+            let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${Hh + (S.length > 1 ? 22 : 0)}" width="100%" style="max-width:${W}px;font-family:Segoe UI,Arial,sans-serif">`;
+            for (let k = 0; k <= 4; k++) { const v = mn + (mx - mn) * k / 4, yy = y(v); s += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="#e6eaee"/><text x="${L - 6}" y="${yy + 4}" font-size="11" text-anchor="end" fill="#636e72">${iaFmtN(v)}</text>`; }
+            if (g.tipo === 'linhas') S.forEach((se, q) => { const c = IA_PAL[q % 8], pts = se.valores.map((v, k) => typeof v === 'number' ? `${L + bw * (k + .5)},${y(v)}` : null).filter(Boolean);
+                s += `<polyline points="${pts.join(' ')}" fill="none" stroke="${c}" stroke-width="3"/>` + pts.map(p => `<circle cx="${p.split(',')[0]}" cy="${p.split(',')[1]}" r="3.5" fill="${c}"/>`).join(''); });
+            else { const gw = bw * 0.78 / S.length; S.forEach((se, q) => se.valores.forEach((v, k) => { if (typeof v !== 'number') return; const x = L + bw * k + bw * 0.11 + gw * q, y0 = y(Math.max(0, mn)), y1 = y(v);
+                s += `<rect x="${x}" y="${Math.min(y0, y1)}" width="${Math.max(1, gw - 2)}" height="${Math.abs(y1 - y0)}" rx="3" fill="${IA_PAL[q % 8]}"/>` + (S.length === 1 && cats.length <= 16 ? `<text x="${x + gw / 2 - 1}" y="${Math.min(y0, y1) - 4}" font-size="10" text-anchor="middle" fill="#2d3436">${iaFmtN(v)}</text>` : ''); })); }
+            cats.forEach((c, k) => { const lab = String(c).length > 14 ? String(c).slice(0, 13) + '…' : String(c); s += `<text x="${L + bw * (k + .5)}" y="${T + ph + 16}" font-size="11" text-anchor="${cats.length > 8 ? 'end' : 'middle'}" fill="#2d3436" ${cats.length > 8 ? `transform="rotate(-35 ${L + bw * (k + .5)} ${T + ph + 16})"` : ''}>${iaE(lab)}</text>`; });
+            if (g.unidade) s += `<text x="${L}" y="12" font-size="11" fill="#636e72">${iaE(g.unidade)}</text>`;
+            if (S.length > 1) S.forEach((se, q) => { s += `<rect x="${L + q * 150}" y="${Hh + 6}" width="12" height="12" rx="2" fill="${IA_PAL[q % 8]}"/><text x="${L + q * 150 + 17}" y="${Hh + 16}" font-size="12" fill="#2d3436">${iaE(se.nome)}</text>`; });
+            return s + '</svg>';
+        }
+        function iaTabHtml(t) { return `<table><thead><tr>${t.colunas.map(c => `<th>${iaE(c)}</th>`).join('')}</tr></thead><tbody>${t.linhas.map(r => `<tr>${r.map(v => `<td class="${typeof v === 'number' ? 'n' : ''}">${iaFmtN(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`; }
+        function iaRelHtml(a, paraWord) {
+            const hoje = new Date().toLocaleString('pt-BR'), css = `body{font-family:Segoe UI,Calibri,Arial,sans-serif;color:#1e272e;margin:0;background:#f4f7f9}
+.capa{background:linear-gradient(120deg,#0b3d2e,#0a6fb8 55%,#6c3fb0);color:#fff;padding:34px 40px 28px}.capa h1{margin:0 0 6px;font-size:26px}.capa p{margin:0;opacity:.9}.capa small{display:block;margin-top:12px;opacity:.75}
+.wrap{max-width:980px;margin:0 auto;padding:22px 26px 40px}.kpis{display:flex;flex-wrap:wrap;gap:12px;margin:-8px 0 18px}.kpi{flex:1 1 150px;background:#fff;border-radius:12px;padding:12px 14px;border-top:5px solid #0b8f6a;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.kpi:nth-child(2){border-color:#0a6fb8}.kpi:nth-child(3){border-color:#e17055}.kpi:nth-child(4){border-color:#6c3fb0}.kpi:nth-child(5){border-color:#f0a500}.kpi:nth-child(6){border-color:#00a3a3}.kpi small{display:block;color:#636e72;font-size:12px}.kpi b{display:block;font-size:22px;margin:2px 0}.kpi i{font-style:normal;color:#636e72;font-size:12px}
+.sec{background:#fff;border-radius:14px;padding:18px 22px;margin:0 0 16px;box-shadow:0 2px 8px rgba(0,0,0,.05);border-left:6px solid #0b8f6a}.sec:nth-of-type(4n+2){border-left-color:#0a6fb8}.sec:nth-of-type(4n+3){border-left-color:#e17055}.sec:nth-of-type(4n+4){border-left-color:#6c3fb0}
+.sec h2{margin:0 0 10px;font-size:19px;color:#0b3d2e}p,li{line-height:1.55;font-size:14px}table{border-collapse:collapse;width:100%;margin:10px 0;font-size:12.5px}th{background:#0b3d2e;color:#fff;text-align:left;padding:7px 8px}td{padding:6px 8px;border-bottom:1px solid #e6eaee}td.n{text-align:right;white-space:nowrap}tr:nth-child(even) td{background:#f7f9fa}
+.fontes{font-size:12px;color:#636e72}.rod{font-size:11px;color:#95a5a6;text-align:center;margin-top:20px}@media print{body{background:#fff}.sec,.kpi{box-shadow:none;break-inside:avoid}.capa{-webkit-print-color-adjust:exact;print-color-adjust:exact}}`;
+            const kp = (a.destaques || []).slice(0, 6), wordKpi = paraWord ? `<table><tr>${kp.map(k => `<td style="border-top:4px solid #0b8f6a;padding:8px"><small>${iaE(k.rotulo)}</small><br><b style="font-size:18px">${iaE(k.valor)}</b><br><i>${iaE(k.detalhe || '')}</i></td>`).join('')}</tr></table>` : '';
+            const sec = (a.secoes || []).map(s => `<div class="sec"><h2>${iaE(s.titulo)}</h2>${iaMd(s.texto)}${s.grafico && !paraWord ? iaSvg(s.grafico) : ''}${s.grafico && paraWord ? iaTabHtml({colunas: ['', ...s.grafico.series.map(x => x.nome)], linhas: s.grafico.categorias.map((c, k) => [c, ...s.grafico.series.map(x => x.valores[k])])}) : ''}${s.tabela ? iaTabHtml(s.tabela) : ''}</div>`).join('');
+            return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>${iaE(a.titulo)}</title><style>${css}</style></head><body>
+<div class="capa"><h1>${iaE(a.titulo)}</h1>${a.subtitulo ? `<p>${iaE(a.subtitulo)}</p>` : ''}<small>Painel de Produção Agropecuária e Análise Territorial · relatório gerado em ${hoje} com apoio do assistente Claude</small></div>
+<div class="wrap">${kp.length ? (paraWord ? wordKpi : `<div class="kpis">${kp.map(k => `<div class="kpi"><small>${iaE(k.rotulo)}</small><b>${iaE(k.valor)}</b>${k.detalhe ? `<i>${iaE(k.detalhe)}</i>` : ''}</div>`).join('')}</div>`) : ''}${sec}
+${(a.fontes || []).length ? `<div class="sec fontes"><h2>Fontes</h2><ul>${a.fontes.map(f => `<li>${iaE(f)}</li>`).join('')}</ul></div>` : ''}
+<div class="rod">Valores monetários nominais, salvo indicação. Texto analítico gerado por IA a partir da base do painel: confira os números críticos antes de decisões.</div></div></body></html>`;
+        }
+        async function iaRelatorio(a) {
+            const base = (a.titulo || 'relatorio').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w]+/g, '_').replace(/^_|_$/g, '').slice(0, 60).toLowerCase() || 'relatorio';
+            const fmt = (a.formato || 'html').toLowerCase(); let blob, nome;
+            if (fmt === 'xls') {
+                await expLib('xlsx'); const wb = XLSX.utils.book_new(), resumo = [[a.titulo], [a.subtitulo || ''], ['Gerado em ' + new Date().toLocaleString('pt-BR')], []];
+                (a.destaques || []).forEach(k => resumo.push([k.rotulo, k.valor, k.detalhe || ''])); if ((a.destaques || []).length) resumo.push([]);
+                (a.secoes || []).forEach(s => { resumo.push([s.titulo]); String(s.texto || '').split(/\r?\n/).filter(x => x.trim()).forEach(x => resumo.push([x.replace(/\*\*/g, '')])); resumo.push([]); });
+                (a.fontes || []).forEach(f => resumo.push(['Fonte: ' + f]));
+                const ws0 = XLSX.utils.aoa_to_sheet(resumo); ws0['!cols'] = [{wch: 110}, {wch: 22}, {wch: 40}]; XLSX.utils.book_append_sheet(wb, ws0, 'Resumo');
+                const usados = new Set(['Resumo']);
+                (a.secoes || []).forEach((s, k) => { const add = (rows, suf) => { let n = (String(k + 1).padStart(2, '0') + '_' + s.titulo.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[\\/?*[\]:]/g, ' ')).slice(0, 28 - suf.length) + suf; while (usados.has(n)) n = n.slice(0, 26) + Math.random().toString(36).slice(2, 4); usados.add(n);
+                        const ws = XLSX.utils.aoa_to_sheet(rows); ws['!cols'] = rows[0].map(() => ({wch: 18})); XLSX.utils.book_append_sheet(wb, ws, n); };
+                    if (s.tabela) add([s.tabela.colunas, ...s.tabela.linhas], '');
+                    if (s.grafico) add([['', ...s.grafico.series.map(x => x.nome)], ...s.grafico.categorias.map((c, q) => [c, ...s.grafico.series.map(x => x.valores[q])])], '_g'); });
+                blob = new Blob([XLSX.write(wb, {bookType: 'xlsx', type: 'array', compression: true})], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}); nome = base + '.xlsx';
+            } else if (fmt === 'doc') {
+                const h = iaRelHtml(a, true).replace('<html lang="pt-BR">', '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40" lang="pt-BR">');
+                blob = new Blob(['﻿' + h], {type: 'application/msword'}); nome = base + '.doc';
+            } else { blob = new Blob([iaRelHtml(a, false)], {type: 'text/html;charset=utf-8'}); nome = base + (fmt === 'pdf' ? '_para_pdf.html' : '.html'); }
+            const R = {nome, fmt, blob, url: URL.createObjectURL(blob), titulo: a.titulo, html: fmt === 'pdf' || fmt === 'html' ? iaRelHtml(a, false) : null};
+            IA.rel.push(R); iaRelCard(R); return R;
+        }
+        function iaPdf(R) { const w = window.open('', '_blank'); if (!w) { alert('Permita janelas pop-up para gerar o PDF.'); return; } w.document.write(R.html.replace('</body>', '<script>setTimeout(()=>window.print(),600)<\/script></body>')); w.document.close(); }
+        function iaRelCard(R) {
+            const ic = {html: '🌐', pdf: '📕', doc: '📘', xls: '📗'}[R.fmt] || '📄', nm = {html: 'HTML', pdf: 'PDF', doc: 'Word', xls: 'Excel'}[R.fmt];
+            const el = iaBubble('bot', `<div class="ia-rel ia-rel-${R.fmt}"><div class="ia-rel-ic">${ic}</div><div><b>${iaE(R.titulo)}</b><small>Relatório ${nm} pronto</small><div class="ia-rel-bt">` +
+                (R.fmt === 'pdf' ? `<button type="button" data-a="pdf">📕 Abrir e salvar como PDF</button><a href="${R.url}" download="${iaE(R.nome)}">⬇ HTML</a>` : `<a href="${R.url}" download="${iaE(R.nome)}">⬇ Baixar ${iaE(R.nome)}</a>`) +
+                (R.html && R.fmt === 'html' ? `<button type="button" data-a="ver">👁 Visualizar</button>` : '') + `</div></div></div>`);
+            el.querySelectorAll('button[data-a]').forEach(b => b.onclick = () => { if (b.dataset.a === 'pdf') iaPdf(R); else { const w = window.open(R.url, '_blank'); if (!w) alert('Permita janelas pop-up.'); } });
+        }
+        // ---------- interface ----------
+        const IA_SUG = ['Quais os 10 municípios com maior valor de produção de banana em 2025 e como evoluíram desde 2016?', 'Faça um relatório executivo em PDF sobre a mandioca na Bahia: produção, municípios líderes, mercado e riscos',
+            'Compare o PIB agropecuário e a produção agrícola de Petrolina (PE) e Juazeiro (BA)', 'Gere uma planilha Excel com a produção de laranja por UF de 2016 a 2025', 'Qual o perfil de Corupá (SC)? Monte um relatório em Word', 'Como está o mercado da banana nesta semana?'];
+        function iaBubble(who, html) {
+            const box = document.getElementById('iaMsgs'), d = document.createElement('div'); d.className = 'ia-m ia-' + who; d.innerHTML = html; box.appendChild(d); box.scrollTop = box.scrollHeight; return d;
+        }
+        function iaUI() {
+            if (document.getElementById('iaPanel')) return;
+            const fab = document.createElement('button'); fab.id = 'iaFab'; fab.type = 'button'; fab.className = 'ia-fab'; fab.innerHTML = '🤖 <span>Assistente</span>'; fab.title = 'Assistente de consulta (Claude)'; fab.onclick = () => iaToggle(); document.body.appendChild(fab);
+            const p = document.createElement('div'); p.id = 'iaPanel'; p.className = 'ia-panel'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Assistente de consulta');
+            p.innerHTML = `<div class="ia-head"><div><b>🤖 Assistente do Painel</b><small id="iaSub">consulta à base · relatórios em Word, Excel, PDF e HTML</small></div><div class="ia-head-bt"><button type="button" id="iaNew" title="Nova conversa">🗑</button><button type="button" id="iaCfgBt" title="Configurações">⚙</button><button type="button" id="iaClose" title="Fechar">✕</button></div></div>
+                <div class="ia-kpis"><span>📊 24 tabelas</span><span>🏙️ 5.564 municípios</span><span>📅 2016–2025</span><span>💲 preços de ${pcDL(PC.data.coletado)}</span></div>
+                <div class="ia-msgs" id="iaMsgs"></div>
+                <div class="ia-fmt"><span>Formato do relatório:</span>${[['', 'automático'], ['html', '🌐 HTML'], ['pdf', '📕 PDF'], ['doc', '📘 Word'], ['xls', '📗 Excel']].map(([v, l]) => `<button type="button" data-f="${v}" class="${v ? '' : 'on'}">${l}</button>`).join('')}</div>
+                <div class="ia-in"><textarea id="iaTxt" rows="2" placeholder="Pergunte sobre produção, municípios, mercado… ou peça um relatório"></textarea><button type="button" id="iaSend" title="Enviar (Enter)">➤</button></div>`;
+            document.body.appendChild(p);
+            document.getElementById('iaClose').onclick = () => iaToggle(false);
+            document.getElementById('iaCfgBt').onclick = iaConfig;
+            document.getElementById('iaNew').onclick = () => { IA.msgs = []; document.getElementById('iaMsgs').innerHTML = ''; iaHello(); };
+            p.querySelectorAll('.ia-fmt button').forEach(b => b.onclick = () => { p.querySelectorAll('.ia-fmt button').forEach(x => x.classList.toggle('on', x === b)); IA.fmt = b.dataset.f; });
+            const t = document.getElementById('iaTxt'); t.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); iaSend(); } });
+            document.getElementById('iaSend').onclick = () => iaSend();
+            iaHello(); iaSync();
+        }
+        function iaHello() {
+            const el = iaBubble('bot', `<p><b>Olá!</b> Consulto a base do painel — produção municipal 2016–2025, Censo Agro, PIB, Censo 2022, empresas, comércio exterior, solo, clima, cobertura móvel, instituições, notícias e preços — e monto relatórios gerenciais em <b>Word, Excel, PDF ou HTML</b>.</p><div class="ia-sug">${IA_SUG.map(s => `<button type="button">${iaE(s)}</button>`).join('')}</div>`);
+            el.querySelectorAll('.ia-sug button').forEach(b => b.onclick = () => { document.getElementById('iaTxt').value = b.textContent; iaSend(); });
+        }
+        function iaToggle(on) {
+            const c = iaCfg(); if (!c.on) { iaConfig(); return; }
+            IA.open = on === undefined ? !IA.open : on; document.getElementById('iaPanel').classList.toggle('on', IA.open); document.body.classList.toggle('ia-open', IA.open);
+            if (IA.open) { if (!c.key) iaConfig(); setTimeout(() => document.getElementById('iaTxt').focus(), 200); }
+        }
+        function iaTrim() {   // mantém o histórico enxuto, cortando sempre numa pergunta do usuário
+            const ehPerg = m => m.role === 'user' && typeof m.content === 'string';
+            while (IA.msgs.length > 24) { const k = IA.msgs.findIndex((m, j) => j > 0 && ehPerg(m)); if (k <= 0) break; IA.msgs = IA.msgs.slice(k); }
+            const s = JSON.stringify(IA.msgs).length; if (s > 400000) { const k = IA.msgs.map((m, j) => ehPerg(m) ? j : -1).filter(j => j > 0).pop(); if (k) IA.msgs = IA.msgs.slice(k); }
+        }
+        async function iaSend() {
+            if (IA.busy) return; const cf = iaCfg(); if (!cf.key) { iaConfig(); return; }
+            const t = document.getElementById('iaTxt'); let q = t.value.trim(); if (!q) return; t.value = '';
+            iaBubble('user', iaE(q).replace(/\n/g, '<br>'));
+            if (IA.fmt) q += `\n\n(Formato preferido para relatório, se for o caso: ${IA.fmt}.)`;
+            iaTrim(); const ini = IA.msgs.length; IA.msgs.push({role: 'user', content: q});
+            IA.busy = true; document.getElementById('iaSend').disabled = true;
+            const st = iaBubble('status', '<span class="ia-dots"><i></i><i></i><i></i></span> Pensando…');
+            try {
+                for (let volta = 0; volta < 14; volta++) {
+                    const r = await iaCall(cf, IA.msgs, IA_TOOLS);
+                    IA.msgs.push({role: 'assistant', content: r.content});
+                    const txt = r.content.filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
+                    const tus = r.content.filter(b => b.type === 'tool_use');
+                    if (txt && tus.length) iaBubble('bot ia-mid', iaMd(txt));
+                    if (r.stop_reason !== 'tool_use' || !tus.length) { if (txt) iaBubble('bot', iaMd(txt)); break; }
+                    const res = [];
+                    for (const tu of tus) {
+                        const alvo = tu.input.tabela || tu.input.municipio || tu.input.cultura || (tu.input.formato ? tu.input.formato.toUpperCase() : '');
+                        st.innerHTML = `<span class="ia-dots"><i></i><i></i><i></i></span> ${IA_TOOL_TXT[tu.name] || tu.name} ${iaE(alvo)}…`;
+                        let out, err = false; try { out = await iaExec(tu.name, tu.input || {}); } catch (e) { out = {erro: e.message || String(e)}; err = true; }
+                        let s = JSON.stringify(out); if (s.length > 60000) s = s.slice(0, 60000) + ' …[resultado cortado: filtre mais]';
+                        res.push({type: 'tool_result', tool_use_id: tu.id, content: s, ...(err ? {is_error: true} : {})});
+                    }
+                    IA.msgs.push({role: 'user', content: res});
+                    st.innerHTML = '<span class="ia-dots"><i></i><i></i><i></i></span> Analisando os resultados…';
+                    if (volta === 13) iaBubble('bot', '<p>⚠ A consulta ficou longa demais; tente uma pergunta mais específica.</p>');
+                }
+            } catch (e) { iaBubble('bot ia-err', '⚠ ' + iaE(e.message || String(e)) + (/fetch|network/i.test(String(e.message)) ? ' — verifique a internet ou se a rede bloqueia api.anthropic.com.' : ''));
+                IA.msgs = IA.msgs.slice(0, ini); }   // desfaz a pergunta que falhou para não deixar o histórico inconsistente
+            st.remove(); IA.busy = false; document.getElementById('iaSend').disabled = false;
+        }
+        window.addEventListener('load', () => { iaUI(); });
         document.addEventListener('DOMContentLoaded', initDashboard);
     </script>
 
