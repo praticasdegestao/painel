@@ -1432,6 +1432,13 @@
         .pol-mm select { padding: 6px 8px; border: 1px solid #dfe6e9; border-radius: 8px; font: inherit; font-size: .86rem; text-transform: none; color: #1e272e; font-weight: 500; background: #fff; } .pol-mm-h { font-size: .78rem; color: #636e72; flex: 1 1 220px; }
         .pol-evo td[data-k], .pol-evo th[data-k] { cursor: pointer; } .pol-evo .cur { outline: 2px solid #1e272e; outline-offset: -2px; font-weight: 800; } .pol-evo-tot td { font-size: .76rem; color: #636e72; background: #f7f9fa; }
         td.pol-mm, .pol-mm-c { font-size: .8rem; min-width: 260px; } .pol-mm small { color: #636e72; }
+        .ia-anx { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px 0; background: #fff; } .ia-anx[hidden] { display: none; }
+        .ia-chip { display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(120deg, #eef7f2, #e8f1fb); border: 1px solid #cfe2f3; border-radius: 18px; padding: 4px 6px 4px 10px; font-size: .78rem; max-width: 100%; }
+        .ia-chip b { font-weight: 700; color: #1e272e; } .ia-chip small { color: #636e72; } .ia-chip.lendo { opacity: .6; animation: iaDot 1s infinite alternate; }
+        .ia-chip button { border: none; background: #fff; color: #d63031; border-radius: 50%; width: 20px; height: 20px; cursor: pointer; font-size: .7rem; line-height: 1; }
+        .ia-clip { width: 40px !important; background: #f1f4f7 !important; color: #2d3436 !important; font-size: 1.15rem !important; } .ia-clip:hover { background: #e3effa !important; }
+        .ia-panel.drop::after { content: '📎 Solte os arquivos para anexar'; position: absolute; inset: 0; background: rgba(10,111,184,.14); border: 3px dashed #0a6fb8; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #0a5a96; font-size: 1.1rem; pointer-events: none; }
+        .ia-u-anx { margin-top: 6px; font-size: .76rem; opacity: .9; border-top: 1px solid rgba(255,255,255,.35); padding-top: 4px; }
     </style>
 </head>
 <body>
@@ -16189,6 +16196,7 @@
                     <p class="gh-note">Crie a chave em <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>. O uso é cobrado na conta dona da chave.</p>
                     <label>Modelo<select id="iaModel">${IA_MODELOS.map(([v, l]) => `<option value="${v}" ${(c.model || IA_MODELOS[0][0]) === v ? 'selected' : ''}>${l}</option>`).join('')}<option value="_outro" ${c.model && !IA_MODELOS.some(m => m[0] === c.model) ? 'selected' : ''}>Outro (informar o identificador)</option></select></label>
                     <input id="iaModelOutro" placeholder="identificador do modelo" value="${c.model && !IA_MODELOS.some(m => m[0] === c.model) ? rdEsc(c.model) : ''}" ${c.model && !IA_MODELOS.some(m => m[0] === c.model) ? '' : 'hidden'}>
+                    <label>Tamanho máximo por arquivo anexado<select id="iaMaxMb">${[2, 5, 10, 20].map(v => `<option value="${v}" ${(+(c.maxMb || 5)) === v ? 'selected' : ''}>${v} MB</option>`).join('')}</select></label>
                     <label class="gh-chk"><input type="checkbox" id="iaKeep" ${c.lembrar === false ? '' : 'checked'}> Lembrar neste navegador (desmarque em computador compartilhado)</label>
                     <p class="gh-note">⚠ A chave fica guardada só neste navegador e vai direto para api.anthropic.com. Não habilite em computadores de terceiros.</p>
                 </div><div class="exp-msg" id="iaCfgMsg"></div></div>
@@ -16198,7 +16206,7 @@
             d.addEventListener('click', e => { if (e.target === d) close(); });
             d.querySelector('#iaCfgClose').onclick = close;
             const sel = d.querySelector('#iaModel'); sel.onchange = () => { d.querySelector('#iaModelOutro').hidden = sel.value !== '_outro'; };
-            const ler = () => ({...iaCfg(), on: true, key: d.querySelector('#iaApiKey').value.trim(), model: sel.value === '_outro' ? d.querySelector('#iaModelOutro').value.trim() : sel.value, lembrar: d.querySelector('#iaKeep').checked});
+            const ler = () => ({...iaCfg(), on: true, key: d.querySelector('#iaApiKey').value.trim(), model: sel.value === '_outro' ? d.querySelector('#iaModelOutro').value.trim() : sel.value, lembrar: d.querySelector('#iaKeep').checked, maxMb: +d.querySelector('#iaMaxMb').value});
             const off = d.querySelector('#iaOff'); if (off) off.onclick = () => { try { localStorage.removeItem(IA_KEY); sessionStorage.removeItem(IA_KEY); } catch (e) {} iaSync(); close(); };
             d.querySelector('#iaTest').onclick = async () => { const cf = ler(); if (!cf.key) { msg('Informe a chave da API.'); return; } msg('⏳ Testando…');
                 try { await iaCall(cf, [{role: 'user', content: 'Responda apenas: ok'}], [], 16); msg('✅ Conexão funcionando com ' + rdEsc(cf.model) + '.'); } catch (e) { msg('⚠ ' + rdEsc(e.message)); } };
@@ -16220,7 +16228,7 @@
             if (tools && tools.length) body.tools = tools;
             const r = await fetch('https://api.anthropic.com/v1/messages', {method: 'POST', headers: {'content-type': 'application/json', 'x-api-key': cf.key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true'}, body: JSON.stringify(body)});
             const j = await r.json().catch(() => ({}));
-            if (!r.ok) { const m = (j.error && j.error.message) || ('HTTP ' + r.status); throw new Error(r.status === 401 ? 'chave da API inválida (' + m + ')' : r.status === 404 ? 'modelo não encontrado: confira o identificador em ⚙ (' + m + ')' : r.status === 429 ? 'limite de uso atingido; aguarde um pouco (' + m + ')' : m); }
+            if (!r.ok) { const m = (j.error && j.error.message) || ('HTTP ' + r.status); throw new Error(r.status === 401 ? 'chave da API inválida (' + m + ')' : r.status === 404 ? 'modelo não encontrado: confira o identificador em ⚙ (' + m + ')' : r.status === 429 ? 'limite de uso atingido; aguarde um pouco (' + m + ')' : r.status === 413 || /too large|too long|prompt is too long/i.test(m) ? 'os anexos ficaram grandes demais para o modelo; remova algum arquivo ou use arquivos menores (' + m + ')' : m); }
             return j;
         }
         function iaSystem() {
@@ -16230,7 +16238,8 @@ Responda sempre em português do Brasil, com tom gerencial, objetivo e analític
 Use SEMPRE as ferramentas para obter números: nunca invente valores. Se a base não tiver o dado, diga isso claramente.
 Base disponível (via ferramentas): produção municipal 2016–2025 (PAM lavouras, PEVS, PPM rebanhos e aquicultura; valor em R$ mil correntes, área em ha), tabelas por UF, Censo Agro 2017, PIB municipal 2010–2023, Censo 2022, Cempre 2024, Comex 2016–2025 (US$ mil FOB), cadastro territorial dos municípios (biomas, Semiárido, Matopiba, Territórios de Identidade da BA, UC, TI), solo, clima, chuva e temperatura (TerraClimate 1991–2020), cobertura móvel (Anatel), Sebrae, IES, campi, cooperativas da BA, ZARC (índice), notícias, sínteses e preços de mercado (Ceasas e fécula).
 Como trabalhar: 1) se não souber as colunas, chame listar_tabelas; 2) use consultar_tabela com filtros, agrupamentos e agregações (ex.: soma do valor da produção por UF); 3) para um município use perfil_municipio; para mercado de uma cultura use resumo_mercado. Nomes de colunas devem ser copiados exatamente como listados. Prefira poucas consultas bem filtradas.
-Relatórios: quando o usuário pedir relatório, documento, planilha, PDF, Word, Excel ou HTML, primeiro levante os dados com as ferramentas e depois chame gerar_relatorio UMA vez com seções bem escritas (sumário executivo primeiro, depois análises, tabelas e gráficos, e recomendações), no formato pedido (doc, xls, pdf ou html; se não disser, use html). Depois responda em 2–4 linhas dizendo o que o relatório contém. Valores monetários são nominais (sem correção pela inflação), salvo indicação.`;
+Relatórios: quando o usuário pedir relatório, documento, planilha, PDF, Word, Excel ou HTML, primeiro levante os dados com as ferramentas e depois chame gerar_relatorio UMA vez com seções bem escritas (sumário executivo primeiro, depois análises, tabelas e gráficos, e recomendações), no formato pedido (doc, xls, pdf ou html; se não disser, use html). Depois responda em 2–4 linhas dizendo o que o relatório contém. Valores monetários são nominais (sem correção pela inflação), salvo indicação.
+Arquivos anexados: o usuário pode anexar PDF, planilhas, Word, PowerPoint e imagens; eles chegam no início da conversa. Leia-os com atenção, combine-os com a base do painel (ex.: metas, custos ou dados próprios de um arquivo × produção municipal do painel) e deixe claro, nos textos e no campo fontes do relatório, o que veio de cada arquivo e o que veio do painel. Planilhas anexadas também ficam disponíveis como tabelas "Anexo_..." em listar_tabelas e consultar_tabela, para filtrar e agregar todas as linhas. Se um anexo não tiver o dado pedido, diga isso.`;
         }
         // ---------- ferramentas ----------
         const IA_TOOLS = [
@@ -16258,6 +16267,8 @@ Relatórios: quando o usuário pedir relatório, documento, planilha, PDF, Word,
         ];
         const iaN = s => String(s === null || s === undefined ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
         function iaTab(nome) {
+            const ax = IA.anxTab && (IA.anxTab[nome] || Object.values(IA.anxTab).find(t => iaN(t.nome) === iaN(nome)));
+            if (ax) return {d: {aba: ax.nome, f: 'Arquivo anexado pelo usuário', t: 'Aba ' + ax.aba}, H: ax.H, R: ax.R};
             const d = EXP_DS.find(x => x.aba === nome) || EXP_DS.find(x => iaN(x.aba) === iaN(nome)) || EXP_DS.find(x => iaN(x.aba).includes(iaN(nome)));
             if (!d) throw new Error(`tabela "${nome}" não existe; use listar_tabelas`);
             if (!IA.tab[d.id]) { const rows = d.b(); IA.tab[d.id] = {d, H: rows[0], R: rows.slice(1)}; }
@@ -16321,7 +16332,7 @@ Relatórios: quando o usuário pedir relatório, documento, planilha, PDF, Word,
         }
         async function iaExec(nome, a) {
             await expTick();
-            if (nome === 'listar_tabelas') return EXP_DS.map(d => { const T = iaTab(d.aba); return {tabela: d.aba, descricao: d.t, fonte: d.f, linhas: T.R.length, colunas: T.H}; });
+            if (nome === 'listar_tabelas') return Object.values(IA.anxTab).map(t => ({tabela: t.nome, descricao: 'Planilha anexada pelo usuário · aba ' + t.aba, fonte: 'Arquivo anexado', linhas: t.R.length, colunas: t.H})).concat(EXP_DS.map(d => { const T = iaTab(d.aba); return {tabela: d.aba, descricao: d.t, fonte: d.f, linhas: T.R.length, colunas: T.H}; }));
             if (nome === 'consultar_tabela') return iaConsultar(a);
             if (nome === 'perfil_municipio') return iaPerfil(a);
             if (nome === 'resumo_mercado') return iaMercado(a);
@@ -16411,6 +16422,91 @@ ${(a.fontes || []).length ? `<div class="sec fontes"><h2>Fontes</h2><ul>${a.font
         function iaBubble(who, html) {
             const box = document.getElementById('iaMsgs'), d = document.createElement('div'); d.className = 'ia-m ia-' + who; d.innerHTML = html; box.appendChild(d); box.scrollTop = box.scrollHeight; return d;
         }
+        // ---------- anexos do assistente: PDF, planilhas, Word, PowerPoint e imagens ----------
+        // · PDF e imagens vão para o Claude no formato nativo (o modelo lê texto, tabelas e gráficos);
+        // · planilhas (xls, xlsx, csv) são lidas no navegador: viram texto para o modelo E tabelas consultáveis pela
+        //   ferramenta consultar_tabela (Anexo_<arquivo>_<aba>), para cruzar com a base do painel;
+        // · Word (.docx) e PowerPoint (.pptx) têm o texto extraído no navegador; .doc e .ppt antigos, extração aproximada.
+        // Os anexos ficam na conversa até serem removidos (✕) ou até "Nova conversa".
+        const IA_ANX_MAX_ARQ = 5, IA_ANX_TXT = 120000;
+        const IA_ANX_TIPOS = {pdf: ['📕', 'PDF'], xls: ['📗', 'Excel'], xlsx: ['📗', 'Excel'], csv: ['📗', 'CSV'], doc: ['📘', 'Word'], docx: ['📘', 'Word'], ppt: ['📙', 'PowerPoint'], pptx: ['📙', 'PowerPoint'], png: ['🖼️', 'Imagem'], jpg: ['🖼️', 'Imagem'], jpeg: ['🖼️', 'Imagem'], gif: ['🖼️', 'Imagem'], webp: ['🖼️', 'Imagem']};
+        IA.anx = []; IA.anxTab = {};
+        const iaMaxMb = () => +(iaCfg().maxMb || 5), iaTam = b => b < 1048576 ? Math.max(1, Math.round(b / 1024)).toLocaleString('pt-BR') + ' KB' : (b / 1048576).toLocaleString('pt-BR', {maximumFractionDigits: 1}) + ' MB';
+        const iaB64 = buf => { const u = new Uint8Array(buf); let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); };
+        const iaXml = s => s.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
+        function iaLegado(buf) {   // .doc / .ppt antigos (binários): recupera trechos legíveis em UTF-16 e em 8 bits
+            const u = new Uint8Array(buf), out = [], acha = (passo, cod) => { let cur = ''; for (let i = 0; i + passo - 1 < u.length; i += passo) { const c = passo === 2 ? u[i] | (u[i + 1] << 8) : u[i];
+                const ok = (c >= 32 && c < 127) || (c >= 0xC0 && c <= 0xFF) || c === 0xE7 || c === 9 || c === 10 || c === 13; if (ok) cur += String.fromCharCode(c === 13 ? 10 : c); else { if (cur.replace(/\s/g, '').length >= 6 && /[a-zà-ú]{3}/i.test(cur)) out.push(cur.trim()); cur = ''; } } };
+            acha(2); if (out.join(' ').length < 200) acha(1);
+            return [...new Set(out)].filter(t => !/^[\x20-\x2f\d\s]+$/.test(t)).join('\n');
+        }
+        async function iaImgReduz(file) {   // imagens grandes: reduz para no máx. 1568 px (limite útil do modelo) em JPEG
+            const url = URL.createObjectURL(file); try {
+                const im = await new Promise((ok, err) => { const i = new Image(); i.onload = () => ok(i); i.onerror = err; i.src = url; });
+                const f = Math.min(1, 1568 / Math.max(im.width, im.height)); if (f >= 1 && file.size < 3.5e6 && /png|jpeg|gif|webp/.test(file.type)) return {mt: file.type, b64: iaB64(await file.arrayBuffer())};
+                const c = document.createElement('canvas'); c.width = Math.round(im.width * f); c.height = Math.round(im.height * f); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+                return {mt: 'image/jpeg', b64: c.toDataURL('image/jpeg', 0.88).split(',')[1]};
+            } finally { URL.revokeObjectURL(url); }
+        }
+        async function iaLeArquivo(file) {
+            const ext = (file.name.split('.').pop() || '').toLowerCase(), base = {id: 'a' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), nome: file.name, ext, tam: file.size};
+            if (!IA_ANX_TIPOS[ext]) throw new Error(`formato .${ext} não aceito (use PDF, XLS/XLSX/CSV, DOC/DOCX, PPT/PPTX ou imagem)`);
+            if (file.size > iaMaxMb() * 1048576) throw new Error(`${file.name} tem ${(file.size / 1048576).toLocaleString('pt-BR', {maximumFractionDigits: 1})} MB; o limite é ${iaMaxMb()} MB por arquivo`);
+            const buf = await file.arrayBuffer();
+            if (ext === 'pdf') return {...base, tipo: 'pdf', b64: iaB64(buf), resumo: 'PDF enviado ao modelo no formato original'};
+            if (IA_ANX_TIPOS[ext][1] === 'Imagem') { const r = await iaImgReduz(file); return {...base, tipo: 'img', mt: r.mt, b64: r.b64, resumo: 'imagem'}; }
+            if (ext === 'xls' || ext === 'xlsx' || ext === 'csv') {
+                await expLib('xlsx'); const wb = XLSX.read(ext === 'csv' ? new TextDecoder().decode(buf) : buf, {type: ext === 'csv' ? 'string' : 'array', cellDates: true});
+                const tabs = [], txt = [];
+                wb.SheetNames.forEach(sn => { const rows = XLSX.utils.sheet_to_json(wb.Sheets[sn], {header: 1, raw: true, defval: null, blankrows: false}).filter(r => r.some(v => v !== null && v !== ''));
+                    if (!rows.length) return; const w = Math.max(...rows.map(r => r.length)); const H = (rows[0] || []).map((h, k) => h === null || h === '' ? 'Coluna ' + (k + 1) : String(h).trim()); for (let k = H.length; k < w; k++) H.push('Coluna ' + (k + 1));
+                    const R = rows.slice(1).map(r => H.map((_, k) => { const v = r[k]; return v instanceof Date ? v.toISOString().slice(0, 10) : v === undefined ? null : v; }));
+                    const nm = ('Anexo_' + file.name.replace(/\.[^.]+$/, '') + (wb.SheetNames.length > 1 ? '_' + sn : '')).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w]+/g, '_').slice(0, 60);
+                    tabs.push({nome: nm, aba: sn, H, R}); txt.push(`### Aba "${sn}" (${R.length} linhas; consultável como tabela ${nm})\n` + XLSX.utils.sheet_to_csv(wb.Sheets[sn], {FS: ';', blankrows: false})); });
+                let t = txt.join('\n\n'), corte = false; if (t.length > IA_ANX_TXT) { t = t.slice(0, IA_ANX_TXT); corte = true; }
+                return {...base, tipo: 'planilha', tabs, texto: t + (corte ? '\n…[texto cortado; use consultar_tabela nas tabelas Anexo_ para ler tudo]' : ''), resumo: tabs.map(x => `${x.aba}: ${x.R.length} linhas`).join(' · ')};
+            }
+            let texto = '';
+            if (ext === 'docx' || ext === 'pptx') {
+                await expLib('zip'); const z = await JSZip.loadAsync(buf);
+                if (ext === 'docx') { const x = await z.file('word/document.xml').async('string'); texto = iaXml(x.replace(/<w:tab\/>/g, '\t').replace(/<\/w:p>\s*<\/w:tc>/g, ' | ').replace(/<\/w:tr>/g, '\n').replace(/<\/w:p>/g, '\n').replace(/<w:br[^>]*\/>/g, '\n')); }
+                else { const sl = Object.keys(z.files).filter(n => /^ppt\/slides\/slide\d+\.xml$/.test(n)).sort((a, b) => +a.match(/\d+/)[0] - +b.match(/\d+/)[0]);
+                    for (const [k, n] of sl.entries()) { const x = await z.file(n).async('string'); texto += `\n--- Slide ${k + 1} ---\n` + iaXml(x.replace(/<\/a:p>/g, '\n')); } }
+            } else texto = iaLegado(buf);
+            texto = texto.replace(/\n{3,}/g, '\n\n').trim();
+            if (!texto) throw new Error(`não foi possível extrair texto de ${file.name}${ext === 'doc' || ext === 'ppt' ? ' (formato antigo: salve como .docx/.pptx ou PDF)' : ''}`);
+            const corte = texto.length > IA_ANX_TXT;
+            return {...base, tipo: 'texto', texto: (corte ? texto.slice(0, IA_ANX_TXT) + '\n…[texto cortado]' : texto) + (ext === 'doc' || ext === 'ppt' ? '\n[extração aproximada de arquivo em formato antigo]' : ''), resumo: `${texto.length.toLocaleString('pt-BR')} caracteres${ext === 'pptx' ? '' : ''}${corte ? ' (cortado)' : ''}`};
+        }
+        async function iaAnexar(files) {
+            for (const f of [...files]) {
+                if (IA.anx.length >= IA_ANX_MAX_ARQ) { iaBubble('bot ia-err', `⚠ Máximo de ${IA_ANX_MAX_ARQ} arquivos por conversa.`); break; }
+                const chip = iaChip({nome: f.name, ext: (f.name.split('.').pop() || '').toLowerCase(), tam: f.size, lendo: true});
+                try { const A = await iaLeArquivo(f); IA.anx.push(A); (A.tabs || []).forEach(t => { IA.anxTab[t.nome] = t; }); chip.remove(); iaChip(A); IA.anxNovo = true; }
+                catch (e) { chip.remove(); iaBubble('bot ia-err', '⚠ ' + iaE(e.message || String(e))); }
+            }
+        }
+        function iaChip(A) {
+            const box = document.getElementById('iaAnx'), [ic, nm] = IA_ANX_TIPOS[A.ext] || ['📄', 'arquivo'], el = document.createElement('span'); el.className = 'ia-chip' + (A.lendo ? ' lendo' : '');
+            el.title = A.lendo ? 'lendo…' : `${nm} · ${iaTam(A.tam)} · ${A.resumo || ''}`;
+            el.innerHTML = `${ic} <b>${iaE(A.nome.length > 28 ? A.nome.slice(0, 26) + '…' : A.nome)}</b><small>${A.lendo ? 'lendo…' : iaTam(A.tam)}</small>` + (A.lendo ? '' : `<button type="button" title="Remover">✕</button>`);
+            if (!A.lendo) el.querySelector('button').onclick = () => { IA.anx = IA.anx.filter(x => x.id !== A.id); (A.tabs || []).forEach(t => delete IA.anxTab[t.nome]); el.remove(); box.hidden = !IA.anx.length; IA.anxNovo = true; };
+            box.appendChild(el); box.hidden = false; return el;
+        }
+        function iaAnxLimpa() { IA.anx = []; IA.anxTab = {}; const b = document.getElementById('iaAnx'); if (b) { b.innerHTML = ''; b.hidden = true; } }
+        // monta os blocos dos anexos e os insere no início da 1ª pergunta da conversa (o histórico pode ser cortado sem perder os anexos)
+        function iaComAnexos(msgs) {
+            if (!IA.anx.length) return msgs;
+            const blocos = [{type: 'text', text: `O usuário anexou ${IA.anx.length} arquivo(s) a esta conversa. Use-os junto com a base do painel quando forem relevantes e cite-os como fonte ("Arquivo anexado: nome").`}];
+            IA.anx.forEach(A => {
+                if (A.tipo === 'pdf') blocos.push({type: 'document', source: {type: 'base64', media_type: 'application/pdf', data: A.b64}, title: A.nome});
+                else if (A.tipo === 'img') blocos.push({type: 'text', text: `Imagem anexada: ${A.nome}`}, {type: 'image', source: {type: 'base64', media_type: A.mt, data: A.b64}});
+                else blocos.push({type: 'document', source: {type: 'text', media_type: 'text/plain', data: A.texto}, title: A.nome + (A.tipo === 'planilha' ? ' (planilha convertida em texto; separador ;)' : '')});
+            });
+            blocos[blocos.length - 1].cache_control = {type: 'ephemeral'};   // cache de prompt: os anexos não são recobrados integralmente a cada passo
+            const k = msgs.findIndex(m => m.role === 'user' && typeof m.content === 'string'); if (k < 0) return msgs;
+            const out = msgs.slice(); out[k] = {role: 'user', content: [...blocos, {type: 'text', text: msgs[k].content}]}; return out;
+        }
         function iaUI() {
             if (document.getElementById('iaPanel')) return;
             const fab = document.createElement('button'); fab.id = 'iaFab'; fab.type = 'button'; fab.className = 'ia-fab'; fab.innerHTML = '🤖 <span>Assistente</span>'; fab.title = 'Assistente de consulta (Claude)'; fab.onclick = () => iaToggle(); document.body.appendChild(fab);
@@ -16419,18 +16515,22 @@ ${(a.fontes || []).length ? `<div class="sec fontes"><h2>Fontes</h2><ul>${a.font
                 <div class="ia-kpis"><span>📊 24 tabelas</span><span>🏙️ 5.564 municípios</span><span>📅 2016–2025</span><span>💲 preços de ${pcDL(PC.data.coletado)}</span></div>
                 <div class="ia-msgs" id="iaMsgs"></div>
                 <div class="ia-fmt"><span>Formato do relatório:</span>${[['', 'automático'], ['html', '🌐 HTML'], ['pdf', '📕 PDF'], ['doc', '📘 Word'], ['xls', '📗 Excel']].map(([v, l]) => `<button type="button" data-f="${v}" class="${v ? '' : 'on'}">${l}</button>`).join('')}</div>
-                <div class="ia-in"><textarea id="iaTxt" rows="2" placeholder="Pergunte sobre produção, municípios, mercado… ou peça um relatório"></textarea><button type="button" id="iaSend" title="Enviar (Enter)">➤</button></div>`;
+                <div class="ia-anx" id="iaAnx" hidden></div>
+                <div class="ia-in"><button type="button" id="iaClip" class="ia-clip" title="Anexar arquivo (PDF, Excel, Word, PowerPoint ou imagem)">📎</button><input type="file" id="iaFile" hidden multiple accept=".pdf,.xls,.xlsx,.csv,.doc,.docx,.ppt,.pptx,.png,.jpg,.jpeg,.gif,.webp"><textarea id="iaTxt" rows="2" placeholder="Pergunte sobre produção, municípios, mercado… ou anexe um arquivo 📎 e peça um relatório"></textarea><button type="button" id="iaSend" title="Enviar (Enter)">➤</button></div>`;
             document.body.appendChild(p);
             document.getElementById('iaClose').onclick = () => iaToggle(false);
             document.getElementById('iaCfgBt').onclick = iaConfig;
-            document.getElementById('iaNew').onclick = () => { IA.msgs = []; document.getElementById('iaMsgs').innerHTML = ''; iaHello(); };
+            const fi = document.getElementById('iaFile'); document.getElementById('iaClip').onclick = () => fi.click(); fi.onchange = () => { iaAnexar(fi.files); fi.value = ''; };
+            p.addEventListener('dragover', e => { e.preventDefault(); p.classList.add('drop'); }); p.addEventListener('dragleave', e => { if (e.target === p || !p.contains(e.relatedTarget)) p.classList.remove('drop'); });
+            p.addEventListener('drop', e => { e.preventDefault(); p.classList.remove('drop'); if (e.dataTransfer.files.length) iaAnexar(e.dataTransfer.files); });
+            document.getElementById('iaNew').onclick = () => { iaAnxLimpa(); IA.msgs = []; document.getElementById('iaMsgs').innerHTML = ''; iaHello(); };
             p.querySelectorAll('.ia-fmt button').forEach(b => b.onclick = () => { p.querySelectorAll('.ia-fmt button').forEach(x => x.classList.toggle('on', x === b)); IA.fmt = b.dataset.f; });
             const t = document.getElementById('iaTxt'); t.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); iaSend(); } });
             document.getElementById('iaSend').onclick = () => iaSend();
             iaHello(); iaSync();
         }
         function iaHello() {
-            const el = iaBubble('bot', `<p><b>Olá!</b> Consulto a base do painel — produção municipal 2016–2025, Censo Agro, PIB, Censo 2022, empresas, comércio exterior, solo, clima, cobertura móvel, instituições, notícias e preços — e monto relatórios gerenciais em <b>Word, Excel, PDF ou HTML</b>.</p><div class="ia-sug">${IA_SUG.map(s => `<button type="button">${iaE(s)}</button>`).join('')}</div>`);
+            const el = iaBubble('bot', `<p><b>Olá!</b> Consulto a base do painel — produção municipal 2016–2025, Censo Agro, PIB, Censo 2022, empresas, comércio exterior, solo, clima, cobertura móvel, instituições, notícias e preços — e monto relatórios gerenciais em <b>Word, Excel, PDF ou HTML</b>.</p><p>📎 Você também pode <b>anexar arquivos</b> (PDF, Excel/CSV, Word, PowerPoint ou imagem, até ${iaMaxMb()} MB cada) para combinar com os dados do painel — clique no clipe ou arraste para cá.</p><div class="ia-sug">${IA_SUG.map(s => `<button type="button">${iaE(s)}</button>`).join('')}</div>`);
             el.querySelectorAll('.ia-sug button').forEach(b => b.onclick = () => { document.getElementById('iaTxt').value = b.textContent; iaSend(); });
         }
         function iaToggle(on) {
@@ -16445,15 +16545,17 @@ ${(a.fontes || []).length ? `<div class="sec fontes"><h2>Fontes</h2><ul>${a.font
         }
         async function iaSend() {
             if (IA.busy) return; const cf = iaCfg(); if (!cf.key) { iaConfig(); return; }
-            const t = document.getElementById('iaTxt'); let q = t.value.trim(); if (!q) return; t.value = '';
-            iaBubble('user', iaE(q).replace(/\n/g, '<br>'));
+            const t = document.getElementById('iaTxt'); let q = t.value.trim(); if (!q && IA.anxNovo && IA.anx.length) q = 'Analise os arquivos anexados e resuma os pontos principais, relacionando com a base do painel quando fizer sentido.'; if (!q) return; t.value = '';
+            iaBubble('user', iaE(q).replace(/\n/g, '<br>') + (IA.anxNovo && IA.anx.length ? `<div class="ia-u-anx">${IA.anx.map(A => `${(IA_ANX_TIPOS[A.ext] || ['📄'])[0]} ${iaE(A.nome)}`).join(' · ')}</div>` : ''));
+            if (IA.anxNovo && IA.anx.length && IA.msgs.length) q += `\n\n(Arquivos anexados disponíveis agora: ${IA.anx.map(A => A.nome).join(', ')}.)`;
+            IA.anxNovo = false;
             if (IA.fmt) q += `\n\n(Formato preferido para relatório, se for o caso: ${IA.fmt}.)`;
             iaTrim(); const ini = IA.msgs.length; IA.msgs.push({role: 'user', content: q});
             IA.busy = true; document.getElementById('iaSend').disabled = true;
             const st = iaBubble('status', '<span class="ia-dots"><i></i><i></i><i></i></span> Pensando…');
             try {
                 for (let volta = 0; volta < 14; volta++) {
-                    const r = await iaCall(cf, IA.msgs, IA_TOOLS);
+                    const r = await iaCall(cf, iaComAnexos(IA.msgs), IA_TOOLS);
                     IA.msgs.push({role: 'assistant', content: r.content});
                     const txt = r.content.filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
                     const tus = r.content.filter(b => b.type === 'tool_use');
