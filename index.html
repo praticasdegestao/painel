@@ -1415,6 +1415,23 @@
         .mob-an-years { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; } .mob-an-y { background: #f4f7f9; border-radius: 8px; padding: 4px 9px; font-size: .8rem; display: inline-flex; gap: 7px; }
         .mob-an-tw { max-height: 420px; overflow: auto; }
         .mob-an-tag { font-size: .72rem; font-weight: 700; border-radius: 10px; padding: 1px 8px; color: #fff; background: #00a86b; white-space: nowrap; } .mob-an-tag.queda { background: #e63946; } .mob-an-tag.saiu { background: #8e1b25; } .mob-an-tag.novo { background: #0984e3; }
+        .pol-ctl { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px 12px; margin: 4px 0 10px; }
+        .pol-ctl label { display: flex; flex-direction: column; gap: 3px; font-size: .74rem; font-weight: 700; color: #636e72; text-transform: uppercase; letter-spacing: .02em; }
+        .pol-ctl select { padding: 7px 8px; border: 1px solid #dfe6e9; border-radius: 8px; font: inherit; font-size: .86rem; text-transform: none; letter-spacing: 0; color: #1e272e; font-weight: 500; background: #fff; }
+        .pol-hull { cursor: pointer; stroke-linejoin: round; transition: fill-opacity .2s; } .pol-hull:hover { fill-opacity: .32; }
+        .pol-dot { stroke: #fff; } .pol-dot.iso { stroke: #fff; }
+        .pol-num { fill: #fff; font-weight: 800; } .pol-lab { font-weight: 800; paint-order: stroke; stroke: rgba(255,255,255,.96); }
+        .pol-kpi { font-size: .82rem; background: #fff6f6; border-left: 4px solid #e63946; border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; line-height: 1.45; }
+        .pol-it { display: flex; gap: 8px; align-items: flex-start; width: 100%; text-align: left; border: 1px solid #edf0f2; background: #fff; border-radius: 9px; padding: 6px 8px; margin-bottom: 5px; cursor: pointer; font: inherit; font-size: .82rem; border-left: 5px solid var(--c); }
+        .pol-it:hover, .pol-it.on { background: #f6f8fa; box-shadow: 0 0 0 2px var(--c) inset; }
+        .pol-it .n { flex: 0 0 22px; height: 22px; border-radius: 50%; background: var(--c); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: .75rem; }
+        .pol-it small { color: #636e72; } .pol-n { display: inline-flex; width: 22px; height: 22px; border-radius: 50%; color: #fff; font-weight: 800; align-items: center; justify-content: center; font-size: .75rem; }
+        .pol-per { font-size: .68rem; font-weight: 800; border-radius: 10px; padding: 1px 7px; color: #fff; white-space: nowrap; } .pol-per.con { background: #2d6a4f; } .pol-per.eme { background: #0984e3; } .pol-per.ret { background: #e63946; } .pol-per.int { background: #b2bec3; color: #1e272e; }
+        .pol-mm { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; background: #fff6f6; border-radius: 10px; padding: 8px 12px; margin: 0 0 8px; }
+        .pol-mm[hidden] { display: none; } .pol-mm label { display: flex; flex-direction: column; gap: 3px; font-size: .74rem; font-weight: 700; color: #636e72; text-transform: uppercase; }
+        .pol-mm select { padding: 6px 8px; border: 1px solid #dfe6e9; border-radius: 8px; font: inherit; font-size: .86rem; text-transform: none; color: #1e272e; font-weight: 500; background: #fff; } .pol-mm-h { font-size: .78rem; color: #636e72; flex: 1 1 220px; }
+        .pol-evo td[data-k], .pol-evo th[data-k] { cursor: pointer; } .pol-evo .cur { outline: 2px solid #1e272e; outline-offset: -2px; font-weight: 800; } .pol-evo-tot td { font-size: .76rem; color: #636e72; background: #f7f9fa; }
+        td.pol-mm, .pol-mm-c { font-size: .8rem; min-width: 260px; } .pol-mm small { color: #636e72; }
     </style>
 </head>
 <body>
@@ -1636,6 +1653,34 @@
                         <div class="map-box"><svg id="cityMap" role="img" aria-label="Mapa dos municípios"></svg><div class="map-legend" id="cityMapLegend"></div></div>
                         <div class="map-side" id="cityMapSide"></div>
                     </div>
+                </div>
+                <div class="chart-card full" style="--accent:#e63946" id="polCard">
+                    <div class="chart-head">
+                        <div class="chart-title" id="polTitle">🧭 Polos de produção</div>
+                        <div class="map-head-actions"><button type="button" class="map-btn" id="polXls" title="Baixar polos e municípios em Excel">📥 Excel</button></div>
+                    </div>
+                    <div class="pol-ctl">
+                        <label>Produto<select id="polProd"></select></label>
+                        <label>Critério<select id="polCrit"></select></label>
+                        <label>Período<select id="polYear"></select></label>
+                        <label>Recorte<select id="polScope"></select></label>
+                        <label>Método<select id="polMet"><option value="conc">Concentração (maiores municípios)</option><option value="gi">Hotspot estatístico (Gi*)</option></select></label>
+                        <label><span id="polLvlLab">Concentração</span><select id="polLvl"></select></label>
+                        <label>Distância de agrupamento<select id="polDist"><option value="40">40 km</option><option value="60" selected>60 km</option><option value="80">80 km</option><option value="100">100 km</option><option value="150">150 km</option></select></label>
+                        <label>Regra do polo<select id="polMin"><option value="a" selected>Âncora: quantos municípios forem necessários</option><option value="2">Mínimo de 2 municípios</option><option value="3">Mínimo de 3 municípios</option><option value="5">Mínimo de 5 municípios</option></select></label>
+                        <label>Peso mínimo do polo<select id="polMinSh"><option value="0.0025">0,25% do recorte</option><option value="0.005">0,5% do recorte</option><option value="0.01" selected>1% do recorte</option><option value="0.02">2% do recorte</option><option value="0">não considerar (só nas regras de mínimo)</option></select></label>
+                        <label>Extensão máxima do polo<select id="polMax"><option value="200">200 km</option><option value="300" selected>300 km</option><option value="500">500 km</option><option value="0">sem limite</option></select></label>
+                    </div>
+                    <div class="pol-mm" id="polMmBox" hidden><button type="button" class="mob-play" id="polMmPlay" title="Animar as janelas da média móvel">▶</button>
+                        <label>Janela<select id="polMmJan"><option value="2">2 anos</option><option value="3" selected>3 anos</option><option value="5">5 anos</option></select></label>
+                        <label>Período da janela<select id="polMmEnd"></select></label><span class="pol-mm-h">A média móvel desliza ano a ano; use ▶ para ver os polos se formarem e se desfazerem.</span></div>
+                    <div class="chart-note" id="polNote"></div>
+                    <div class="map-wrap">
+                        <div class="map-box"><svg id="polMap" role="img" aria-label="Mapa dos polos de produção"></svg></div>
+                        <div class="map-side" id="polSide"></div>
+                    </div>
+                    <div id="polMmEvo"></div>
+                    <details class="mob-an-det" open><summary>📋 Polos e principais municípios</summary><div id="polTbl" style="overflow-x:auto"></div></details>
                 </div>
                 <div class="chart-card full" style="--accent:#6c5ce7">
                     <div class="chart-head">
@@ -4786,6 +4831,7 @@
             updateCityRegionChart();
             updateCityGrowthChart();
             updateCityMap();
+            try { polSync(); } catch (e) { console.warn('polos', e); }
             updateCityEvoChart();
             document.getElementById('cityAnalysisSubtitle').textContent =
                 `${cityLabel()} · ${cultureLabel()} · ${cityYearsLabel()}. Rankings e participação por ${CTc().item.toLowerCase()} usam a métrica selecionada (padrão: ${cDef('Quantidade Produzida')}) e somam os anos marcados.` + (CITY_TYPE !== 'agri' ? ' ' + CTc().notaTotal : '');
@@ -16430,6 +16476,291 @@ ${(a.fontes || []).length ? `<div class="sec fontes"><h2>Fontes</h2><ul>${a.font
             st.remove(); IA.busy = false; document.getElementById('iaSend').disabled = false;
         }
         window.addEventListener('load', () => { iaUI(); });
+        // ================= POLOS DE PRODUÇÃO (aba Produção Agropecuária · Municípios) =================
+        // Identifica aglomerações de municípios que concentram a produção (ou a produtividade) de um produto e desenha
+        // o polígono de cada polo. Dois métodos:
+        //  · Concentração: municípios que, do maior para o menor, somam X% do total do recorte (na produtividade,
+        //    os municípios relevantes acima de um percentil); depois são agrupados por proximidade.
+        //  · Hotspot (Getis-Ord Gi*): estatística espacial que aponta onde valores altos estão cercados de valores altos
+        //    (vizinhança = raio de distância); municípios com z acima do nível de confiança são agrupados por proximidade.
+        // Agrupamento: municípios selecionados a até D km uns dos outros formam o mesmo polo (ligação em cadeia);
+        // polos com menos de N municípios ficam como "municípios isolados de destaque".
+        const POL = {cache: {}, built: false, st: null, sel: -1};
+        const POL_PAL = ['#e63946', '#0a6fb8', '#00a86b', '#f0a500', '#6c3fb0', '#00a3a3', '#e17055', '#2d6a4f', '#d63384', '#8d6e63', '#3d5a80', '#b5838d'];
+        function polData(t, cult) {
+            const k = t + '|' + cult; if (POL.cache[k]) return POL.cache[k];
+            const P = PCOMP[t], cu = P.culturas.indexOf(cult), n = P.cidades.length, out = {};
+            P.groups.forEach(([y, c, m, ds, vs]) => { if (c !== cu) return; const met = P.metricas[m], yr = P.anos[y], o = out[met] || (out[met] = {}), arr = o[yr] || (o[yr] = new Float64Array(n));
+                let j = 0; for (let q = 0; q < ds.length; q++) { j += ds[q]; arr[j] += vs[q]; } });
+            return (POL.cache[k] = out);
+        }
+        function polT() { return typeof CITY_TYPE !== 'undefined' && PCOMP[CITY_TYPE] ? CITY_TYPE : 'agri'; }
+        function polLL() { if (!POL.ll) { const n = GEO.cxy.length / 2; POL.ll = []; for (let i = 0; i < n; i++) POL.ll.push(mobLonLat(GEO.cxy[2 * i], GEO.cxy[2 * i + 1])); } return POL.ll; }
+        function polCrit(t) {
+            const M = PCOMP[t].metricas, L = [['Quantidade Produzida', 'Quantidade produzida'], ['Efetivo dos Rebanhos', 'Efetivo dos rebanhos'], ['Área Colhida', 'Área colhida'], ['Valor da Produção', 'Valor da produção']].filter(([m]) => M.includes(m));
+            if (M.includes('Área Colhida') && M.includes('Quantidade Produzida')) L.push(['Produtividade', 'Produtividade (polos de alto rendimento)']);
+            return L;
+        }
+        function polProds(t) {
+            const P = PCOMP[t], sub = new Set(PROD_TYPES[t].sub || []), m = P.metricas.indexOf(P.metricas.includes('Valor da Produção') ? 'Valor da Produção' : P.metricas[0]), yl = P.anos.indexOf(Math.max(...P.anos)), tot = {};
+            P.groups.forEach(([y, c, mm, ds, vs]) => { if (y === yl && mm === m) tot[c] = (tot[c] || 0) + vs.reduce((a, b) => a + b, 0); });
+            return P.culturas.map((c, i) => [c, tot[i] || 0]).filter(x => !sub.has(x[0]) && x[1] > 0).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+        }
+        function polFill() {
+            const t = polT(), P = PCOMP[t], ps = document.getElementById('polProd'), cs = document.getElementById('polCrit'), ys = document.getElementById('polYear');
+            const cur = ps.value, prods = polProds(t), radar = t === 'agri' ? MOB_RADAR_CULTS.filter(c => prods.includes(c)) : [];
+            ps.innerHTML = (radar.length ? `<optgroup label="Culturas do Radar">${radar.map(c => `<option>${rdEsc(c)}</option>`).join('')}</optgroup>` : '') + `<optgroup label="${PROD_TYPES[t].todos} (por tamanho)">${prods.filter(c => !radar.includes(c)).map(c => `<option>${rdEsc(c)}</option>`).join('')}</optgroup>`;
+            ps.value = prods.includes(cur) ? cur : (t === 'agri' && prods.includes('Mandioca') ? 'Mandioca' : t === 'pec' && prods.includes('Bovino') ? 'Bovino' : prods[0]);
+            const cc = cs.value; cs.innerHTML = polCrit(t).map(([m, l]) => `<option value="${m}">${l}</option>`).join(''); if ([...cs.options].some(o => o.value === cc)) cs.value = cc;
+            const yy = [...P.anos].sort((a, b) => b - a), cy = ys.value; ys.innerHTML = `<option value="m3">Média ${yy[2]}–${yy[0]} (recomendado)</option><option value="mAll">Média ${yy[yy.length - 1]}–${yy[0]} (série completa)</option><option value="sAll">Soma ${yy[yy.length - 1]}–${yy[0]} (acumulado)</option><option value="mm">Média móvel ano a ano</option>` + yy.map(y => `<option value="${y}">${y}</option>`).join(''); if ([...ys.options].some(o => o.value === cy)) ys.value = cy;
+            POL.t = t;
+        }
+        function polBuild() {
+            if (POL.built) return; POL.built = true;
+            const sc = document.getElementById('polScope'), regs = ['Norte', 'Nordeste', 'Centro-Oeste', 'Sudeste', 'Sul'], ufs = Object.keys(UF_NAME).sort((a, b) => UF_NAME[a].localeCompare(UF_NAME[b], 'pt-BR'));
+            sc.innerHTML = '<option value="BR">Brasil</option>' + `<optgroup label="Regiões">${regs.map(r => `<option value="R:${r}">${r}</option>`).join('')}</optgroup><optgroup label="Estados">${ufs.map(u => `<option value="UF:${u}">${UF_NAME[u]} (${u})</option>`).join('')}</optgroup>`;
+            const svg = document.getElementById('polMap'), gBg = svgEl('g', {}), gReg = svgEl('g', {});
+            Object.entries(GEO.states).forEach(([uf, o]) => gBg.appendChild(svgEl('path', {d: o.d, class: 'cm-state', 'data-uf': uf})));
+            Object.values(GEO.regions).forEach(o => gReg.appendChild(svgEl('path', {d: o.d, class: 'gm-region-line'})));
+            svg.append(gBg, gReg, svgEl('g', {id: 'polHull'}), svgEl('g', {id: 'polDots'}), svgEl('g', {id: 'polLab', 'pointer-events': 'none'}));
+            svg.addEventListener('mousemove', ev => { const d = ev.target.dataset || {}; mapTip(d.i !== undefined ? polTip(+d.i) : d.p !== undefined ? polTipP(+d.p) : null, ev); });
+            svg.addEventListener('mouseleave', () => mapTip(null));
+            svg.addEventListener('click', ev => { const d = ev.target.dataset || {}; if (d.p !== undefined) polFocus(+d.p); });
+            ['polProd', 'polCrit', 'polYear', 'polScope', 'polMet', 'polLvl', 'polDist', 'polMin', 'polMinSh', 'polMax', 'polMmJan', 'polMmEnd'].forEach(id => document.getElementById(id).addEventListener('change', () => { if (id === 'polMet' || id === 'polCrit') polLvlFill(); POL.sel = -1; polUpdate(); }));
+            document.getElementById('polXls').addEventListener('click', polXls);
+            document.getElementById('polMmPlay').addEventListener('click', () => POL.timer ? polMmStop() : polMmPlay());
+            MZ_RR.polMap = () => polDraw();
+            polFill(); polLvlFill();
+        }
+        function polLvlFill() {
+            const met = document.getElementById('polMet').value, prod = document.getElementById('polCrit').value === 'Produtividade', s = document.getElementById('polLvl'), cur = s.value;
+            const L = met === 'gi' ? [['1.645', 'confiança de 90%'], ['1.96', 'confiança de 95%'], ['2.576', 'confiança de 99%']]
+                : prod ? [['0.75', '25% mais produtivos'], ['0.9', '10% mais produtivos'], ['0.5', 'acima da mediana']]
+                : [['0.5', 'municípios que somam 50%'], ['0.7', 'municípios que somam 70%'], ['0.8', 'municípios que somam 80%'], ['0.9', 'municípios que somam 90%']];
+            s.innerHTML = L.map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
+            s.value = L.some(x => x[0] === cur) ? cur : (met === 'gi' ? '1.96' : prod ? '0.75' : '0.7');
+            document.getElementById('polLvlLab').textContent = met === 'gi' ? 'Significância' : prod ? 'Corte de produtividade' : 'Concentração';
+        }
+        // sincroniza com os filtros da aba (tipo de produção e cultura única selecionada)
+        function polSync() {
+            if (!document.getElementById('polMap')) return;
+            polBuild(); if (POL.t !== polT()) polFill();
+            const cs = typeof cultureSel === 'function' ? cultureSel() : []; if (cs.length === 1 && [...document.getElementById('polProd').options].some(o => o.value === cs[0]) && cs[0] !== POL.lastTab) { document.getElementById('polProd').value = cs[0]; POL.lastTab = cs[0]; POL.sel = -1; }
+            polUpdate();
+        }
+        function polUpdate(Yf, noDraw) {
+            const t = polT(), P = PCOMP[t], cult = document.getElementById('polProd').value, crit = document.getElementById('polCrit').value, ysel = document.getElementById('polYear').value,
+                scope = document.getElementById('polScope').value, met = document.getElementById('polMet').value, lvl = +document.getElementById('polLvl').value, dist = +document.getElementById('polDist').value, regra = document.getElementById('polMin').value, anc = regra === 'a', minN = anc ? 1 : +regra;
+            if (!cult) return;
+            const D = polData(t, cult), n = P.cidades.length, ll = polLL(), anos = [...P.anos].sort((a, b) => b - a), Y = Yf ? Yf : ysel === 'mm' ? polMmY(anos) : ysel === 'm3' ? anos.slice(0, 3) : ysel === 'mAll' || ysel === 'sAll' ? anos.slice() : [+ysel], soma = !Yf && ysel === 'sAll';
+            // média: divide pelo nº de anos do período (ano sem registro conta como zero); soma: acumulado do período
+            const avg = m => { const r = new Float64Array(n); if (!D[m]) return r; const dv = soma ? 1 : Y.length; Y.forEach(y => { const a = D[m][y]; if (a) for (let i = 0; i < n; i++) if (a[i] > 0) r[i] += a[i] / dv; }); return r; };
+            const isProd = crit === 'Produtividade', q = avg('Quantidade Produzida'), a = avg('Área Colhida'), v = isProd ? null : avg(crit);
+            const fr = cult.endsWith('*'), qU = qtyUnitFor([cult], PROD_TYPES[t]);
+            const un = isProd ? (fr ? 'frutos/ha' : 'kg/ha') : crit === 'Valor da Produção' ? 'R$' : crit === 'Área Colhida' ? 'ha' : crit === 'Efetivo dos Rebanhos' ? 'cabeças' : qU;
+            const uf = i => ufOf(P.cidades[i]), ok = i => scope === 'BR' || (scope.startsWith('R:') ? UF_REGION[uf(i)] === scope.slice(2) : uf(i) === scope.slice(3));
+            const idx = []; for (let i = 0; i < n; i++) if (ok(i)) idx.push(i);
+            let tq = 0, ta = 0, tv = 0; idx.forEach(i => { tq += q[i]; ta += a[i]; if (v) tv += v[i]; });
+            const pBR = ta > 0 ? tq / ta * 1000 : 0;
+            // conjunto de análise e variável
+            const x = new Float64Array(n); let base;
+            if (isProd) { const amin = Math.max(ta * 0.0005, 20); base = idx.filter(i => a[i] >= amin && q[i] > 0); base.forEach(i => { x[i] = q[i] / a[i] * 1000; }); }
+            else { base = idx; base.forEach(i => { x[i] = v[i]; }); }
+            const prodN = base.filter(i => x[i] > 0).length;
+            // vizinhança por distância (grade de 1°)
+            const grid = new Map(), key = (gx, gy) => gx * 1000 + gy; base.forEach(i => { const k = key(Math.floor(ll[i][0]), Math.floor(ll[i][1])); (grid.get(k) || grid.set(k, []).get(k)).push(i); });
+            const span = Math.ceil(dist / 95) + 1, viz = i => { const [lo, la] = ll[i], gx = Math.floor(lo), gy = Math.floor(la), r = [];
+                for (let dx = -span; dx <= span; dx++) for (let dy = -span; dy <= span; dy++) { const L = grid.get(key(gx + dx, gy + dy)); if (L) L.forEach(j => { if (mobKm(ll[i], ll[j]) <= dist) r.push(j); }); } return r; };
+            let pick = [], gi = null;
+            if (met === 'gi') {
+                const N = base.length, mean = base.reduce((s, i) => s + x[i], 0) / N, S = Math.sqrt(Math.max(1e-12, base.reduce((s, i) => s + x[i] * x[i], 0) / N - mean * mean)); gi = {};
+                base.forEach(i => { if (!(x[i] > 0)) return; const V = viz(i), w = V.length, sx = V.reduce((s, j) => s + x[j], 0), den = S * Math.sqrt(Math.max(1e-12, (N * w - w * w) / (N - 1))); const z = (sx - mean * w) / den; gi[i] = z; if (z >= lvl) pick.push(i); });
+            } else if (isProd) {
+                const s = base.map(i => x[i]).sort((p, r) => p - r), cut = s[Math.min(s.length - 1, Math.floor(s.length * lvl))] || Infinity; pick = base.filter(i => x[i] >= cut);
+            } else {
+                const ord = base.filter(i => x[i] > 0).sort((p, r) => x[r] - x[p]), T = ord.reduce((s, i) => s + x[i], 0); let c = 0; for (const i of ord) { if (c >= T * lvl) break; pick.push(i); c += x[i]; }
+            }
+            // agrupamento por proximidade (union-find)
+            const par = new Map(pick.map(i => [i, i])), f = i => { while (par.get(i) !== i) { par.set(i, par.get(par.get(i))); i = par.get(i); } return i; }, inPick = new Set(pick);
+            const g2 = new Map(); pick.forEach(i => { const k = key(Math.floor(ll[i][0]), Math.floor(ll[i][1])); (g2.get(k) || g2.set(k, []).get(k)).push(i); });
+            pick.forEach(i => { const gx = Math.floor(ll[i][0]), gy = Math.floor(ll[i][1]); for (let dx = -span; dx <= span; dx++) for (let dy = -span; dy <= span; dy++) { const L = g2.get(key(gx + dx, gy + dy)); if (L) L.forEach(j => { if (j > i && mobKm(ll[i], ll[j]) <= dist) { const ri = f(i), rj = f(j); if (ri !== rj) par.set(ri, rj); } }); } });
+            const comp = new Map(); pick.forEach(i => { const r = f(i); (comp.get(r) || comp.set(r, []).get(r)).push(i); });
+            const W = i => isProd ? q[i] : x[i];
+            // polos muito extensos (cinturões contínuos) são divididos por k-médias ponderadas até caberem no tamanho máximo
+            const dmax = +document.getElementById('polMax').value || Infinity;
+            const diam = m => { let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; m.forEach(i => { x0 = Math.min(x0, ll[i][0]); x1 = Math.max(x1, ll[i][0]); y0 = Math.min(y0, ll[i][1]); y1 = Math.max(y1, ll[i][1]); }); return mobKm([x0, y0], [x1, y1]); };
+            const split = m => {
+                if (m.length < 2 * Math.max(2, minN) || diam(m) <= dmax) return [m];
+                let c = [m[0]], far = m[0], bd = -1; m.forEach(i => { const d = mobKm(ll[m[0]], ll[i]); if (d > bd) { bd = d; far = i; } }); c = [ll[far].slice()]; bd = -1; let f2 = far; m.forEach(i => { const d = mobKm(ll[far], ll[i]); if (d > bd) { bd = d; f2 = i; } }); c.push(ll[f2].slice());
+                let A = [];
+                for (let it = 0; it < 12; it++) { A = [[], []]; m.forEach(i => A[mobKm(ll[i], c[0]) <= mobKm(ll[i], c[1]) ? 0 : 1].push(i)); if (!A[0].length || !A[1].length) return [m];
+                    c = A.map(g => { let sw = 0, sx = 0, sy = 0; g.forEach(i => { const w = Math.sqrt(Math.max(W(i), 1e-9)); sw += w; sx += ll[i][0] * w; sy += ll[i][1] * w; }); return [sx / sw, sy / sw]; }); }
+                return A.flatMap(split);
+            };
+            // aglomerações com poucos municípios também viram polo quando pesam muito no recorte (ex.: perímetros irrigados)
+            const minSh = +document.getElementById('polMinSh').value || (anc ? 0.005 : 0), shOf = m => isProd ? (ta ? m.reduce((s, i) => s + a[i], 0) / ta : 0) : (tv ? m.reduce((s, i) => s + x[i], 0) / tv : 0);
+            let polos = [...comp.values()].flatMap(split).filter(m => anc ? shOf(m) >= minSh : (m.length >= minN || (minSh > 0 && shOf(m) >= minSh))).map(m => {
+                m.sort((p, r) => W(r) - W(p)); const sq = m.reduce((s, i) => s + q[i], 0), sa = m.reduce((s, i) => s + a[i], 0), sv = isProd ? sq : m.reduce((s, i) => s + x[i], 0);
+                const ufs = [...new Set(m.map(uf))]; let acc = 0, nuc = 0; const tw = m.reduce((s, i) => s + W(i), 0); for (const i of m) { nuc++; acc += W(i); if (acc >= tw * 0.8) break; }
+                return {nuc, m, ufs, sq, sa, sv, sh: isProd ? (tq ? sq / tq : 0) : (tv ? sv / tv : 0), shA: ta ? sa / ta : 0, prod: sa > 0 ? sq / sa * 1000 : null, nome: mobCityName(P.cidades[m[0]]), gz: gi ? m.reduce((s, i) => s + gi[i], 0) / m.length : null};
+            });
+            polos.sort((p, r) => isProd ? r.prod * Math.sqrt(r.sa) - p.prod * Math.sqrt(p.sa) : r.sv - p.sv);
+            polos.forEach((p, k) => { p.k = k; p.cor = POL_PAL[k % POL_PAL.length]; });
+            const isol = pick.filter(i => !polos.some(p => p.m.includes(i)));
+            // enquadramento
+            let vb = [0, 0, GEO.W, GEO.H];
+            if (scope !== 'BR') { let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; idx.forEach(i => { const X = GEO.cxy[2 * i], Yy = GEO.cxy[2 * i + 1]; x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Yy); y1 = Math.max(y1, Yy); });
+                const sp = Math.max(x1 - x0, (y1 - y0) * GEO.W / GEO.H, 90) * 1.15, h = sp * GEO.H / GEO.W; vb = [(x0 + x1) / 2 - sp / 2, (y0 + y1) / 2 - h / 2, sp, h]; }
+            const mOf = new Int16Array(n).fill(-1); polos.forEach(p => p.m.forEach(i => { mOf[i] = p.k; }));
+            const ST = {anc, minSh, mm: ysel === 'mm', soma, dmax, t, cult, crit, isProd, un, qU, fr, Y, scope, met, lvl, dist, minN, idx, base, x, q, a, v, tq, ta, tv, pBR, polos, isol, inPick, mOf, gi, vb0: vb, prodN,
+                scopeLabel: scope === 'BR' ? 'Brasil' : scope.startsWith('R:') ? 'Região ' + scope.slice(2) : UF_NAME[scope.slice(3)], maxX: Math.max(1e-9, ...base.map(i => isProd ? a[i] : x[i]))};
+            if (noDraw) return ST;
+            if (!POL.timer) try { polPersist(ST); } catch (e) { console.warn('persistência', e); }
+            POL.st = ST; polDraw(); polSide(); polTable(); polMmUI();
+        }
+        const polFmt = (v, un) => un === 'R$' ? 'R$ ' + formatCompactBR(v * 1000, 2) : un === 'kg/ha' || un === 'frutos/ha' ? Math.round(v).toLocaleString('pt-BR') + ' ' + un : formatCompactBR(v, 2) + ' ' + un;
+        function polHull(pts) {   // envoltória convexa (cadeia monótona)
+            const p = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]), cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), lo = [], up = [];
+            p.forEach(q => { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); });
+            p.slice().reverse().forEach(q => { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); });
+            return lo.slice(0, -1).concat(up.slice(0, -1));
+        }
+        function polPath(h) {   // contorno suavizado: curvas quadráticas pelos pontos médios (não ultrapassa a envoltória)
+            const n = h.length; if (n < 3) return ''; const m = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], f = p => p[0].toFixed(2) + ',' + p[1].toFixed(2);
+            let d = 'M' + f(m(h[n - 1], h[0])); for (let i = 0; i < n; i++) d += 'Q' + f(h[i]) + ' ' + f(m(h[i], h[(i + 1) % n])); return d + 'Z';
+        }
+        function polDraw() {
+            const st = POL.st; if (!st) return;
+            const vb = mzApply('polMap', st.vb0), z = vb[2] / GEO.W, svg = document.getElementById('polMap'); svg.setAttribute('viewBox', vb.join(' '));
+            const selUF = st.scope.startsWith('UF:') ? st.scope.slice(3) : null, selReg = st.scope.startsWith('R:') ? st.scope.slice(2) : null;
+            svg.querySelectorAll('.cm-state').forEach(p => p.classList.toggle('hl', selUF ? p.dataset.uf === selUF : selReg ? UF_REGION[p.dataset.uf] === selReg : false));
+            const gH = document.getElementById('polHull'), gD = document.getElementById('polDots'), gL = document.getElementById('polLab'); gH.innerHTML = gD.innerHTML = gL.innerHTML = '';
+            const buf = Math.max(4.2, st.dist * 0.21 * 0.32);   // ~1/3 do raio de agrupamento, em unidades do mapa
+            st.polos.slice().reverse().forEach(p => {
+                const pts = []; p.m.forEach(i => { const X = GEO.cxy[2 * i], Yy = GEO.cxy[2 * i + 1]; for (let k = 0; k < 12; k++) pts.push([X + buf * Math.cos(k * Math.PI / 6), Yy + buf * Math.sin(k * Math.PI / 6)]); });
+                const on = POL.sel < 0 || POL.sel === p.k;
+                gH.appendChild(svgEl('path', {d: polPath(polHull(pts)), class: 'pol-hull' + (POL.sel === p.k ? ' on' : ''), fill: p.cor, stroke: p.cor, 'stroke-width': (POL.sel === p.k ? 3.2 : 2) * z, 'fill-opacity': on ? .2 : .06, 'stroke-opacity': on ? .95 : .3, 'data-p': p.k}));
+            });
+            const sz = i => (1 + Math.sqrt((st.isProd ? st.a[i] : st.x[i]) / st.maxX) * 15) * z;
+            const ord = st.base.filter(i => st.isProd ? st.x[i] > 0 : st.x[i] > 0).sort((i, j) => (st.isProd ? st.a[j] - st.a[i] : st.x[j] - st.x[i]));
+            ord.forEach(i => { const k = st.mOf[i], sel = st.inPick.has(i);
+                gD.appendChild(svgEl('circle', {cx: GEO.cxy[2 * i], cy: GEO.cxy[2 * i + 1], r: sz(i).toFixed(2), 'data-i': i, class: 'pol-dot' + (k >= 0 ? ' in' : sel ? ' iso' : ''), fill: k >= 0 ? POL_PAL[k % POL_PAL.length] : sel ? '#2d3436' : '#b2bec3', 'fill-opacity': k >= 0 ? (POL.sel < 0 || POL.sel === k ? .85 : .25) : sel ? .7 : .35, 'stroke-width': .5 * z})); });
+            st.polos.filter(p => p.k < 15 || p.k === POL.sel).forEach(p => {
+                let sx = 0, sy = 0, sw = 0; p.m.forEach(i => { const w = st.isProd ? st.a[i] : st.x[i]; sx += GEO.cxy[2 * i] * w; sy += GEO.cxy[2 * i + 1] * w; sw += w; });
+                const X = sx / sw, Yy = sy / sw, b = svgEl('g', {});
+                b.appendChild(svgEl('circle', {cx: X, cy: Yy, r: 10 * z, fill: p.cor, stroke: '#fff', 'stroke-width': 1.8 * z}));
+                const t1 = svgEl('text', {x: X, y: Yy + 4.2 * z, 'text-anchor': 'middle', class: 'pol-num'}); t1.style.fontSize = (12 * z) + 'px'; t1.textContent = p.k + 1; b.appendChild(t1);
+                if (p.k < 10 || p.k === POL.sel) { const t2 = svgEl('text', {x: X + 13 * z, y: Yy + 5 * z, class: 'pol-lab', fill: p.cor}); t2.style.fontSize = (14 * z) + 'px'; t2.style.strokeWidth = (3.2 * z) + 'px'; t2.textContent = p.nome; b.appendChild(t2); }
+                gL.appendChild(b);
+            });
+        }
+        function polTip(i) {
+            const st = POL.st, P = PCOMP[st.t], k = st.mOf[i];
+            let h = `<b>${P.cidades[i]}</b><br>`;
+            h += st.isProd ? `Produtividade: <b>${polFmt(st.x[i], st.un)}</b> (${mobPct((st.x[i] / st.pBR - 1) * 100)} vs ${st.scopeLabel})<br>Área colhida: ${formatCompactBR(st.a[i], 2)} ha`
+                : `${document.getElementById('polCrit').selectedOptions[0].text}: <b>${polFmt(st.x[i], st.un)}</b><br>${(st.x[i] / st.tv * 100).toLocaleString('pt-BR', {maximumFractionDigits: 2})}% do total do recorte`;
+            if (st.gi && st.gi[i] !== undefined) h += `<br>Gi* (z): ${st.gi[i].toFixed(2)}`;
+            h += k >= 0 ? `<br><b style="color:${POL_PAL[k % POL_PAL.length]}">● Polo ${k + 1} · ${st.polos[k].nome}</b>` : st.inPick.has(i) ? '<br>Destaque isolado (sem vizinhos suficientes para formar polo)' : '';
+            return h;
+        }
+        function polTipP(k) { const p = POL.st.polos[k]; return `<b style="color:${p.cor}">Polo ${k + 1} · ${p.nome}</b><br>${p.m.length} municípios · ${p.ufs.join(', ')}<br>${polResumo(p)}<br><span class="tip-hint">clique para destacar</span>`; }
+        function polResumo(p) { const st = POL.st;
+            return st.isProd ? `Produtividade ${polFmt(p.prod, st.un)} (${mobPct((p.prod / st.pBR - 1) * 100)} vs média do recorte) · ${(p.shA * 100).toLocaleString('pt-BR', {maximumFractionDigits: 1})}% da área`
+                : `${polFmt(p.sv, st.un)} · <b>${(p.sh * 100).toLocaleString('pt-BR', {maximumFractionDigits: 1})}%</b> do recorte${p.prod && st.crit !== 'Efetivo dos Rebanhos' ? ` · rend. ${polFmt(p.prod, st.fr ? 'frutos/ha' : 'kg/ha')}` : ''}`; }
+        function polFocus(k) {
+            POL.sel = POL.sel === k ? -1 : k; const S = MZ.polMap;
+            if (S && POL.sel >= 0) { const p = POL.st.polos[k]; let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; p.m.forEach(i => { const X = GEO.cxy[2 * i], Yy = GEO.cxy[2 * i + 1]; x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Yy); y1 = Math.max(y1, Yy); });
+                const w = Math.max(x1 - x0, (y1 - y0) * GEO.W / GEO.H, 80) * 3; S.f = Math.min(MZ_MAX, Math.max(1, S.base[2] / w)); S.cx = (x0 + x1) / 2; S.cy = (y0 + y1) / 2; }
+            else if (S) S.f = 1;
+            polDraw(); polSide();
+        }
+        function polSide() {
+            const st = POL.st, el = document.getElementById('polSide'), tot = st.polos.reduce((s, p) => s + (st.isProd ? p.sa : p.sv), 0), totM = st.polos.reduce((s, p) => s + p.m.length, 0);
+            const head = st.isProd
+                ? `<div class="pol-kpi"><b>${st.polos.length}</b> polos de alta produtividade · <b>${totM}</b> municípios · <b>${(st.ta ? tot / st.ta * 100 : 0).toLocaleString('pt-BR', {maximumFractionDigits: 1})}%</b> da área colhida do recorte. Média do recorte: ${polFmt(st.pBR, st.un)}.</div>`
+                : `<div class="pol-kpi"><b>${st.polos.length}</b> polos · <b>${totM}</b> de ${st.prodN.toLocaleString('pt-BR')} municípios produtores (${(st.prodN ? totM / st.prodN * 100 : 0).toLocaleString('pt-BR', {maximumFractionDigits: 1})}%) concentram <b>${(st.tv ? tot / st.tv * 100 : 0).toLocaleString('pt-BR', {maximumFractionDigits: 1})}%</b> ${st.crit === 'Valor da Produção' ? 'do valor' : st.crit === 'Área Colhida' ? 'da área colhida' : st.crit === 'Efetivo dos Rebanhos' ? 'do efetivo' : 'da produção'} do recorte.</div>`;
+            el.innerHTML = `<div class="side-title">Polos identificados <span>clique para destacar</span></div>${head}` + (st.polos.length ? st.polos.slice(0, 20).map(p => `<button type="button" class="pol-it${POL.sel === p.k ? ' on' : ''}" data-k="${p.k}" style="--c:${p.cor}"><span class="n">${p.k + 1}</span><span class="t"><b>${rdEsc(p.nome)}</b> <small>${p.ufs.join('/')} · ${p.m.length} mun.</small>${p.per ? ` <span class="pol-per ${p.per.c}">${p.per.t}</span>` : ''}<br><small>${polResumo(p)}${p.per ? ` · ${p.per.n}/${p.per.N} janelas` : ''}</small></span></button>`).join('')
+                : '<div class="no-data" style="padding:14px">Nenhum polo com esses critérios. Aumente a distância de agrupamento, reduza o mínimo de municípios ou afrouxe o critério.</div>') +
+                (st.isol.length ? `<div class="side-note" style="margin-top:8px">● ${st.isol.length} município(s) de destaque isolados (em cinza-escuro no mapa).</div>` : '');
+            el.querySelectorAll('.pol-it').forEach(b => b.onclick = () => polFocus(+b.dataset.k));
+            const crit = document.getElementById('polCrit').selectedOptions[0].text, yl = st.Y.length > 1 ? `${st.soma ? 'soma' : st.mm ? 'média móvel' : 'média'} ${st.Y[st.Y.length - 1]}–${st.Y[0]}` : st.Y[0];
+            document.getElementById('polTitle').textContent = `🧭 Polos de ${st.isProd ? 'alta produtividade' : 'produção'} · ${st.cult} · ${st.scopeLabel} · ${yl}`;
+            document.getElementById('polNote').innerHTML = (st.met === 'gi'
+                ? `Método <b>Hotspot (Getis-Ord Gi*)</b>: um município entra quando ele e os vizinhos num raio de ${st.dist} km têm ${st.isProd ? 'produtividade' : crit.toLowerCase()} significativamente acima da média do recorte (z ≥ ${st.lvl.toString().replace('.', ',')}). `
+                : st.isProd ? `Método <b>Concentração</b>: municípios com área colhida relevante (≥ 0,05% do recorte) e produtividade entre os ${Math.round((1 - st.lvl) * 100)}% maiores. ` : `Método <b>Concentração</b>: os maiores municípios que, somados, respondem por ${Math.round(st.lvl * 100)}% ${st.crit === 'Valor da Produção' ? 'do valor' : st.crit === 'Área Colhida' ? 'da área colhida' : st.crit === 'Efetivo dos Rebanhos' ? 'do efetivo' : 'da quantidade produzida'} do recorte. `) +
+                `Municípios selecionados a até ${st.dist} km uns dos outros (sede a sede) formam o mesmo polo${isFinite(st.dmax) ? `, e aglomerações com mais de ${st.dmax} km de extensão são divididas em polos menores` : ''}; ${st.anc ? `<b>regra da âncora</b>: o polo reúne o grande produtor e quantos vizinhos forem necessários (de 1 a muitos municípios) e é considerado relevante quando soma ao menos ${(st.minSh * 100).toLocaleString('pt-BR')}% ${st.isProd ? 'da área colhida' : 'do total'} do recorte; aglomerações menores aparecem como destaques isolados. "Núcleo" = quantos municípios do polo foram necessários para chegar a 80% dele` : `polos com menos de ${st.minN} municípios viram destaques isolados${st.minSh ? `, exceto quando somam ao menos ${(st.minSh * 100).toLocaleString('pt-BR')}% ${st.isProd ? 'da área colhida' : 'do total'} do recorte` : ''}`}. <b>Persistência</b>: presença do polo em ${PCOMP[st.t].anos.length ? Math.max(...PCOMP[st.t].anos) : ''} e nas janelas da média móvel de 3 anos de ${Math.min(...PCOMP[st.t].anos)} a ${Math.max(...PCOMP[st.t].anos)} (consolidado, emergente, em retração ou intermitente). ${st.Y.length > 1 ? (st.soma ? `Valores = soma de ${st.Y[st.Y.length - 1]} a ${st.Y[0]} (acumulado${st.crit === 'Valor da Produção' ? '; reais correntes, sem correção pela inflação' : ''}).${st.isProd ? ' Produtividade = quantidade acumulada ÷ área acumulada.' : ''} ` : `Valores = média anual de ${st.Y[st.Y.length - 1]} a ${st.Y[0]} (anos sem registro contam como zero).${st.isProd ? ' Produtividade = quantidade média ÷ área média.' : ''} `) : ''}O polígono envolve as sedes do polo com uma margem; é uma área de referência, não um limite oficial. Tamanho da bolha = ${st.isProd ? 'área colhida' : crit.toLowerCase()}.`;
+        }
+        function polTable() {
+            const st = POL.st, P = PCOMP[st.t], el = document.getElementById('polTbl'), rU = st.fr ? 'frutos/ha' : 'kg/ha', hasA = st.ta > 0 && st.crit !== 'Efetivo dos Rebanhos';
+            const crit = document.getElementById('polCrit').selectedOptions[0].text;
+            el.innerHTML = st.polos.length ? `<table class="mob-ln-tb"><thead><tr><th>#</th><th>Polo</th><th>UF</th><th class="num">Municípios</th><th class="num" title="Quantos municípios do polo foram necessários para chegar a 80% dele">Núcleo 80%</th><th title="Presença em 2025 e nas janelas da média móvel de 3 anos">Persistência</th><th class="num">${st.isProd ? 'Produtividade' : crit}</th><th class="num">% do recorte</th>${hasA ? `<th class="num">Área colhida</th><th class="num">Rendimento</th><th class="num">vs recorte</th>` : ''}<th>Principais municípios (participação no polo)</th></tr></thead><tbody>` +
+                st.polos.map(p => `<tr><td><span class="pol-n" style="background:${p.cor}">${p.k + 1}</span></td><td><b>${rdEsc(p.nome)}</b></td><td>${p.ufs.join(', ')}</td><td class="num">${p.m.length}</td><td class="num">${p.nuc}</td><td>${p.per ? `<span class="pol-per ${p.per.c}">${p.per.t}</span> <small>${p.per.u ? '✓' : '✗'} ${p.per.y} · ${p.per.n}/${p.per.N}</small>` : '—'}</td><td class="num">${st.isProd ? polFmt(p.prod, st.un) : polFmt(p.sv, st.un)}</td><td class="num"><b>${((st.isProd ? p.shA : p.sh) * 100).toLocaleString('pt-BR', {maximumFractionDigits: 1})}%</b>${st.isProd ? ' <small>da área</small>' : ''}</td>` +
+                    (hasA ? `<td class="num">${formatCompactBR(p.sa, 2)} ha</td><td class="num">${p.prod ? Math.round(p.prod).toLocaleString('pt-BR') + ' ' + rU : '—'}</td><td class="num">${p.prod && st.pBR ? mobPct((p.prod / st.pBR - 1) * 100) : '—'}</td>` : '') +
+                    `<td class="pol-mm-c">${p.m.slice(0, 6).map(i => { const w = st.isProd ? st.q[i] / (p.sq || 1) : st.x[i] / (p.sv || 1); return `${rdEsc(mobCityName(P.cidades[i]))} <small>${(w * 100).toLocaleString('pt-BR', {maximumFractionDigits: 0})}%</small>`; }).join(' · ')}${p.m.length > 6 ? ` <small>+${p.m.length - 6}</small>` : ''}</td></tr>`).join('') + '</tbody></table>'
+                : '<div class="no-data" style="padding:12px">Nenhum polo identificado.</div>';
+        }
+        async function polXls() {
+            const st = POL.st; if (!st) return; const b = document.getElementById('polXls'); b.disabled = true;
+            try {
+                await expLib('xlsx'); const P = PCOMP[st.t], wb = XLSX.utils.book_new(), crit = document.getElementById('polCrit').selectedOptions[0].text;
+                const r1 = [['Polo', 'Nome', 'UFs', 'Municípios', 'Núcleo (municípios para 80% do polo)', 'Persistência', 'Presente no último ano', 'Janelas da média móvel com o polo', st.isProd ? 'Produtividade (' + st.un + ')' : crit + ' (' + (st.un === 'R$' ? 'R$ mil' : st.un) + ')', st.isProd ? '% da área do recorte' : '% do recorte', 'Área colhida (ha)', 'Quantidade', 'Rendimento']];
+                st.polos.forEach(p => r1.push([p.k + 1, p.nome, p.ufs.join(', '), p.m.length, p.nuc, p.per ? p.per.t : '', p.per ? (p.per.u ? 'Sim' : 'Não') : '', p.per ? p.per.n + ' de ' + p.per.N : '', Math.round((st.isProd ? p.prod : p.sv) * 100) / 100, Math.round((st.isProd ? p.shA : p.sh) * 10000) / 100, Math.round(p.sa), Math.round(p.sq * 100) / 100, p.prod ? Math.round(p.prod) : null]));
+                const r2 = [['Polo', 'Nome do polo', 'Município', 'UF', 'Código IBGE', st.isProd ? 'Produtividade' : crit, 'Área colhida (ha)', 'Quantidade', 'Gi* (z)']];
+                st.polos.forEach(p => p.m.forEach(i => r2.push([p.k + 1, p.nome, mobCityName(P.cidades[i]), ufOf(P.cidades[i]), expCod(i), Math.round(st.x[i] * 100) / 100, Math.round(st.a[i]), Math.round(st.q[i] * 100) / 100, st.gi && st.gi[i] !== undefined ? Math.round(st.gi[i] * 100) / 100 : null])));
+                st.isol.forEach(i => r2.push(['isolado', '', mobCityName(P.cidades[i]), ufOf(P.cidades[i]), expCod(i), Math.round(st.x[i] * 100) / 100, Math.round(st.a[i]), Math.round(st.q[i] * 100) / 100, st.gi && st.gi[i] !== undefined ? Math.round(st.gi[i] * 100) / 100 : null]));
+                const r3 = [['Parâmetros'], ['Produto', st.cult], ['Critério', crit], ['Período', (st.Y.length > 1 ? (st.soma ? 'Soma ' : 'Média ') : '') + st.Y.slice().reverse().join(', ')], ['Recorte', st.scopeLabel], ['Método', st.met === 'gi' ? 'Hotspot Getis-Ord Gi*' : 'Concentração'], ['Nível', document.getElementById('polLvl').selectedOptions[0].text], ['Distância de agrupamento (km)', st.dist], ['Regra do polo', st.anc ? 'Âncora: quantos municípios forem necessários' : 'Mínimo de ' + st.minN + ' municípios'], ['Peso mínimo do polo no recorte', st.minSh ? (st.minSh * 100) + '%' : 'não se aplica'], ['Extensão máxima do polo (km)', isFinite(st.dmax) ? st.dmax : 'sem limite'], ['Fonte', PROD_TYPES[st.t].fonte], ['Nota', document.getElementById('polNote').textContent]];
+                [[r1, 'Polos'], [r2, 'Municipios_dos_polos'], [r3, 'Parametros']].forEach(([r, n]) => { const ws = XLSX.utils.aoa_to_sheet(r); ws['!cols'] = r[0].map((_, k) => ({wch: k === 1 || k === 2 ? 26 : 16})); XLSX.utils.book_append_sheet(wb, ws, n); });
+                XLSX.writeFile(wb, `polos_${st.cult.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w]+/g, '_').toLowerCase()}_${st.scopeLabel.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w]+/g, '_').toLowerCase()}.xlsx`);
+            } catch (e) { alert('Não foi possível gerar a planilha: ' + e.message); }
+            b.disabled = false;
+        }
+        // ---------- média móvel ano a ano: janela de J anos que termina no ano escolhido; ▶ percorre as janelas ----------
+        function polMmY(anos) {   // anos em ordem decrescente
+            const J = +document.getElementById('polMmJan').value, es = document.getElementById('polMmEnd'), asc = anos.slice().reverse(), ends = asc.slice(J - 1);
+            const cur = +es.value; if (es.dataset.k !== J + '|' + asc.join()) { es.innerHTML = ends.map(y => `<option value="${y}">${y - J + 1}–${y}</option>`).join(''); es.dataset.k = J + '|' + asc.join(); es.value = ends.includes(cur) ? cur : ends[ends.length - 1]; }
+            const e = +es.value; return anos.filter(y => y <= e && y > e - J);
+        }
+        function polMmStop() { if (POL.timer) clearTimeout(POL.timer); POL.timer = null; const b = document.getElementById('polMmPlay'); if (b) { b.textContent = '▶'; b.classList.remove('on'); } }
+        function polMmPlay() {
+            const es = document.getElementById('polMmEnd'); if (es.selectedIndex >= es.options.length - 1) es.selectedIndex = 0; else es.selectedIndex++;
+            const b = document.getElementById('polMmPlay'); b.textContent = '❚❚'; b.classList.add('on'); POL.sel = -1; polUpdate();
+            POL.timer = setTimeout(function passo() { if (es.selectedIndex >= es.options.length - 1) { polMmStop(); return; } es.selectedIndex++; polUpdate(); POL.timer = setTimeout(passo, 1800); }, 1800);
+        }
+        function polMmUI() {
+            const on = document.getElementById('polYear').value === 'mm'; document.getElementById('polMmBox').hidden = !on;
+            const box = document.getElementById('polMmEvo'); if (!on) { box.innerHTML = ''; polMmStop(); return; }
+            if (POL.timer) { polMmHl(); return; }   // durante a animação a tabela de evolução já está pronta
+            const st = POL.st, es = document.getElementById('polMmEnd'), J = +document.getElementById('polMmJan').value, anos = [...PCOMP[st.t].anos].sort((a, b) => b - a);
+            const key = [st.t, st.cult, st.crit, st.scope, st.met, st.lvl, st.dist, st.minN, st.minSh, st.dmax, J].join('|'); if (POL.evoKey === key) { polMmHl(); return; }
+            const W = [...es.options].map(o => +o.value).map(e => ({e, st: polUpdate(anos.filter(y => y <= e && y > e - J), true)}));
+            // identidade dos polos ao longo do tempo: cada polo recebe o nome do polo da janela mais recente com que mais compartilha municípios
+            const ref = W[W.length - 1].st.polos, nm = p => { let best = null, bo = 0; ref.forEach(r => { const s = new Set(r.m); const o = p.m.filter(i => s.has(i)).length; if (o > bo) { bo = o; best = r; } }); return best ? best.nome : p.nome + ' *'; };
+            const rows = new Map(); W.forEach((w, k) => w.st.polos.forEach(p => { const n = nm(p), o = rows.get(n) || rows.set(n, {n, v: Array(W.length).fill(null), m: Array(W.length).fill(0)}).get(n); o.v[k] = w.st.isProd ? Math.max(o.v[k] || 0, p.prod) : (o.v[k] || 0) + p.sh * 100; o.m[k] += p.m.length; }));
+            const R = [...rows.values()].sort((a, b) => (b.v[W.length - 1] || -1) - (a.v[W.length - 1] || -1) || Math.max(...b.v.map(x => x || 0)) - Math.max(...a.v.map(x => x || 0))).slice(0, 25);
+            const mx = Math.max(1e-9, ...R.flatMap(o => o.v.map(x => x || 0)));
+            const lab = e => `${String(e - J + 1).slice(2)}–${String(e).slice(2)}`;
+            box.innerHTML = `<details class="mob-an-det" open><summary>📈 Evolução dos polos pela média móvel de ${J} anos (${W.length} janelas)</summary>
+                <p class="chart-note">Cada coluna repete a identificação dos polos com a média da janela indicada. ${st.isProd ? 'Valores = produtividade do polo' : 'Valores = participação do polo no total do recorte (%)'}; vazio = o polo não se formou naquela janela com os critérios atuais. Polos de janelas antigas levam o nome do polo atual com que mais compartilham municípios (* = sem correspondente na última janela). Clique numa coluna para ver o mapa daquela janela.</p>
+                <div style="overflow-x:auto"><table class="mob-ln-tb pol-evo"><thead><tr><th>Polo (identificação atual)</th>${W.map((w, k) => `<th class="num" data-k="${k}">${lab(w.e)}</th>`).join('')}<th class="num">Tendência</th></tr></thead><tbody>` +
+                R.map(o => { const f = o.v.findIndex(x => x !== null), l = o.v.length - 1 - [...o.v].reverse().findIndex(x => x !== null), tr = f >= 0 && l > f && l === o.v.length - 1 ? o.v[l] - o.v[f] : null;
+                    return `<tr><td><b>${rdEsc(o.n)}</b></td>${o.v.map((x, k) => `<td class="num" data-k="${k}" style="${x === null ? '' : `background:rgba(230,57,70,${(0.08 + x / mx * 0.5).toFixed(2)})`}">${x === null ? '' : st.isProd ? Math.round(x).toLocaleString('pt-BR') : x.toLocaleString('pt-BR', {maximumFractionDigits: 1})}</td>`).join('')}<td class="num">${tr === null ? (f === l && f >= 0 ? (l === W.length - 1 ? '<span class="mob-an-tag novo">novo</span>' : '') : '') : st.isProd ? mobPct((o.v[l] / o.v[f] - 1) * 100) : (Math.abs(tr) < 0.05 ? '<span style="color:#636e72">= estável</span>' : `<b style="color:${tr >= 0 ? '#00a86b' : '#e63946'}">${tr >= 0 ? '▲' : '▼'} ${mobPP(tr)}</b>`)}${l < W.length - 1 && l >= 0 && f >= 0 ? ' <span class="mob-an-tag saiu">desfeito</span>' : ''}</td></tr>`; }).join('') +
+                `<tr class="pol-evo-tot"><td>Nº de polos · % do recorte nos polos</td>${W.map(w => `<td class="num">${w.st.polos.length} · ${w.st.isProd ? (w.st.polos.reduce((s, p) => s + p.shA, 0) * 100).toFixed(0) + '% área' : (w.st.polos.reduce((s, p) => s + p.sh, 0) * 100).toFixed(0) + '%'}</td>`).join('')}<td></td></tr></tbody></table></div></details>`;
+            box.querySelectorAll('[data-k]').forEach(c => c.onclick = () => { polMmStop(); es.selectedIndex = +c.dataset.k; POL.sel = -1; polUpdate(); });
+            POL.evoKey = key; polMmHl();
+        }
+        function polMmHl() { const k = document.getElementById('polMmEnd').selectedIndex; document.querySelectorAll('#polMmEvo [data-k]').forEach(c => c.classList.toggle('cur', +c.dataset.k === k)); }
+        // persistência dos polos: o mesmo critério aplicado ao último ano e a cada janela da média móvel de 3 anos (2016–2025)
+        function polPersist(st) {
+            const anos = [...PCOMP[st.t].anos].sort((a, b) => b - a), J = 3, ends = anos.slice().reverse().slice(J - 1);
+            const key = [st.t, st.cult, st.crit, st.scope, st.met, st.lvl, st.dist, st.minN, st.anc, st.minSh, st.dmax].join('|');
+            if (POL.perKey !== key) { POL.perKey = key; POL.per = {u: polUpdate([anos[0]], true).polos.map(p => new Set(p.m)), w: ends.map(e => polUpdate(anos.filter(y => y <= e && y > e - J), true).polos.map(p => new Set(p.m)))}; }
+            const P = POL.per, N = P.w.length, has = (L, m) => L.some(S => m.some(i => S.has(i)));
+            st.polos.forEach(p => {
+                const v = P.w.map(L => has(L, p.m)), n = v.filter(Boolean).length, u = has(P.u, p.m), fim = v[N - 1] || u, ini = v.slice(0, 3).some(Boolean);
+                const c = fim && n >= Math.ceil(N * 0.75) ? 'con' : fim && !v[0] && !v[1] ? 'eme' : !fim && n >= 3 ? 'ret' : 'int';
+                p.per = {c, t: {con: 'consolidado', eme: 'emergente', ret: 'em retração', int: 'intermitente'}[c], n, N, u, y: anos[0], v, ini};
+            });
+        }
         document.addEventListener('DOMContentLoaded', initDashboard);
     </script>
 
