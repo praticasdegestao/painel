@@ -1,7 +1,98 @@
 {
- "atualizado": "2026-12-06",
- "metodo": "Curadoria manual (matérias abertas e conferidas) + coleta automática diária nos feeds RSS dos veículos (canal geral e busca por cultura); cultura e tema por palavras-chave.",
+ "atualizado": "2026-12-07",
+ "metodo": "Curadoria manual + coleta automática diária nos feeds RSS dos veículos (canal geral e busca por cultura); cultura e tema por palavras-chave no título e no resumo.",
+ "fontes": [
+  "Canal Rural",
+  "Campo Vivo",
+  "Folha Agrícola",
+  "Revista Campo & Negócios",
+  "Portal do Agronegócio",
+  "Fundecitrus",
+  "Abrafrutas",
+  "Agência Brasil",
+  "Conab",
+  "MAPA",
+  "Globo Rural",
+  "ND+",
+  "Agroportal (Portugal)",
+  "Compre Rural"
+ ],
+ "erros": [
+  "Canal Rural (busca “mandioca”): robots.txt não permite",
+  "Canal Rural (busca “fécula”): robots.txt não permite",
+  "Canal Rural (busca “aipim”): robots.txt não permite",
+  "Canal Rural (busca “macaxeira”): robots.txt não permite",
+  "Canal Rural (busca “banana”): robots.txt não permite",
+  "Canal Rural (busca “abacaxi”): robots.txt não permite",
+  "Canal Rural (busca “mamão”): robots.txt não permite",
+  "Canal Rural (busca “laranja”): robots.txt não permite",
+  "Canal Rural (busca “citros”): robots.txt não permite",
+  "Canal Rural (busca “limão”): robots.txt não permite",
+  "Canal Rural (busca “tangerina”): robots.txt não permite",
+  "Canal Rural (busca “greening”): robots.txt não permite",
+  "Canal Rural (busca “maracujá”): robots.txt não permite",
+  "Conab (feed geral): HTTP Error 404: Not Found",
+  "MAPA (feed geral): HTTP Error 404: Not Found",
+  "Globo Rural (feed geral): not well-formed (invalid token): line 1, column 0",
+  "ND+ (busca “mandioca”): robots.txt não permite",
+  "ND+ (busca “fécula”): robots.txt não permite",
+  "ND+ (busca “aipim”): robots.txt não permite",
+  "ND+ (busca “macaxeira”): robots.txt não permite",
+  "ND+ (busca “banana”): robots.txt não permite",
+  "ND+ (busca “abacaxi”): robots.txt não permite",
+  "ND+ (busca “mamão”): robots.txt não permite",
+  "ND+ (busca “laranja”): robots.txt não permite",
+  "ND+ (busca “citros”): robots.txt não permite",
+  "ND+ (busca “limão”): robots.txt não permite",
+  "ND+ (busca “tangerina”): robots.txt não permite",
+  "ND+ (busca “greening”): robots.txt não permite",
+  "ND+ (busca “maracujá”): robots.txt não permite",
+  "Agroportal (Portugal) (feed geral): robots.txt inacessível (o site pode estar bloqueando robôs)",
+  "Agroportal (Portugal) (busca “mandioca”): robots.txt inacessível (o site pode estar bloqueando robôs)",
+  "Agroportal (Portugal) (busca “fécula”): robots.txt inacessível (o site pode estar bloqueando robôs)",
+  "Agroportal (Portugal) (busca “aipim”): robots.txt inacessível (o site pode estar bloqueando robôs)",
+  "Agroportal (Portugal) (busca “macaxeira”): robots.txt inacessível (o site pode estar bloqueando robôs)",
+  "Agroportal (Portugal) (busca “banana”): robots.txt inacessível (o site pode estar bloqueando robôs)",
+  "Agroportal (Portugal) (busca “abacaxi”): robots.txt inacessível (o site pode estar bloqueando robôs)",
+  "Agroportal (Portugal) (busca “mamão”): robots.txt inacessível (o site pode estar bloqueando robôs)",
+  "Agroportal (Portugal) (busca “laranja”): robots.txt inacessível (o site pode estar bloqueando robôs)",
+  "Agroportal (Portugal) (busca “citros”): robots.txt inacessível (o site pode estar bloqueando robôs)",
+  "Agroportal (Portugal) (busca “limão”): robots.txt inacessível (o site pode estar bloqueando robôs)",
+  "Agroportal (Portugal) (busca “tangerina”): robots.txt inacessível (o site pode estar bloqueando robôs)",
+  "Agroportal (Portugal) (busca “greening”): robots.txt inacessível (o site pode estar bloqueando robôs)",
+  "Agroportal (Portugal) (busca “maracujá”): robots.txt inacessível (o site pode estar bloqueando robôs)",
+  "Compre Rural (feed geral): robots.txt inacessível (o site pode estar bloqueando robôs)",
+  "Compre Rural (busca “mandioca”): robots.txt inacessível (o site pode estar bloqueando robôs)",
+  "Compre Rural (busca “fécula”): robots.txt inacessível (o site pode estar bloqueando robôs)",
+  "Compre Rural (busca “aipim”): robots.txt inacessível (o site pode estar bloqueando robôs)",
+  "Compre Rural (busca “macaxeira”): robots.txt inacessível (o site pode estar bloqueando robôs)",
+  "Compre Rural (busca “banana”): robots.txt inacessível (o site pode estar bloqueando robôs)",
+  "Compre Rural (busca “abacaxi”): robots.txt inacessível (o site pode estar bloqueando robôs)",
+  "Compre Rural (busca “mamão”): robots.txt inacessível (o site pode estar bloqueando robôs)",
+  "Compre Rural (busca “laranja”): robots.txt inacessível (o site pode estar bloqueando robôs)",
+  "Compre Rural (busca “citros”): robots.txt inacessível (o site pode estar bloqueando robôs)",
+  "Compre Rural (busca “limão”): robots.txt inacessível (o site pode estar bloqueando robôs)",
+  "Compre Rural (busca “tangerina”): robots.txt inacessível (o site pode estar bloqueando robôs)",
+  "Compre Rural (busca “greening”): robots.txt inacessível (o site pode estar bloqueando robôs)",
+  "Compre Rural (busca “maracujá”): robots.txt inacessível (o site pode estar bloqueando robôs)"
+ ],
  "itens": [
+  {
+   "data": "2026-12-07",
+   "titulo": "Mandioca no Cerrado chega a 70 toneladas por hectare em pesquisa da Uniube e da Embrapa",
+   "veiculo": "Portal do Agronegócio",
+   "orgao": "",
+   "culturas": [
+    "Mandioca"
+   ],
+   "temas": [
+    "Mercado",
+    "P&D"
+   ],
+   "resumo": "Ensaios em Uberaba (MG) combinam seleção de cultivares, irrigação e cobertura do solo. Mais de 40 materiais genéticos são avaliados para consumo de mesa, processamento industrial e alimentação animal.",
+   "url": "https://www.portaldoagronegocio.com.br/tecnologia/pesquisas/noticias/mandioca-no-cerrado-chega-a-70-toneladas-por-hectare-em-pesquisa-da-uniube-e-da-embrapa",
+   "auto": true
+  },
   {
    "data": "2026-12-05",
    "titulo": "GR Responde: A produção de abacaxi está perdendo a qualidade?",
@@ -484,6 +575,36 @@
    "url": "https://www.fundecitrus.com.br/noticias/fundecitrus-promove-reunioes-com-produtores-de-fernao-e-avai-para-discutir-estrategias-de-manejo-do-psilideo/"
   },
   {
+   "data": "2026-11-17",
+   "titulo": "Maracujá BRS Gigante Amarelo rende prêmio de inovação a pesquisadores da Embrapa",
+   "veiculo": "Revista Campo & Negócios",
+   "orgao": "",
+   "culturas": [
+    "Maracujá"
+   ],
+   "temas": [
+    "P&D"
+   ],
+   "resumo": "A cultivar de maracujazeiro azedo BRS Gigante Amarelo (BRS GA1), desenvolvida pela Embrapa Cerrados em parceria com a Universidade de Brasília (UnB), conquistou o primeiro lugar na região Centro-Oeste, na […]",
+   "url": "https://campoenegocios.com/maracuja-brs-gigante-amarelo-premio-inovacao-embrapa/",
+   "auto": true
+  },
+  {
+   "data": "2026-11-16",
+   "titulo": "Estoques elevados de suco podem limitar recuperação dos preços da laranja",
+   "veiculo": "Campo Vivo",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Preços"
+   ],
+   "resumo": "Estoques elevados limitam valorização da laranja industrial",
+   "url": "https://campovivo.com.br/fruticultura/2026/11/16/estoques-elevados-de-suco-podem-limitar-recuperacao-dos-precos-da-laranja/",
+   "auto": true
+  },
+  {
    "data": "2026-11-12",
    "titulo": "Colheita da mandioca supera 80% no Paraná e preço ao produtor sobe 7%",
    "veiculo": "Canal Rural",
@@ -515,6 +636,37 @@
    "url": "https://www.canalrural.com.br/agricultura/startup-dos-eua-inicia-testes-no-brasil-de-biologico-que-reduz-severidade-do-greening-em-ate-70/"
   },
   {
+   "data": "2026-11-12",
+   "titulo": "Colheita da mandioca supera 80% no Paraná e preços ao produtor sobem 7%",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Mandioca"
+   ],
+   "temas": [
+    "Preços",
+    "Produção"
+   ],
+   "resumo": "A colheita da mandioca já ultrapassou 80% da área de plantio no Paraná, enquanto os preços recebidos pelos produtores registraram alta de aproximadamente 7% em outubro, na comparação com o mesmo mês de 2025. O cenário desta cultura integra o Boletim Conjuntural da semana,…",
+   "url": "https://folhaagricola.com.br/2026/11/12/colheita-da-mandioca-supera-80-no-parana-e-precos-ao-produtor-sobem-7/",
+   "auto": true
+  },
+  {
+   "data": "2026-11-12",
+   "titulo": "Estoques de suco de laranja crescem 161,9% e somam 383,2 mil toneladas",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Mercado"
+   ],
+   "resumo": "Os estoques globais de suco de laranja brasileiro em poder das empresas associadas à CitrusBR chegaram a 383,2 mil toneladas em 30 de junho de 2026, em FCOJ equivalente a 66° Brix. O volume é 161,9% maior que as 146,3 mil toneladas registradas em 30 de junho de 2025. O…",
+   "url": "https://folhaagricola.com.br/2026/11/12/estoques-de-suco-de-laranja-crescem-1619-e-somam-3832-mil-toneladas/",
+   "auto": true
+  },
+  {
    "data": "2026-11-11",
    "titulo": "Estoques de suco de laranja sobem 161,9% e chegam a 383,2 mil toneladas",
    "veiculo": "Canal Rural",
@@ -527,6 +679,22 @@
    ],
    "resumo": "CitrusBR: estoques mais que dobram em um ano, com safra maior e demanda fraca.",
    "url": "https://www.canalrural.com.br/agricultura/estoques-de-suco-de-laranja-sobem-1619-e-chegam-a-3832-mil-toneladas/"
+  },
+  {
+   "data": "2026-11-11",
+   "titulo": "Embrapa deposita material genético de abacaxi e mandioca em cofre criogênico no Peru",
+   "veiculo": "Revista Campo & Negócios",
+   "orgao": "",
+   "culturas": [
+    "Mandioca",
+    "Abacaxi"
+   ],
+   "temas": [
+    "P&D"
+   ],
+   "resumo": "A Embrapa realizou, pela primeira vez, o depósito de material genético de espécies nativas brasileiras no Plant Cryo Vault, instalação internacional dedicada à conservação de recursos genéticos vegetais, localizada no […]",
+   "url": "https://campoenegocios.com/embrapa-deposita-material-genetico-de-abacaxi-e-mandioca-em-cofre-criogenico-no-peru/",
+   "auto": true
   },
   {
    "data": "2026-11-10",
@@ -542,6 +710,38 @@
    ],
    "resumo": "Chuva forte, sobretudo no oeste paulista, atrapalha colheita e entregas, e a oferta fica abaixo da demanda.",
    "url": "https://folhaagricola.com.br/2026/11/10/mandioca-chuvas-restringem-oferta-e-sustentam-precos-da-raiz/"
+  },
+  {
+   "data": "2026-11-10",
+   "titulo": "Embrapa lança publicação técnica sobre a sigatoka-negra da bananeira no Brasil",
+   "veiculo": "Abrafrutas",
+   "orgao": "",
+   "culturas": [
+    "Banana"
+   ],
+   "temas": [
+    "Produção",
+    "P&D",
+    "Sanidade"
+   ],
+   "resumo": "A doença ataca a área foliar da planta, reduz o tecido fotossintetizante e, consequentemente, o rendimento bruto da cultura, podendo gerar perdas superiores a 50% na produção A obra reúne […]",
+   "url": "https://abrafrutas.org/2026/11/embrapa-lanca-publicacao-tecnica-sobre-a-sigatoka-negra-da-bananeira-no-brasil/",
+   "auto": true
+  },
+  {
+   "data": "2026-11-10",
+   "titulo": "10º Simpósio do Papaya Brasileiro",
+   "veiculo": "Abrafrutas",
+   "orgao": "",
+   "culturas": [
+    "Mamão"
+   ],
+   "temas": [
+    "P&D"
+   ],
+   "resumo": "Um evento da cadeia produtiva do mamão! O Centro de Desenvolvimento do Agronegócio (Cedagro) e o Instituto Capixaba de Pesquisa, Assistência Técnica e Extensão Rural (Incaper), em conjunto com a […]",
+   "url": "https://abrafrutas.org/eventos/10o-simposio-do-papaya-brasileiro/",
+   "auto": true
   },
   {
    "data": "2026-11-09",
@@ -585,6 +785,21 @@
    ],
    "resumo": "Raiz sobe pelo quarto mês seguido em outubro: entregas às indústrias aumentaram, mas ainda não atendem a procura.",
    "url": "https://folhaagricola.com.br/2026/11/06/mandioca-registra-quarta-alta-mensal-consecutiva-com-oferta-ainda-restrita/"
+  },
+  {
+   "data": "2026-11-03",
+   "titulo": "Área para plantio de frutas em Minas cresce 29% em uma década",
+   "veiculo": "Abrafrutas",
+   "orgao": "",
+   "culturas": [
+    "Banana"
+   ],
+   "temas": [
+    "Produção"
+   ],
+   "resumo": "Fruticultura do Estado ganhou o equivalente a 58 campos de futebol Banana foi uma das culturas com maior expansão em MinasFoto: Diego Vargas/Seapa Famosa especialmente pelo café, pelos grãos e […]",
+   "url": "https://abrafrutas.org/2026/11/area-para-plantio-de-frutas-em-minas-cresce-29-em-uma-decada/",
+   "auto": true
   },
   {
    "data": "2026-10-30",
@@ -680,6 +895,21 @@
    "url": "https://campovivo.com.br/fruticultura/2026/10/26/problemas-de-qualidade-e-maior-oferta-volta-a-pressionar-precos-do-havai/"
   },
   {
+   "data": "2026-10-26",
+   "titulo": "Veja truque caseiro para conservar as bananas e prevenir que escureçam",
+   "veiculo": "Abrafrutas",
+   "orgao": "",
+   "culturas": [
+    "Banana"
+   ],
+   "temas": [
+    "Mercado"
+   ],
+   "resumo": "Especialista compartilhou um método simples para prolongar a frescura destas frutas e evitar que escureçam rapidamente; os detalhes na nota O truque caseiro infalível que realmente mantém as bananas frescas […]",
+   "url": "https://abrafrutas.org/2026/10/veja-truque-caseiro-para-conservar-as-bananas-e-prevenir-que-escurecam/",
+   "auto": true
+  },
+  {
    "data": "2026-10-24",
    "titulo": "Preço da laranja cai com redução das compras da indústria",
    "veiculo": "NC News",
@@ -751,6 +981,21 @@
    ],
    "resumo": "Formosa sobe com oferta restrita nas principais regiões; chuvas e fungos reduzem a fruta de melhor qualidade.",
    "url": "https://campovivo.com.br/fruticultura/2026/10/21/menor-oferta-no-sul-da-ba-e-no-norte-do-es-favorece-cotacoes-a-nivel-nacional/"
+  },
+  {
+   "data": "2026-10-21",
+   "titulo": "Que bolsa é essa? Acessório feito de fibra de bananeira de SC brilha na passarela de Milão",
+   "veiculo": "Abrafrutas",
+   "orgao": "",
+   "culturas": [
+    "Banana"
+   ],
+   "temas": [
+    "Mercado"
+   ],
+   "resumo": "Peça foi utilizada por modelo em um dos eventos mais importantes do calendário fashion mundial O desfile em Milão foi organizado pela Associação Brasileira da Indústria Têxtil e de Confecção […]",
+   "url": "https://abrafrutas.org/2026/10/que-bolsa-e-essa-acessorio-feito-de-fibra-de-bananeira-de-sc-brilha-na-passarela-de-milao/",
+   "auto": true
   },
   {
    "data": "2026-10-20",
@@ -840,6 +1085,53 @@
    "url": "https://folhaagricola.com.br/2026/10/08/exportacoes-de-suco-de-laranja-tem-alta-de-96/"
   },
   {
+   "data": "2026-10-06",
+   "titulo": "Avanço do greening no Paraná exige ação conjunta da cadeia produtiva",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Mercado",
+    "Sanidade"
+   ],
+   "resumo": "Sistema FAEP reforça a importância de erradicar plantas com sintomas e controlar o inseto transmissor da doença, já registrada em 164 municípios O greening, doença que afeta o cultivo de frutas cítricas, segue avançando pelo Paraná. Segundo levantamento da Agência de Defesa…",
+   "url": "https://folhaagricola.com.br/2026/10/06/avanco-do-greening-no-parana-exige-acao-conjunta-da-cadeia-produtiva/",
+   "auto": true
+  },
+  {
+   "data": "2026-10-05",
+   "titulo": "Quer economizar em outubro? Veja oito frutas da estação para comprar",
+   "veiculo": "Abrafrutas",
+   "orgao": "",
+   "culturas": [
+    "Mamão"
+   ],
+   "temas": [
+    "Mercado"
+   ],
+   "resumo": "Abacate, mamão, manga e maracujá estão na lista da Globo Rural Abacate é uma das frutas da estação em outubro — Foto: Getty Images/Canva Você sabia que a sazonalidade influencia […]",
+   "url": "https://abrafrutas.org/2026/10/quer-economizar-em-outubro-veja-oito-frutas-da-estacao-para-comprar/",
+   "auto": true
+  },
+  {
+   "data": "2026-10-02",
+   "titulo": "Clima pode influenciar mercado de frutas de mesa em outubro",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Mercado",
+    "Clima"
+   ],
+   "resumo": "Cepea, 2/10/2026 – As condições climáticas devem influenciar o mercado de citros em outubro. Segundo o Cepea, a expectativa é de que as temperaturas elevadas associadas ao El Niño favoreçam o consumo de laranja in natura, o que pode limitar a queda dos preços, ainda que…",
+   "url": "https://folhaagricola.com.br/2026/10/02/clima-pode-influenciar-mercado-de-frutas-de-mesa-em-outubro/",
+   "auto": true
+  },
+  {
    "data": "2026-10-01",
    "titulo": "Kuwait, Nicarágua, Síria e Bangladesh abrem mercado para produtos brasileiros",
    "veiculo": "Canal Rural",
@@ -886,6 +1178,38 @@
    "url": "https://folhaagricola.com.br/2026/09/29/mandioca-baixa-oferta-sustenta-alta-da-raiz-demanda-enfraquecida-pressiona-derivados/"
   },
   {
+   "data": "2026-09-24",
+   "titulo": "Capital lidera produção de abacaxi, uva e manga em Mato Grosso do Sul",
+   "veiculo": "Abrafrutas",
+   "orgao": "",
+   "culturas": [
+    "Abacaxi"
+   ],
+   "temas": [
+    "Preços",
+    "Produção",
+    "P&D"
+   ],
+   "resumo": "Fruticultura ganha espaço na agricultura que gerou mais de R$ 1 bilhão em Campo Grande Valor de produção do abacaxi chegou a R$ 6,5 milhões (Foto: Reprodução/Embrapa) Campo Grande […]",
+   "url": "https://abrafrutas.org/2026/09/capital-lidera-producao-de-abacaxi-uva-e-manga-em-mato-grosso-do-sul/",
+   "auto": true
+  },
+  {
+   "data": "2026-09-24",
+   "titulo": "Cariri paraibano mira fruticultura irrigada para diversificar produção",
+   "veiculo": "Abrafrutas",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Produção"
+   ],
+   "resumo": "Produtores de Caraúbas avaliam cultivo de manga, goiaba, banana e limão após conhecerem propriedades e estruturas de produção no Vale do São Francisco O Cariri paraibano começa a olhar […]",
+   "url": "https://abrafrutas.org/2026/09/cariri-paraibano-mira-fruticultura-irrigada-para-diversificar-producao/",
+   "auto": true
+  },
+  {
    "data": "2026-09-22",
    "titulo": "Conab: mamão cai 10,9% no atacado em agosto; banana tem a maior alta entre as frutas",
    "veiculo": "Agência Gov",
@@ -930,6 +1254,21 @@
    "url": "https://www.canalrural.com.br/economia/batata-cebola-alface-e-mamao-recuam-mais-de-10-no-atacado-em-agosto/"
   },
   {
+   "data": "2026-09-22",
+   "titulo": "“Capital do Abacaxi” colhe mais de 9 milhões de frutos e atrai moradores pela qualidade de vida",
+   "veiculo": "Abrafrutas",
+   "orgao": "",
+   "culturas": [
+    "Abacaxi"
+   ],
+   "temas": [
+    "Produção"
+   ],
+   "resumo": "Município do Triângulo Mineiro responde por 24% da produção de abacaxi de Minas Gerais e reúne tradição agrícola, educação superior e opções de lazer Frutal, em Minas Gerais, se destaca […]",
+   "url": "https://abrafrutas.org/2026/09/capital-do-abacaxi-colhe-mais-de-9-milhoes-de-frutos-e-atrai-moradores-pela-qualidade-de-vida/",
+   "auto": true
+  },
+  {
    "data": "2026-09-16",
    "titulo": "Previsão de chuvas em Dom Basílio: expectativa para os próximos meses",
    "veiculo": "Canal Rural",
@@ -942,6 +1281,21 @@
    ],
    "resumo": "Para lavouras de maracujá na Bahia, previsão de pouca chuva até outubro e volumes maiores a partir de novembro.",
    "url": "https://www.canalrural.com.br/videos/previsao-de-chuvas-em-dom-basilio-expectativa-para-os-proximos-meses/"
+  },
+  {
+   "data": "2026-09-16",
+   "titulo": "Do amarelo ao laranja: conheça três variedades de tomate para incrementar a horta",
+   "veiculo": "Revista Campo & Negócios",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "P&D"
+   ],
+   "resumo": "Espécies Ernesto, Laranja Cereja Danilo e Mini Laranja Taormina passam a integrar o portfólio da Isla Sementes.",
+   "url": "https://campoenegocios.com/do-amarelo-ao-laranja-conheca-tres-variedades-de-tomate-para-incrementar-a-horta/",
+   "auto": true
   },
   {
    "data": "2026-09-15",
@@ -971,6 +1325,37 @@
    ],
    "resumo": "A broca-do-rizoma danifica a bananeira por dentro; recomenda-se monitoramento e controle integrado.",
    "url": "https://folhaagricola.com.br/2026/09/14/com-ataques-internos-praga-silenciosa-e-de-alta-proliferacao-coloca-em-risco-o-cultivo-de-bananas/"
+  },
+  {
+   "data": "2026-09-14",
+   "titulo": "Colheita e pós-colheita do maracujá: como reduzir perdas e preservar a qualidade do fruto",
+   "veiculo": "Abrafrutas",
+   "orgao": "",
+   "culturas": [
+    "Maracujá"
+   ],
+   "temas": [
+    "Mercado",
+    "Produção"
+   ],
+   "resumo": "Leia também: Abelhas também sofrem com o frio e há manejos especiais para o inverno Depois que o fruto está pronto para ser colhido, começa uma etapa igualmente importante: preservar […]",
+   "url": "https://abrafrutas.org/2026/09/colheita-e-pos-colheita-do-maracuja-como-reduzir-perdas-e-preservar-a-qualidade-do-fruto/",
+   "auto": true
+  },
+  {
+   "data": "2026-09-14",
+   "titulo": "Um estudo da Universidade Nacional identificou uma ampla diversidade genética em 75 tipos de abacaxi",
+   "veiculo": "Abrafrutas",
+   "orgao": "",
+   "culturas": [
+    "Abacaxi"
+   ],
+   "temas": [
+    "P&D"
+   ],
+   "resumo": "A pesquisa comparou características físicas e genéticas e encontrou diferenças entre variedades botânicas, cultivares e amostras coletadas em diferentes regiões A pesquisa comparou características físicas e genéticas e encontrou diferenças […]",
+   "url": "https://abrafrutas.org/2026/09/um-estudo-da-universidade-nacional-identificou-uma-ampla-diversidade-genetica-em-75-tipos-de-abacaxi/",
+   "auto": true
   },
   {
    "data": "2026-09-11",
@@ -1003,6 +1388,23 @@
    "url": "https://folhaagricola.com.br/2026/09/09/mandioca-oferta-limitada-mantem-raiz-em-valorizacao-demanda-por-fecula-se-enfraquece/"
   },
   {
+   "data": "2026-09-08",
+   "titulo": "Citricultura em transformação: eficiência no manejo ganha cada vez mais importância",
+   "veiculo": "Revista Campo & Negócios",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Mercado",
+    "Produção",
+    "Sanidade"
+   ],
+   "resumo": "Com novos desafios fitossanitários, pressão sobre a produtividade e necessidade de decisões mais precisas, experiência e eficiência passam a ter papel central na construção dos pomares do futuro.",
+   "url": "https://campoenegocios.com/citricultura-em-transformacao-eficiencia-no-manejo-ganha-cada-vez-mais-importancia/",
+   "auto": true
+  },
+  {
    "data": "2026-09-07",
    "titulo": "Mamão: setembro se inicia com cotações mais altas para o formosa",
    "veiculo": "Folha Agrícola",
@@ -1015,6 +1417,36 @@
    ],
    "resumo": "Formosa estável ou em alta no ES e em MG, com oferta restrita e problemas de qualidade.",
    "url": "https://folhaagricola.com.br/2026/09/07/mamao-setembro-se-inicia-com-cotacoes-mais-altas-para-o-formosa/"
+  },
+  {
+   "data": "2026-09-07",
+   "titulo": "O futuro do pomar começa no solo",
+   "veiculo": "Revista Campo & Negócios",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Mercado"
+   ],
+   "resumo": "A citricultura é, por excelência, uma atividade planejada para o longo prazo. Diferente de cultivos anuais, onde o ciclo se encerra em poucos meses, as decisões tomadas na implantação de […]",
+   "url": "https://campoenegocios.com/o-futuro-do-pomar-comeca-no-solo/",
+   "auto": true
+  },
+  {
+   "data": "2026-09-04",
+   "titulo": "CITROS: Preço da laranja pera perde força; tahiti se valoriza",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Preços"
+   ],
+   "resumo": "Cepea, 4/09/2026 – As cotações da laranja pera de mesa se enfraqueceram em agosto, aproximando-se dos valores da fruta destinada à indústria. Segundo o Cepea, as fábricas deram continuidade ao recebimento das laranjas vinculadas a contratos renegociados e realizaram aquisições…",
+   "url": "https://folhaagricola.com.br/2026/09/04/citros-preco-da-laranja-pera-perde-forca-tahiti-se-valoriza/",
+   "auto": true
   },
   {
    "data": "2026-09-02",
@@ -1032,6 +1464,54 @@
    "url": "https://revistacultivar.com.br/noticias/greening-registra-menor-avanco-em-nove-anos-em-sao-paulo"
   },
   {
+   "data": "2026-09-01",
+   "titulo": "Safra de laranja 2026/27 é estimada em 255,20 milhões de caixas",
+   "veiculo": "Revista Campo & Negócios",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Produção",
+    "Clima",
+    "Sanidade"
+   ],
+   "resumo": "Estimativa aponta redução na produção de laranja no cinturão citrícola, sob impacto do clima irregular, avanço do greening e bienalidade.",
+   "url": "https://campoenegocios.com/safra-de-laranja-2026-27-e-estimada-em-25520-milhoes-de-caixas/",
+   "auto": true
+  },
+  {
+   "data": "2026-09-01",
+   "titulo": "Citros de mesa: o consumidor mudou, e a laranja precisa acompanhar",
+   "veiculo": "Revista Campo & Negócios",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Mercado"
+   ],
+   "resumo": "Para Arlindo de Salvo Filho, engenheiro agrônomo e um dos consultores mais tradicionais e respeitados do Brasil na citricultura, o futuro do setor passa por entender a nova geração, investir em praticidade, qualidade, novos produtos e mercados, além de aproximar produtores e…",
+   "url": "https://campoenegocios.com/citros-de-mesa-o-consumidor-mudou-e-a-laranja-precisa-acompanhar/",
+   "auto": true
+  },
+  {
+   "data": "2026-09-01",
+   "titulo": "Simonetti Citrus: diversificação, tecnologia e inteligência comercial",
+   "veiculo": "Revista Campo & Negócios",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Produção",
+    "P&D"
+   ],
+   "resumo": "Com 2.500 hectares de produção em Minas Gerais e São Paulo, produz anualmente 1 milhão de caixas. A empresa trabalha com diferentes variedades de laranjas e tangerinas e investe em biológicos, rastreabilidade, aplicação eficiente e fertirrigação para ampliar a eficiência dos…",
+   "url": "https://campoenegocios.com/simonetti-citrus-diversificacao-tecnologia-e-inteligencia-comercial/",
+   "auto": true
+  },
+  {
    "data": "2026-08-27",
    "titulo": "Incaper divulga novo Boletim Agroclimático do Espírito Santo referente ao outono de 2026",
    "veiculo": "Campo Vivo",
@@ -1046,6 +1526,39 @@
    "url": "https://campovivo.com.br/clima/2026/08/27/incaper-divulga-novo-boletim-agroclimatico-do-espirito-santo-referente-ao-outono-de-2026/"
   },
   {
+   "data": "2026-08-27",
+   "titulo": "Dia de Campo do Sebrae-SP destaca inovação na produção de maracujá e banana em Bauru",
+   "veiculo": "Abrafrutas",
+   "orgao": "",
+   "culturas": [
+    "Banana",
+    "Maracujá"
+   ],
+   "temas": [
+    "Produção",
+    "P&D",
+    "Políticas"
+   ],
+   "resumo": "Evento gratuito terá programação voltada às culturas de banana e maracujá e será realizado durante a Feira Agro Sem Limites Bauru recebe, no dia 11 de setembro, mais uma edição do Dia […]",
+   "url": "https://abrafrutas.org/2026/08/dia-de-campo-do-sebrae-sp-destaca-inovacao-na-producao-de-maracuja-e-banana-em-bauru/",
+   "auto": true
+  },
+  {
+   "data": "2026-08-25",
+   "titulo": "Greening continua desafiando citricultores brasileiros, exigindo ação rápida para proteção de pomares",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Sanidade"
+   ],
+   "resumo": "Doença exige estratégias integradas que reduzem a disseminação e contribuem para a sustentabilidade da citricultura brasileira Responsável por abastecer o mundo com suco de laranja, o Brasil produz mais de 16 milhões de toneladas da fruta por ano e tem liderança global na…",
+   "url": "https://folhaagricola.com.br/2026/08/25/greening-continua-desafiando-citricultores-brasileiros-exigindo-acao-rapida-para-protecao-de-pomares/",
+   "auto": true
+  },
+  {
    "data": "2026-08-24",
    "titulo": "Cientistas levam mais de 20 anos para criar maracujá roxo capaz de ser produzido durante nove meses do ano",
    "veiculo": "Compre Rural",
@@ -1058,6 +1571,84 @@
    ],
    "resumo": "Programa de melhoramento na Austrália desenvolve variedades de maracujá roxo com colheita mais longa.",
    "url": "https://comprerural.com/trends/cientistas-levam-mais-de-20-anos-para-criar-maracuja-roxo-capaz-de-ser-produzido-durante-nove-meses-do-ano/"
+  },
+  {
+   "data": "2026-08-24",
+   "titulo": "MANDIOCA: Preços sobem pela 8ª semana consecutiva",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Mandioca"
+   ],
+   "temas": [
+    "Preços",
+    "Mercado"
+   ],
+   "resumo": "A baixa disponibilidade de mandioca para a indústria segue sustentado as cotações da matéria-prima. Segundo o Cepea, o reduzido interesse dos produtores em comercializar raízes de primeiro ciclo, as expectativas de novas valorizações e a poda de parte das lavouras têm limitado a…",
+   "url": "https://folhaagricola.com.br/2026/08/24/mandioca-precos-sobem-pela-8a-semana-consecutiva/",
+   "auto": true
+  },
+  {
+   "data": "2026-08-24",
+   "titulo": "Greening ameaça oferta de limão e exige atenção redobrada aos pomares",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Sanidade"
+   ],
+   "resumo": "Brasil está entre os maiores produtores mundiais da fruta, enquanto doença sem cura causada por psilídeo pode levar à erradicação de plantas infectadas O Brasil está entre os maiores produtores mundiais de limão, mas a citricultura enfrenta desafios para manter a oferta diante…",
+   "url": "https://folhaagricola.com.br/2026/08/24/greening-ameaca-oferta-de-limao-e-exige-atencao-redobrada-aos-pomares/",
+   "auto": true
+  },
+  {
+   "data": "2026-08-24",
+   "titulo": "Cultivares de maracujá do IAC avançam pelo Brasil e ampliam oferta para indústria de polpas",
+   "veiculo": "Abrafrutas",
+   "orgao": "",
+   "culturas": [
+    "Maracujá"
+   ],
+   "temas": [
+    "P&D"
+   ],
+   "resumo": "IAC 275 Maravilha e IAC 1013 Laureado apresentam rendimento de polpa superior a 50%, elevado teor de sólidos solúveis e potencial de retorno econômico rápido As cultivares de maracujá desenvolvidas […]",
+   "url": "https://abrafrutas.org/2026/08/cultivares-de-maracuja-do-iac-avancam-pelo-brasil-e-ampliam-oferta-para-industria-de-polpas/",
+   "auto": true
+  },
+  {
+   "data": "2026-08-21",
+   "titulo": "Laranja pera segue pressionada; poncã e tahiti se valorizam",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Preços",
+    "Mercado"
+   ],
+   "resumo": "O mercado de frutas de mesa segue com ritmo mais lento neste mês de agosto, condição que, aliada à ampliação gradual da oferta de laranja pera, continua pressionando as cotações. Já os valores da tangerina poncã e da lima ácida tahiti, por sua vez, vêm registrando reação.…",
+   "url": "https://folhaagricola.com.br/2026/08/21/laranja-pera-segue-pressionada-ponca-e-tahiti-se-valorizam/",
+   "auto": true
+  },
+  {
+   "data": "2026-08-18",
+   "titulo": "Avanço do greening reforça a importância do manejo da resistência nos pomares de citros no Brasil",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Mercado",
+    "Sanidade"
+   ],
+   "resumo": "Especialistas alertam para a necessidade de adotar estratégias integradas e promover a rotação de diferentes modos de ação, a fim de preservar a eficiência do controle do psilídeo, inseto responsável pela transmissão da doença A citricultura brasileira enfrenta um cenário cada…",
+   "url": "https://folhaagricola.com.br/2026/08/18/avanco-do-greening-reforca-a-importancia-do-manejo-da-resistencia-nos-pomares-de-citros-no-brasil/",
+   "auto": true
   },
   {
    "data": "2026-08-17",
@@ -1075,6 +1666,101 @@
    "url": "https://revistacultivar.com.br/noticias/dia-de-campo-destaca-cultivo-do-maracuja-brs-perola-do-cerrado"
   },
   {
+   "data": "2026-08-17",
+   "titulo": "MANDIOCA: Disputa por matéria-prima se intensifica e preços seguem em alta",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Mandioca"
+   ],
+   "temas": [
+    "Preços",
+    "Mercado"
+   ],
+   "resumo": "A oferta de raízes segue abaixo da demanda industrial, cenário que intensifica a disputa pela matéria-prima entre as empresas e os fluxos regionais, impulsionando os preços. Segundo o Cepea, o menor interesse dos produtores pela comercialização, sobretudo de mandioca de primeiro…",
+   "url": "https://folhaagricola.com.br/2026/08/17/mandioca-disputa-por-materia-prima-se-intensifica-e-precos-seguem-em-alta/",
+   "auto": true
+  },
+  {
+   "data": "2026-08-17",
+   "titulo": "16ª Citros de Mesa divulga programação com debates sobre manejo, mercado e inovação na citricultura",
+   "veiculo": "Revista Campo & Negócios",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Mercado",
+    "P&D",
+    "Políticas"
+   ],
+   "resumo": "Evento será realizado nos dias 2 e 3 de setembro, em Cordeirópolis (SP), e reunirá especialistas para discutir os principais desafios e oportunidades da citricultura.",
+   "url": "https://campoenegocios.com/16a-citros-de-mesa-divulga-programacao-com-debates-sobre-manejo-mercado-e-inovacao-na-citricultura/",
+   "auto": true
+  },
+  {
+   "data": "2026-08-14",
+   "titulo": "Soja na Amazônia Legal avança 71% e ocupa 62% da área plantada nas regiões metropolitanas",
+   "veiculo": "Revista Campo & Negócios",
+   "orgao": "",
+   "culturas": [
+    "Banana"
+   ],
+   "temas": [
+    "Produção"
+   ],
+   "resumo": "Levantamento aponta avanço da soja nas regiões metropolitanas da Amazônia Legal e redução da área destinada a culturas tradicionais, como mandioca, banana, arroz e melancia.",
+   "url": "https://campoenegocios.com/soja-na-amazonia-legal-avanca-71-e-ocupa-62-da-area-plantada-nas-regioes-metropolitanas/",
+   "auto": true
+  },
+  {
+   "data": "2026-08-12",
+   "titulo": "16ª Citros de Mesa reúne especialistas, produtores e empresas em Cordeirópolis",
+   "veiculo": "Revista Campo & Negócios",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Mercado"
+   ],
+   "resumo": "A 16ª edição do Citros de Mesa será realizada nos dias 2 e 3 de setembro de 2026, no Centro de Citricultura Sylvio Moreira, em Cordeirópolis (SP). Promovido pela Associação […]",
+   "url": "https://campoenegocios.com/16a-citros-de-mesa-reune-cordeiropolis-sp-2026/",
+   "auto": true
+  },
+  {
+   "data": "2026-08-12",
+   "titulo": "Sebrae-SP lança projeto de fruticultura com propriedades modelos na região de Bauru",
+   "veiculo": "Abrafrutas",
+   "orgao": "",
+   "culturas": [
+    "Maracujá"
+   ],
+   "temas": [
+    "Mercado"
+   ],
+   "resumo": "O escritório regional do Sebrae-SP em Bauru lançou o “Projeto Fruticultura: banana ou maracujá” e está com inscrições abertas para os produtores rurais de oito municípios da região interessados em […]",
+   "url": "https://abrafrutas.org/2026/08/sebrae-sp-lanca-projeto-de-fruticultura-com-propriedades-modelos-na-regiao-de-bauru/",
+   "auto": true
+  },
+  {
+   "data": "2026-08-07",
+   "titulo": "CITROS: Oferta restrita mantém preços da lima ácida tahiti em alta",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Preços",
+    "Produção",
+    "Clima"
+   ],
+   "resumo": "Cepea, 7/08/2026 – As cotações da lima ácida tahiti seguem em alta no cinturão citrícola paulista. Segundo o Cepea, a baixa disponibilidade de frutas, associada ao encerramento da principal safra e às condições climáticas atípicas para o período, mantém valorizados os lotes com…",
+   "url": "https://folhaagricola.com.br/2026/08/07/citros-oferta-restrita-mantem-precos-da-lima-acida-tahiti-em-alta/",
+   "auto": true
+  },
+  {
    "data": "2026-08-06",
    "titulo": "Oficina técnica orienta produtores sobre manejo do maracujá em Urussanga",
    "veiculo": "CNA",
@@ -1089,6 +1775,23 @@
    "url": "https://cnabrasil.org.br/noticias/oficina-tecnica-orienta-produtores-sobre-manejo-do-maracuja-em-urussanga"
   },
   {
+   "data": "2026-08-06",
+   "titulo": "Cultivar de mandioca IAC 139 aumenta produtividade da indústria em até 25%",
+   "veiculo": "Revista Campo & Negócios",
+   "orgao": "",
+   "culturas": [
+    "Mandioca"
+   ],
+   "temas": [
+    "Preços",
+    "Produção",
+    "P&D"
+   ],
+   "resumo": "Nova cultivar de mandioca desenvolvida pelo IAC apresenta maior produtividade, colheita precoce, resistência à bacteriose e elevado rendimento para a produção de farinha e fécula.",
+   "url": "https://campoenegocios.com/cultivar-mandioca-iac-139/",
+   "auto": true
+  },
+  {
    "data": "2026-07-31",
    "titulo": "Embrapa publica Sistema de Produção de Abacaxi para o Amazonas (edição 2026)",
    "veiculo": "Compre Rural",
@@ -1101,6 +1804,22 @@
    ],
    "resumo": "Publicação gratuita cobre clima, adubação, pragas, colheita, pós-colheita, custos e comercialização, com base na cultivar Turiaçu Amazonas avaliada em Itacoatiara e Manaus.",
    "url": "https://comprerural.com/nova-publicacao-atualiza-orientacoes-para-o-cultivo-de-abacaxi-no-amazonas/"
+  },
+  {
+   "data": "2026-07-31",
+   "titulo": "Cultivo de abacaxi no Amazonas ganha novo sistema de produção da Embrapa",
+   "veiculo": "Revista Campo & Negócios",
+   "orgao": "",
+   "culturas": [
+    "Abacaxi"
+   ],
+   "temas": [
+    "Produção",
+    "P&D"
+   ],
+   "resumo": "Nova edição do Sistema de Produção de Abacaxi para o Estado do Amazonas reúne recomendações técnicas para aumentar a produtividade, reduzir custos e fortalecer a cadeia produtiva da cultura.",
+   "url": "https://campoenegocios.com/cultivo-abacaxi-amazonas-sistema-producao/",
+   "auto": true
   },
   {
    "data": "2026-07-28",
@@ -1193,6 +1912,147 @@
    "url": "https://www.noticiasagricolas.com.br/noticias/laranja-citrus/424830-suco-de-laranja-brasileiro-fica-fora-da-nova-sobretaxa-de-25-anunciada-pelos-estados-unidos.amp.html"
   },
   {
+   "data": "2026-07-14",
+   "titulo": "Saiba qual município produz mais da metade das tangerinas do ES",
+   "veiculo": "Campo Vivo",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Mercado"
+   ],
+   "resumo": "Domingos Martins produziu 14.683 toneladas de tangerina no último ano",
+   "url": "https://campovivo.com.br/fruticultura/2026/07/14/saiba-qual-municipio-produz-mais-da-metade-das-tangerinas-do-es/",
+   "auto": true
+  },
+  {
+   "data": "2026-07-13",
+   "titulo": "MANDIOCA: Valorização semanal é a maior dos últimos quatro meses",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Mandioca"
+   ],
+   "temas": [
+    "Preços",
+    "Mercado",
+    "Produção",
+    "P&D"
+   ],
+   "resumo": "A disponibilidade cada vez menor de lavouras de mandioca de segundo ciclo e o baixo interesse dos produtores em comercializar raízes mais novas, devido à rentabilidade reduzida, têm limitado o avanço da colheita. Além disso, segundo pesquisadores do Cepea, o plantio segue como…",
+   "url": "https://folhaagricola.com.br/2026/07/13/mandioca-valorizacao-semanal-e-a-maior-dos-ultimos-quatro-meses/",
+   "auto": true
+  },
+  {
+   "data": "2026-07-10",
+   "titulo": "Por que o Brasil exporta suco, mas não laranja de mesa",
+   "veiculo": "Abrafrutas",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Mercado"
+   ],
+   "resumo": "Enquanto o consumo global de fruta fresca cresce, o Brasil perdeu espaço na exportação de laranja de mesa e viu concorrentes como o Egito ocuparem mercados antes promissores para a […]",
+   "url": "https://abrafrutas.org/2026/07/por-que-o-brasil-exporta-suco-mas-nao-laranja-de-mesa/",
+   "auto": true
+  },
+  {
+   "data": "2026-07-09",
+   "titulo": "Como medida para combater o Greening, Portaria classifica municípios paulistas entre locais com baixa e alta incidência da doença",
+   "veiculo": "Revista Campo & Negócios",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Sanidade",
+    "Políticas"
+   ],
+   "resumo": "Após a publicação da Resolução SAA nº 32 de 2026 a qual instituiu novas medidas a serem adotadas por produtores para a prevenção e controle do HLB/Greening, doença que ameaça a […]",
+   "url": "https://campoenegocios.com/como-medida-para-combater-o-greening-portaria-classifica-municipios-paulistas-entre-locais-com-baixa-e-alta-incidencia-da-doenca/",
+   "auto": true
+  },
+  {
+   "data": "2026-07-08",
+   "titulo": "Suco de laranja: receita com exportações recua 30%",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Preços",
+    "Mercado"
+   ],
+   "resumo": "Estados Unidos ultrapassam a União Europeia e se consolidam como principal destino individual do suco brasileiro; receita total soma US$ 2,38 bilhões A queda na demanda global por suco de laranja impactou os resultados das exportações brasileiras, que encerram a safra 2025/2026…",
+   "url": "https://folhaagricola.com.br/2026/07/08/suco-de-laranja-receita-com-exportacoes-recua-30/",
+   "auto": true
+  },
+  {
+   "data": "2026-07-08",
+   "titulo": "Greening avança nos laranjais e desafia a citricultura brasileira",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Sanidade"
+   ],
+   "resumo": "Soluções voltadas ao equilíbrio fisiológico e nutricional dos pomares ajudam produtores a enfrentar uma das principais ameaças dos citros Quem caminha pelas linhas de um laranjal no interior de São Paulo pode não notar à primeira vista, mas o cinturão citrícola brasileiro trava…",
+   "url": "https://folhaagricola.com.br/2026/07/08/greening-avanca-nos-laranjais-e-desafia-a-citricultura-brasileira/",
+   "auto": true
+  },
+  {
+   "data": "2026-07-08",
+   "titulo": "Prazo para entregar Relatório Cancro/Greening termina em 15 de julho",
+   "veiculo": "Revista Campo & Negócios",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Sanidade"
+   ],
+   "resumo": "Defesa Agropecuária orienta citricultores sobre o envio obrigatório das inspeções de cancro cítrico e HLB/Greening realizadas no primeiro semestre de 2026.",
+   "url": "https://campoenegocios.com/prazo-relatorio-cancro-greening-15-julho/",
+   "auto": true
+  },
+  {
+   "data": "2026-07-08",
+   "titulo": "Exportações de suco de laranja fecham safra 2025/26 com receita 30% menor",
+   "veiculo": "Revista Campo & Negócios",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Mercado",
+    "Produção"
+   ],
+   "resumo": "Dados da CitrusBR mostram estabilidade no volume embarcado, queda na receita e mudança no ranking dos principais mercados compradores do suco brasileiro.",
+   "url": "https://campoenegocios.com/exportacoes-suco-laranja-safra-2025-26/",
+   "auto": true
+  },
+  {
+   "data": "2026-07-07",
+   "titulo": "Fruticultura em Minas: Zona da Mata impulsiona a produção de frutas; conheça os principais municípios produtores",
+   "veiculo": "Abrafrutas",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Produção"
+   ],
+   "resumo": "Banana lidera o cultivo na região, enquanto tangerina, manga, goiaba e abacate ampliam participação na produção agrícola Banana é destaque na fruticultura na Zona da Mata mineira | Foto: Reprodução […]",
+   "url": "https://abrafrutas.org/2026/07/fruticultura-em-minas-zona-da-mata-impulsiona-a-producao-de-frutas-conheca-os-principais-municipios-produtores/",
+   "auto": true
+  },
+  {
    "data": "2026-07-01",
    "titulo": "Calor extremo aumenta risco de escaldadura nas lavouras e exige planejamento com a chegada do super El Niño",
    "veiculo": "Folha Agrícola",
@@ -1206,6 +2066,101 @@
    ],
    "resumo": "Excesso de radiação e calor queima folhas e frutos de culturas como banana, café e citros (texto com produto comercial).",
    "url": "https://folhaagricola.com.br/2026/07/01/calor-extremo-aumenta-risco-de-escaldadura-nas-lavouras-e-exige-planejamento-com-a-chegada-do-super-el-nino/"
+  },
+  {
+   "data": "2026-06-29",
+   "titulo": "Estratégias de manejo protegem a produtividade e a longevidade dos pomares cítricos contra o greening",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Produção",
+    "Sanidade"
+   ],
+   "resumo": "Doença exige estratégias integradas que reduzem a disseminação e contribuem para a sustentabilidade da citricultura brasileira Responsável por abastecer o mundo com suco de laranja, o Brasil produz mais de 16 milhões de toneladas da fruta por ano e tem liderança global na…",
+   "url": "https://folhaagricola.com.br/2026/06/29/estrategias-de-manejo-protegem-a-produtividade-e-a-longevidade-dos-pomares-citricos-contra-o-greening/",
+   "auto": true
+  },
+  {
+   "data": "2026-06-24",
+   "titulo": "SP registra primeira variedade brasileira do limão caviar, fruta que pode atingir R$ 1,2 mil o quilo",
+   "veiculo": "Abrafrutas",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Preços",
+    "Mercado",
+    "P&D"
+   ],
+   "resumo": "Cultivar desenvolvida pelo Instituto Agronômico (IAC) é a única registrada no país e pode ampliar as oportunidades para produtores voltados a mercados especializados Foto: Divulgação/Agência SP. O Estado de […]",
+   "url": "https://abrafrutas.org/2026/06/sp-registra-primeira-variedade-brasileira-do-limao-caviar-fruta-que-pode-atingir-r-12-mil-o-quilo/",
+   "auto": true
+  },
+  {
+   "data": "2026-06-22",
+   "titulo": "Rabo de Jaraqui alia inovação e sustentabilidade à bananicultura familiar na Amazônia",
+   "veiculo": "Revista Campo & Negócios",
+   "orgao": "",
+   "culturas": [
+    "Banana"
+   ],
+   "temas": [
+    "P&D"
+   ],
+   "resumo": "Ferramenta criada por agricultor amazonense e validada pela Embrapa melhora a desfolha das bananeiras com baixo custo e materiais reciclados.",
+   "url": "https://campoenegocios.com/rabo-de-jaraqui-bananicultura-amazonia/",
+   "auto": true
+  },
+  {
+   "data": "2026-06-19",
+   "titulo": "Termotécnica leva novidades da linha DaColheita para a Hortitec",
+   "veiculo": "Revista Campo & Negócios",
+   "orgao": "",
+   "culturas": [
+    "Maracujá"
+   ],
+   "temas": [
+    "Produção"
+   ],
+   "resumo": "Empresa apresenta novas conservadoras para maracujá, soluções para logística refrigerada e embalagens que ampliam a conservação de frutas, legumes e verduras.",
+   "url": "https://campoenegocios.com/termotecnica-leva-novidades-da-linha-dacolheita-para-a-hortitec/",
+   "auto": true
+  },
+  {
+   "data": "2026-06-18",
+   "titulo": "Agrocinco aposta em inovação genética e sustentabilidade",
+   "veiculo": "Revista Campo & Negócios",
+   "orgao": "",
+   "culturas": [
+    "Maracujá"
+   ],
+   "temas": [
+    "Produção",
+    "P&D"
+   ],
+   "resumo": "Empresa apresenta lançamentos de híbridos de tomate e maracujá com foco em produtividade, resistência e redução no uso de insumos agrícolas.",
+   "url": "https://campoenegocios.com/agrocinco-aposta-em-inovacao-genetica-e-sustentabilidade/",
+   "auto": true
+  },
+  {
+   "data": "2026-06-10",
+   "titulo": "IFPA lança campanha nacional para incentivar consumo de frutas cítricas",
+   "veiculo": "Abrafrutas",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Mercado",
+    "Produção"
+   ],
+   "resumo": "A International Fresh Produce Association (IFPA), entidade global que representa o setor de frutas, flores, legumes e verduras, lança uma nova campanha de incentivo ao consumo de frutas cítricas no […]",
+   "url": "https://abrafrutas.org/2026/06/ifpa-lanca-campanha-nacional-para-incentivar-consumo-de-frutas-citricas/",
+   "auto": true
   },
   {
    "data": "2026-06-03",
@@ -1239,6 +2194,21 @@
    "url": "https://sna.agr.br/greening-avanca-derruba-safra-de-citros-e-pressiona-por-novas-tecnologias-de-controle/"
   },
   {
+   "data": "2026-05-29",
+   "titulo": "São Paulo atualiza regras para prevenção e controle do greening na citricultura",
+   "veiculo": "Revista Campo & Negócios",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Sanidade"
+   ],
+   "resumo": "Resolução divide municípios por nível de incidência da doença e flexibiliza erradicação em áreas de alta contaminação.",
+   "url": "https://campoenegocios.com/sao-paulo-atualiza-regras-controle-greening-citricultura/",
+   "auto": true
+  },
+  {
    "data": "2026-05-28",
    "titulo": "Expocitros 2026: expansão da citricultura e manejo integrado do greening",
    "veiculo": "Fundecitrus",
@@ -1252,6 +2222,84 @@
    ],
    "resumo": "Em Cordeirópolis, pesquisadores defendem manejo precoce, contínuo e integrado: greening e psilídeo já estão presentes em todos os novos plantios, inclusive nas novas regiões.",
    "url": "https://www.fundecitrus.com.br/noticias/fundecitrus-debate-expansao-da-citricultura-e-controle-do-greening-na-expocitros-2026/"
+  },
+  {
+   "data": "2026-05-28",
+   "titulo": "Mamão brasileiro: produção impulsiona qualificação profissional e desenvolvimento regional",
+   "veiculo": "Campo Vivo",
+   "orgao": "",
+   "culturas": [
+    "Mamão"
+   ],
+   "temas": [
+    "Produção"
+   ],
+   "resumo": "Cultura gera, em média, dois empregos diretos por hectare e a permanência das famílias no campo",
+   "url": "https://campovivo.com.br/apresentado-por-brapex/2026/05/28/mamao-brasileiro-producao-impulsiona-qualificacao-profissional-e-desenvolvimento-regional/",
+   "auto": true
+  },
+  {
+   "data": "2026-05-28",
+   "titulo": "UPL Brasil lança Strakor, solução inovadora que ativa defesa natural dos citros",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "P&D"
+   ],
+   "resumo": "Solução será apresentada durante a Expocitrus e promove proteção sistêmica na planta de forma sustentável e integrada ao manejo no campo A UPL Brasil, empresa do Grupo UPL, fornecedor global de soluções agrícolas sustentáveis, anuncia o lançamento de Strakor, uma solução…",
+   "url": "https://folhaagricola.com.br/2026/05/28/upl-brasil-lanca-strakor-solucao-inovadora-que-ativa-defesa-natural-dos-citros/",
+   "auto": true
+  },
+  {
+   "data": "2026-05-27",
+   "titulo": "Safra de poncã ganha força e preço da fruta cai mais de 10% em maio",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Preços",
+    "Produção"
+   ],
+   "resumo": "A disponibilidade da tangerina poncã registrou um aumento significativo ao longo deste mês, impulsionada pelo avanço da safra nas principais regiões produtoras do país. Esse cenário resultou em uma pressão negativa sobre os preços, conforme indicam os dados levantados pelo…",
+   "url": "https://folhaagricola.com.br/2026/05/27/safra-de-ponca-ganha-forca-e-preco-da-fruta-cai-mais-de-10-em-maio/",
+   "auto": true
+  },
+  {
+   "data": "2026-05-21",
+   "titulo": "Mamão brasileiro: entre climas e fronteiras, a estratégia que transformou a produção sem pausa",
+   "veiculo": "Campo Vivo",
+   "orgao": "",
+   "culturas": [
+    "Mamão"
+   ],
+   "temas": [
+    "Produção",
+    "Clima"
+   ],
+   "resumo": "Uma cultura sensível, depender de uma única região produtora foi um risco que o setor aprendeu a evitar",
+   "url": "https://campovivo.com.br/apresentado-por-brapex/2026/05/21/mamao-brasileiro-entre-climas-e-fronteiras-a-estrategia-que-transformou-a-producao-sem-pausa/",
+   "auto": true
+  },
+  {
+   "data": "2026-05-21",
+   "titulo": "Manejo específico focado na redução de perdas por estresse hídrico na citricultura é destaque durante a Expocitros 2026",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "P&D",
+    "Clima"
+   ],
+   "resumo": "Tecnologias blindam pomares contra instabilidades climáticas, protegendo investimentos e garantindo a rentabilidade final para o produtor A citricultura brasileira enfrenta uma grande pressão no campo: o aumento constante das temperaturas, que coloca em risco a produtividade dos…",
+   "url": "https://folhaagricola.com.br/2026/05/21/manejo-especifico-focado-na-reducao-de-perdas-por-estresse-hidrico-na-citricultura-e-destaque-durante-a-expocitros-2026/",
+   "auto": true
   },
   {
    "data": "2026-05-15",
@@ -1392,6 +2440,54 @@
    "url": "https://www.band.com.br/agro/noticias/oferta-restrita-de-mandioca-eleva-precos-pela-5-semana-consecutiva-202603091050"
   },
   {
+   "data": "2026-03-09",
+   "titulo": "Brasil e Equador vão pesquisar variedades de banana resistentes a doenças graves",
+   "veiculo": "Abrafrutas",
+   "orgao": "",
+   "culturas": [
+    "Banana"
+   ],
+   "temas": [
+    "P&D",
+    "Sanidade"
+   ],
+   "resumo": "Outra doença que faz parte do escopo conjunto de pesquisas é o moko da bananeira, causado pela bactéria Ralstonia solanacearum. Altamente destrutivo, ele gera sintomas em todos os órgãos da […]",
+   "url": "https://abrafrutas.org/2026/03/brasil-e-equador-vao-pesquisar-variedades-de-banana-resistentes-a-doencas-graves/",
+   "auto": true
+  },
+  {
+   "data": "2026-02-02",
+   "titulo": "Chuvas intensas em janeiro elevam perdas e pressionam cotações de citros",
+   "veiculo": "Campo Vivo",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Preços",
+    "Clima",
+    "Sanidade"
+   ],
+   "resumo": "A umidade excessiva elevou a incidência de podridões e de fungos nos pomares",
+   "url": "https://campovivo.com.br/fruticultura/2026/02/02/chuvas-intensas-em-janeiro-elevam-perdas-e-pressionam-cotacoes-de-citros/",
+   "auto": true
+  },
+  {
+   "data": "2026-01-23",
+   "titulo": "Citros: chuvas retornam em janeiro, mas calor ainda preocupa",
+   "veiculo": "Campo Vivo",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Clima"
+   ],
+   "resumo": "Acumulado do mês supera 100 milímetros no cinturão citrícola",
+   "url": "https://campovivo.com.br/fruticultura/2026/01/23/citros-chuvas-retornam-em-janeiro-mas-calor-ainda-preocupa/",
+   "auto": true
+  },
+  {
    "data": "2026-01-19",
    "titulo": "Banana/Cepea: com retomada de qualidade, exportações devem ser semelhantes em 2026",
    "veiculo": "HF Brasil",
@@ -1404,6 +2500,36 @@
    ],
    "resumo": "Em 2025 o Brasil exportou ~80 mil t (+64%) e US$ 32 mi (+49,8%), com Uruguai (45%) e Argentina (40%) como destinos; 2026 deve repetir o volume, com pico entre abril e junho.",
    "url": "https://www.hfbrasil.org.br/br/banana-cepea-com-retomada-de-qualidade-exportacoes-devem-ser-semelhantes-em-2026.aspx"
+  },
+  {
+   "data": "2026-01-06",
+   "titulo": "Suco de laranja: Europa compra menos e indústria fica mais cautelosa",
+   "veiculo": "Campo Vivo",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Mercado"
+   ],
+   "resumo": "O ano de 2026 tende a ser um dos mais desafiadores",
+   "url": "https://campovivo.com.br/fruticultura/2026/01/06/suco-de-laranja-europa-compra-menos-e-industria-fica-mais-cautelosa/",
+   "auto": true
+  },
+  {
+   "data": "2026-01-05",
+   "titulo": "Como um consultor de campo enxerga a virada na citricultura",
+   "veiculo": "Revista Campo & Negócios",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Sanidade"
+   ],
+   "resumo": "Do avanço acelerado da doença em Minas Gerais às práticas que têm mantido plantas produtivas, Arlindo de Salvo Filho revela o que mudou e o que já não pode faltar no manejo.",
+   "url": "https://campoenegocios.com/como-um-consultor-de-campo-enxerga-a-virada-na-citricultura/",
+   "auto": true
   },
   {
    "data": "2026-01-02",
@@ -1419,6 +2545,22 @@
    ],
    "resumo": "Após dois anos de expansão de área, fase de ajuste: produção de ~20 mi t (−2,5%), área colhida de 1,26 mi ha (−1,7%) e produtividade de 15,7 t/ha (−0,8%); juros e custos de mão de obra pesam.",
    "url": "https://www.noticiasagricolas.com.br/noticias/hortifruti/413256-mandioca-cepea-producao-menor-e-precos-mais-estaveis-devem-marcar-2026.amp.html"
+  },
+  {
+   "data": "2025-12-30",
+   "titulo": "Citricultura enfrenta queda de preços e alívio nos EUA",
+   "veiculo": "Campo Vivo",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Preços",
+    "Produção"
+   ],
+   "resumo": "Safra da laranja em 2025 tem início forte, mas termina pressionada pela indústria",
+   "url": "https://campovivo.com.br/fruticultura/2025/12/30/citricultura-enfrenta-queda-de-precos-e-alivio-nos-eua/",
+   "auto": true
   },
   {
    "data": "2025-12-29",
@@ -1439,6 +2581,22 @@
    "url": "https://www.canalrural.com.br/agricultura/hortifruti/apos-ano-dificil-com-tarifaco-abrafrutas-projeta-novo-recorde-de-exportacoes/"
   },
   {
+   "data": "2025-12-23",
+   "titulo": "Mamão orgânico: Como plantar?",
+   "veiculo": "Revista Campo & Negócios",
+   "orgao": "",
+   "culturas": [
+    "Mamão"
+   ],
+   "temas": [
+    "Mercado",
+    "Produção"
+   ],
+   "resumo": "O Brasil é responsável por 10,9% da produção mundial de mamão, o que equivale a 1,4 milhão de toneladas da fruta. Nos últimos anos, o Brasil arrecadou, só com exportações de frutos, um valor correspondente a US$ 42 milhões, mas a maior parte de sua produção é consumida no…",
+   "url": "https://campoenegocios.com/mamao-organico-como-plantar/",
+   "auto": true
+  },
+  {
    "data": "2025-12-16",
    "titulo": "Solução é desenvolvida para reduzir custo da produção de mudas de maracujá",
    "veiculo": "Campo Vivo",
@@ -1451,6 +2609,100 @@
    ],
    "resumo": "Incaper testa substratos com resíduos agroindustriais e da construção para baratear mudas de maracujá.",
    "url": "https://campovivo.com.br/fruticultura/2025/12/16/incaper-desenvolve-solucao-que-reduz-custo-da-producao-de-mudas-de-maracuja/"
+  },
+  {
+   "data": "2025-11-20",
+   "titulo": "FIMAN 2025: Feira Internacional da Mandioca projeta R$ 250 milhões em negócios em Paranavaí (PR)",
+   "veiculo": "Revista Campo & Negócios",
+   "orgao": "",
+   "culturas": [
+    "Mandioca"
+   ],
+   "temas": [
+    "Preços"
+   ],
+   "resumo": "Paranavaí sedia o evento com expectativa de recorde em negócios e público.",
+   "url": "https://campoenegocios.com/fiman-2025-feira-internacional-mandioca/",
+   "auto": true
+  },
+  {
+   "data": "2025-11-05",
+   "titulo": "Chuvas acima da média e temperaturas amenas favorecem lavouras capixabas em novembro",
+   "veiculo": "Campo Vivo",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Clima"
+   ],
+   "resumo": "O clima deve estimular o crescimento vegetativo e o desenvolvimento das lavouras, especialmente nas regiões produtoras de café, cacau, citros e mamão",
+   "url": "https://campovivo.com.br/clima/2025/11/05/chuvas-acima-da-media-e-temperaturas-amenas-favorecem-lavouras-capixabas-em-novembro/",
+   "auto": true
+  },
+  {
+   "data": "2025-10-29",
+   "titulo": "Feira Internacional da Mandioca 2025 promete recorde de negócios",
+   "veiculo": "Revista Campo & Negócios",
+   "orgao": "",
+   "culturas": [
+    "Mandioca"
+   ],
+   "temas": [
+    "Preços"
+   ],
+   "resumo": "Paranavaí sediará o maior evento da cadeia da mandioca, com R$ 250 milhões esperados.",
+   "url": "https://campoenegocios.com/feira-internacional-da-mandioca-2025-paranavai/",
+   "auto": true
+  },
+  {
+   "data": "2025-10-29",
+   "titulo": "Morgote: descubra essa tangerina (ou mexerica) saborosa e diferentona",
+   "veiculo": "Revista Campo & Negócios",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Mercado"
+   ],
+   "resumo": "Conheça a fruta morgote (também chamada mimosa ou bergamota), suas características e como cultivá-la.",
+   "url": "https://campoenegocios.com/morgote-fruta-mexerica-mimosa-tangerina/",
+   "auto": true
+  },
+  {
+   "data": "2025-10-22",
+   "titulo": "Sakata e Semillas del Caribe se unem para revolucionar o mercado de mamão no Brasil",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Mamão"
+   ],
+   "temas": [
+    "Mercado",
+    "Produção",
+    "P&D"
+   ],
+   "resumo": "Co-branding inédito alia genética de alta performance e expertise comercial para transformar a produção nacional da fruta, com novas variedades híbridas A Sakata Seed Sudamerica anuncia a sua primeira ação global de co-branding em parceria com a Semillas del Caribe, empresa…",
+   "url": "https://folhaagricola.com.br/2025/10/22/sakata-e-semillas-del-caribe-se-unem-para-revolucionar-o-mercado-de-mamao-no-brasil/",
+   "auto": true
+  },
+  {
+   "data": "2025-10-20",
+   "titulo": "Paranavaí sediará a 4ª Feira Internacional da Mandioca com expectativa de superar R$ 250 milhões em negócios",
+   "veiculo": "Revista Campo & Negócios",
+   "orgao": "",
+   "culturas": [
+    "Mandioca"
+   ],
+   "temas": [
+    "Preços",
+    "Produção",
+    "P&D"
+   ],
+   "resumo": "Evento trará debates sobre inovação, sustentabilidade e soluções para a produção.",
+   "url": "https://campoenegocios.com/paranavai-sediara-a-4a-feira-internacional-da-mandioca-com-expectativa-de-superar-r-250-milhoes-em-negocios/",
+   "auto": true
   },
   {
    "data": "2025-10-06",
@@ -1468,6 +2720,36 @@
    "url": "https://campovivo.com.br/fruticultura/2025/10/06/duas-cultivares-da-embrapa-sao-resistentes-a-doenca-mais-grave-na-banana/"
   },
   {
+   "data": "2025-09-25",
+   "titulo": "Saborear Linhares 2025 valoriza produtos agrícolas da região",
+   "veiculo": "Campo Vivo",
+   "orgao": "",
+   "culturas": [
+    "Mandioca"
+   ],
+   "temas": [
+    "Preços"
+   ],
+   "resumo": "O evento gastronômico destaca ingredientes como aipim, banana da terra, cacau e feijão fradinho. O circuito acontece até 1º de outubro e o festival de 2 a 4 do mesmo mês",
+   "url": "https://campovivo.com.br/eventos/2025/09/25/saborear-linhares-2025-valoriza-ingredientes-produzidos-na-cidade/",
+   "auto": true
+  },
+  {
+   "data": "2025-08-28",
+   "titulo": "Encontros técnicos promovem práticas para fortalecer produção capixaba de tangerina",
+   "veiculo": "Campo Vivo",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Produção"
+   ],
+   "resumo": "Em 2024, foram colhidas 27,4 mil toneladas no Espírito Santo",
+   "url": "https://campovivo.com.br/fruticultura/2025/08/28/encontros-tecnicos-promovem-praticas-para-fortalecer-producao-capixaba-de-tangerina/",
+   "auto": true
+  },
+  {
    "data": "2025-08-26",
    "titulo": "Embrapa: BRS Princesa e BRS Platina resistem ao Fusarium raça 4 tropical",
    "veiculo": "Revista Cultivar",
@@ -1483,6 +2765,98 @@
    "url": "https://www.revistacultivar.com.br/noticias/brasil-tem-variedades-de-banana-resistentes-a-fusarium-r4t"
   },
   {
+   "data": "2025-08-16",
+   "titulo": "CITROS: Incertezas limitam fechamento de contratos da safra 25/26",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Produção",
+    "P&D"
+   ],
+   "resumo": "Cepea, 15/08/2025 – O fechamento de contratos envolvendo a laranja da safra 2025/26 segue em ritmo lento, apontam levantamentos do Cepea. Segundo o Centro de Pesquisas, citricultores ainda aguardam uma movimentação mais consistente por parte da indústria, que continua ajustando…",
+   "url": "https://folhaagricola.com.br/2025/08/16/citros-incertezas-limitam-fechamento-de-contratos-da-safra-25-26/",
+   "auto": true
+  },
+  {
+   "data": "2025-07-30",
+   "titulo": "Cacau e café podem ser isentos de tarifas dos EUA",
+   "veiculo": "Campo Vivo",
+   "orgao": "",
+   "culturas": [
+    "Abacaxi"
+   ],
+   "temas": [
+    "Mercado"
+   ],
+   "resumo": "Manga, cacau, café e abacaxi estão na lista. Trump deve tomar decisões relevantes sobre acordos comerciais ainda esta semana",
+   "url": "https://campovivo.com.br/economia/2025/07/30/cacau-e-cafe-podem-ter-isencao-de-tarifas-dos-eua/",
+   "auto": true
+  },
+  {
+   "data": "2025-07-25",
+   "titulo": "Safra de maracujá pode chegar a 700 mil toneladas no ano. Sucesso da produção depende da estrutura eficiente do cultivo",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Maracujá"
+   ],
+   "temas": [
+    "Produção"
+   ],
+   "resumo": "Estrutura montada com arames de qualidade mantém o vigor e prolonga a vida útil do pomar Com nome de origem tupi-guarani, o maracujá tem no Brasil o maior produtor e consumidor do mundo. A safra brasileira pode chegar a 700 mil toneladas por ano, segundo a Empresa Brasileira de…",
+   "url": "https://folhaagricola.com.br/2025/07/25/safra-de-maracuja-pode-chegar-a-700-mil-toneladas-no-ano-sucesso-da-producao-depende-da-estrutura-eficiente-do-cultivo/",
+   "auto": true
+  },
+  {
+   "data": "2025-07-18",
+   "titulo": "Municípios capixabas iniciam primeira colheita de maracujá",
+   "veiculo": "Campo Vivo",
+   "orgao": "",
+   "culturas": [
+    "Maracujá"
+   ],
+   "temas": [
+    "Produção"
+   ],
+   "resumo": "Mudas de maracujá foram entregues no ano passado e os produtores receberam orientações técnicas",
+   "url": "https://campovivo.com.br/fruticultura/2025/07/18/municipios-capixabas-iniciam-primeira-colheita-de-maracuja/",
+   "auto": true
+  },
+  {
+   "data": "2025-07-14",
+   "titulo": "Safra brasileira de citros 24/25 se encerra em meio a incertezas externas",
+   "veiculo": "Campo Vivo",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Mercado",
+    "Produção"
+   ],
+   "resumo": "O volume de suco de laranja exportado pelo país foi o menor da série histórica da Secex, mas a receita com os embarques foi recorde",
+   "url": "https://campovivo.com.br/fruticultura/2025/07/14/safra-brasileira-de-citros-24-25-se-encerra-em-meio-a-incertezas-externas/",
+   "auto": true
+  },
+  {
+   "data": "2025-07-09",
+   "titulo": "Duas variedades de mandioca para indústria são lançadas em MS",
+   "veiculo": "Revista Campo & Negócios",
+   "orgao": "",
+   "culturas": [
+    "Mandioca"
+   ],
+   "temas": [
+    "P&D"
+   ],
+   "resumo": "Duas variedades de mandioca de uso industrial para o Centro-Sul foram lançadas pela Embrapa no dia 2 de julho, em Naviraí (MS), durante o 5º Dia de Campo da Mandioca […]",
+   "url": "https://campoenegocios.com/duas-variedades-de-mandioca-para-industria-sao-lancadas-em-ms/",
+   "auto": true
+  },
+  {
    "data": "2025-06-30",
    "titulo": "Tabocão (TO) abriga a maior fazenda de abacaxi do mundo, com alta tecnologia",
    "veiculo": "Tocantins Rural",
@@ -1496,6 +2870,209 @@
    ],
    "resumo": "Mais de 3 mil ha (Pérola e Imperial) e 100–150 mil t/ano; gotejamento, monitoramento por drones, análise automatizada de solo e irrigação inteligente. Exporta para UE e EUA.",
    "url": "https://tocantinsrural.com.br/tabocao-to-abriga-a-maior-fazenda-de-abacaxi-do-mundo-com-alta-tecnologia-no-campo/"
+  },
+  {
+   "data": "2025-06-10",
+   "titulo": "Duas novas variedades de laranja mais precoces e produtivas chegam ao Brasil",
+   "veiculo": "Abrafrutas",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Preços",
+    "P&D"
+   ],
+   "resumo": "Kawatta e Majorca superam as laranjas precoces mais cultivadas no Brasil, Hamlin e Valência Americana, em termos de qualidade do suco Foto: Eduardo Girardi/Embrapa Duas novas variedades de laranjeira-doce, […]",
+   "url": "https://abrafrutas.org/2025/06/duas-novas-variedades-de-laranja-mais-precoces-e-produtivas-chegam-ao-brasil/",
+   "auto": true
+  },
+  {
+   "data": "2025-06-09",
+   "titulo": "Citricultura ganha duas variedades de laranja precoces e produtivas",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Preços",
+    "P&D"
+   ],
+   "resumo": "As novas variedades de laranjeira-doce combinam precocidade e alta qualidade de suco. Na foto, a laranja Majorca Foto: Eduardo Girardi Duas novas variedades de laranjeira-doce, que combinam precocidade e alta qualidade de suco — com destaque para o sabor e a coloração — serão…",
+   "url": "https://folhaagricola.com.br/2025/06/09/citricultura-ganha-duas-variedades-de-laranja-precoces-e-produtivas/",
+   "auto": true
+  },
+  {
+   "data": "2025-06-06",
+   "titulo": "Coffee More destaca renovação tecnológica na agricultura com conteúdo técnico e informativo",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Mamão"
+   ],
+   "temas": [
+    "Mercado"
+   ],
+   "resumo": "Tradicional encontro reunirá produtores, revendedores e especialistas para discutir as principais culturas da região, como café, mamão e pimenta-do-reino A cidade de Jaguaré, no Espírito Santo, recebe no dia 28 de junho a terceira edição do Coffee More, evento que se diferencia…",
+   "url": "https://folhaagricola.com.br/2025/06/06/coffee-more-destaca-renovacao-tecnologica-na-agricultura-com-conteudo-tecnico-e-informativo/",
+   "auto": true
+  },
+  {
+   "data": "2025-05-13",
+   "titulo": "Versátil e popular: mandioca está presente na tradição alimentar dos brasileiros",
+   "veiculo": "Revista Campo & Negócios",
+   "orgao": "",
+   "culturas": [
+    "Mandioca"
+   ],
+   "temas": [
+    "Mercado"
+   ],
+   "resumo": "A mandioca é um dos alimentos mais populares e versáteis do Brasil, estando presente na mesa de milhões de brasileiros e fortemente associada à agricultura familiar. Cultivada em todas as […]",
+   "url": "https://campoenegocios.com/versatil-e-popular-mandioca-esta-presente-na-tradicao-alimentar-dos-brasileiros/",
+   "auto": true
+  },
+  {
+   "data": "2025-05-05",
+   "titulo": "Abertura de mercado na Índia para produtos cítricos brasileiros",
+   "veiculo": "Campo Vivo",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Mercado"
+   ],
+   "resumo": "Com este anúncio, o agronegócio brasileiro alcança 355 aberturas de mercado em 63 destinos desde o início de 2023",
+   "url": "https://campovivo.com.br/fruticultura/2025/05/05/abertura-de-mercado-na-india-para-produtos-citricos-brasileiros/",
+   "auto": true
+  },
+  {
+   "data": "2025-05-05",
+   "titulo": "Preços do citrus ao produtor encerram abril em queda",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Preços",
+    "Mercado",
+    "P&D"
+   ],
+   "resumo": "As entradas das laranjas das variedades precoces (como hamlim e westin) e das tangerinas poncã mantêm em queda as cotações da laranja pera no mercado de mesa (in natura). Além disso, os recuos nos preços pagos pela indústria reforçam o movimento de desvalorização da fruta.…",
+   "url": "https://folhaagricola.com.br/2025/05/05/precos-do-citrus-ao-produtor-encerram-abril-em-queda/",
+   "auto": true
+  },
+  {
+   "data": "2025-03-19",
+   "titulo": "Doença inicia mudança no mapa da citricultura no Brasil",
+   "veiculo": "Campo Vivo",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Produção",
+    "Sanidade",
+    "Políticas"
+   ],
+   "resumo": "Os alertas fitossanitários e a indicação de medidas de manejo apoiam o produtor quando da decisão pela mudança de endereço dos plantios, para preservação dos pomares",
+   "url": "https://campovivo.com.br/fruticultura/2025/03/19/doenca-inicia-mudanca-no-mapa-da-citricultura-no-brasil/",
+   "auto": true
+  },
+  {
+   "data": "2025-03-18",
+   "titulo": "Arames de qualidade estão na base do sucesso do cultivo de maracujá",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Maracujá"
+   ],
+   "temas": [
+    "Mercado",
+    "Produção"
+   ],
+   "resumo": "O uso de arames nas espaldeiras garante uma cultura produtiva e facilita a colheita O Brasil está entre os maiores produtores de maracujá no mundo. Essa fruta tropical tem amplo mercado, indo da indústria de alimentos à fabricação de cosméticos e produtos medicinais. Seu cultivo…",
+   "url": "https://folhaagricola.com.br/2025/03/18/arames-de-qualidade-estao-na-base-do-sucesso-do-cultivo-de-maracuja/",
+   "auto": true
+  },
+  {
+   "data": "2025-03-12",
+   "titulo": "Maior usina de biogás do mundo será construída em SP para transformar resíduos da citricultura em energia",
+   "veiculo": "Abrafrutas",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Mercado"
+   ],
+   "resumo": "Biogás será produzido a partir de efluentes gerados no processamento de laranjas e limões, como os resíduos da lavagem das frutas. (Foto – Divulgação) A multinacional francesa Louis Dreyfus […]",
+   "url": "https://abrafrutas.org/2025/03/maior-usina-de-biogas-do-mundo-sera-construida-em-sp-para-transformar-residuos-da-citricultura-em-energia/",
+   "auto": true
+  },
+  {
+   "data": "2025-02-12",
+   "titulo": "A importância do cálcio, potássio e boro na citricultura",
+   "veiculo": "Campo Vivo",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Mercado"
+   ],
+   "resumo": "”Cálcio, potássio e boro são nutrientes essenciais\"",
+   "url": "https://campovivo.com.br/fruticultura/2025/02/12/a-importancia-do-calcio-potassio-e-boro-na-citricultura/",
+   "auto": true
+  },
+  {
+   "data": "2025-01-31",
+   "titulo": "Tipo exportação: mamão de Linhares é destaque em projeto",
+   "veiculo": "Campo Vivo",
+   "orgao": "",
+   "culturas": [
+    "Mamão"
+   ],
+   "temas": [
+    "Mercado"
+   ],
+   "resumo": "Um dos maiores produtores da fruta no país, município capixaba pode ser reconhecido como a “capital do mamão”",
+   "url": "https://campovivo.com.br/fruticultura/2025/01/31/tipo-exportacao-mamao-de-linhares-e-destaque-em-projeto/",
+   "auto": true
+  },
+  {
+   "data": "2025-01-22",
+   "titulo": "Mamão Havaí (papaia) é o destaque da semana no atacado",
+   "veiculo": "Campo Vivo",
+   "orgao": "",
+   "culturas": [
+    "Mamão"
+   ],
+   "temas": [
+    "Mercado"
+   ],
+   "resumo": "Semanalmente, a Ceagesp prepara uma lista de produtos no atacado com tendência favorável, estável ou desfavorável para compra",
+   "url": "https://campovivo.com.br/fruticultura/2025/01/22/mamao-havai-papaia-e-o-destaque-da-semana-no-atacado/",
+   "auto": true
+  },
+  {
+   "data": "2024-12-10",
+   "titulo": "Florada tardia e chuvas elevam estimativa de safra de laranja em SP e MG",
+   "veiculo": "Abrafrutas",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Produção",
+    "Clima"
+   ],
+   "resumo": "A previsão agora é que a temporada tenha 223,14 milhões de caixas de fruta de 40,8 quilos Chuvas intensas de outubro e novembro contribuíram para o crescimento dos frutos […]",
+   "url": "https://abrafrutas.org/2024/12/florada-tardia-e-chuvas-elevam-estimativa-de-safra-de-laranja-em-sp-e-mg/",
+   "auto": true
   }
  ],
  "sinteses": {
@@ -1618,21 +3195,5 @@
    ],
    "texto": "O maracujá azedo subiu na Ceagesp de R$ 10,43 para R$ 12,74/kg entre 23/11 e 04/12 e está em R$ 13,64/kg em Campinas, mesmo com a fruta em plena safra. Na produção, cultivares como a BRS Gigante Amarelo, com irrigação, rendem de 30 a 49 t/ha no primeiro ano."
   }
- },
- "fontes": [
-  "Canal Rural",
-  "Campo Vivo",
-  "Folha Agrícola",
-  "Revista Campo & Negócios",
-  "Portal do Agronegócio",
-  "Fundecitrus",
-  "Abrafrutas",
-  "Agência Brasil",
-  "Conab",
-  "MAPA",
-  "Compre Rural",
-  "Globo Rural",
-  "ND+",
-  "Agroportal (Portugal)"
- ]
+ }
 }

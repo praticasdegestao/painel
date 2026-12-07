@@ -1,5 +1,5 @@
 {
- "coletado": "2026-12-06",
+ "coletado": "2026-12-07",
  "src": "precos.json",
  "cepea": [
   {
@@ -946,6 +946,96 @@
      "freq": "Diário",
      "preco": 60,
      "var": null
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceasa Campinas · Pérola-Graúdo",
+     "uf": "SP",
+     "data": "2026-12-04",
+     "freq": "Diário",
+     "preco": 4.17,
+     "var": 0.0
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceasa Campinas · Pérola-Graúdo",
+     "uf": "SP",
+     "data": "2026-12-03",
+     "freq": "Diário",
+     "preco": 4.17,
+     "var": 0.0
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceasa Campinas · Pérola-Graúdo",
+     "uf": "SP",
+     "data": "2026-12-02",
+     "freq": "Diário",
+     "preco": 4.17,
+     "var": 0.0
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceasa Campinas · Pérola-Graúdo",
+     "uf": "SP",
+     "data": "2026-12-01",
+     "freq": "Diário",
+     "preco": 4.17,
+     "var": 0.0
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceasa Campinas · Pérola-Graúdo",
+     "uf": "SP",
+     "data": "2026-11-30",
+     "freq": "Diário",
+     "preco": 4.17,
+     "var": 0.0
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceasa Campinas · Pérola-Graúdo",
+     "uf": "SP",
+     "data": "2026-11-27",
+     "freq": "Diário",
+     "preco": 4.17,
+     "var": 0.0
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceasa Campinas · Pérola-Graúdo",
+     "uf": "SP",
+     "data": "2026-11-26",
+     "freq": "Diário",
+     "preco": 4.17,
+     "var": 0.0
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceasa Campinas · Pérola-Graúdo",
+     "uf": "SP",
+     "data": "2026-11-25",
+     "freq": "Diário",
+     "preco": 4.17,
+     "var": 0.0
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceasa Campinas · Pérola-Graúdo",
+     "uf": "SP",
+     "data": "2026-11-24",
+     "freq": "Diário",
+     "preco": 4.17,
+     "var": 0.0
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceasa Campinas · Pérola-Graúdo",
+     "uf": "SP",
+     "data": "2026-11-23",
+     "freq": "Diário",
+     "preco": 4.17,
+     "var": null
     }
    ]
   },
@@ -1046,6 +1136,96 @@
      "data": "2026-11-23",
      "freq": "Diário",
      "preco": 7.43,
+     "var": null
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceasa Campinas · Pérola-Graúdo",
+     "uf": "SP",
+     "data": "2026-12-04",
+     "freq": "Diário",
+     "preco": 4.17,
+     "var": 0.0
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceasa Campinas · Pérola-Graúdo",
+     "uf": "SP",
+     "data": "2026-12-03",
+     "freq": "Diário",
+     "preco": 4.17,
+     "var": 0.0
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceasa Campinas · Pérola-Graúdo",
+     "uf": "SP",
+     "data": "2026-12-02",
+     "freq": "Diário",
+     "preco": 4.17,
+     "var": 0.0
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceasa Campinas · Pérola-Graúdo",
+     "uf": "SP",
+     "data": "2026-12-01",
+     "freq": "Diário",
+     "preco": 4.17,
+     "var": 0.0
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceasa Campinas · Pérola-Graúdo",
+     "uf": "SP",
+     "data": "2026-11-30",
+     "freq": "Diário",
+     "preco": 4.17,
+     "var": 0.0
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceasa Campinas · Pérola-Graúdo",
+     "uf": "SP",
+     "data": "2026-11-27",
+     "freq": "Diário",
+     "preco": 4.17,
+     "var": 0.0
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceasa Campinas · Pérola-Graúdo",
+     "uf": "SP",
+     "data": "2026-11-26",
+     "freq": "Diário",
+     "preco": 4.17,
+     "var": 0.0
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceasa Campinas · Pérola-Graúdo",
+     "uf": "SP",
+     "data": "2026-11-25",
+     "freq": "Diário",
+     "preco": 4.17,
+     "var": 0.0
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceasa Campinas · Pérola-Graúdo",
+     "uf": "SP",
+     "data": "2026-11-24",
+     "freq": "Diário",
+     "preco": 4.17,
+     "var": 0.0
+    },
+    {
+     "produto": "Abacaxi pérola",
+     "praca": "Ceasa Campinas · Pérola-Graúdo",
+     "uf": "SP",
+     "data": "2026-11-23",
+     "freq": "Diário",
+     "preco": 4.17,
      "var": null
     }
    ]
@@ -5689,8 +5869,27 @@
   }
  ],
  "obs": [
-  "Ceasas: Notícias Agrícolas (Campinas, Belo Horizonte e Ceagesp, cotação diária, até 04/12/2026) e Agrolink (até 19 Ceasas; o site não publica cotações novas desde 04/11/2026).",
-  "Agrolink informa que os preços das Ceasas são referenciais e não auditados."
+  "Ceasas: Notícias Agrícolas (Campinas, Belo Horizonte e Ceagesp, cotação diária) e Agrolink (até 19 Ceasas, sem cotações novas desde 04/11/2026).",
+  "Agrolink informa que os preços das Ceasas são referenciais e não auditados.",
+  "Fontes com falha nesta coleta (mantidos os dados anteriores): Notícias Agrícolas fécula: robots.txt não permite https://www.noticiasagricolas.com.br/cotacoes/mandioca/precos-da-fecula-de-mandioca; Notícias Agrícolas /cotacoes/frutas/banana-nanica-prata-ceasas: robots.txt não permite https://www.noticiasagricolas.com.br/cotacoes/frutas/banana-nanica-prata-ceasas; Notícias Agrícolas /cotacoes/frutas/abacaxi-ceasas: robots.txt não permite https://www.noticiasagricolas.com.br/cotacoes/frutas/abacaxi-ceasas; Notícias Agrícolas /cotacoes/frutas/mamao-ceasas: robots.txt não permite https://www.noticiasagricolas.com.br/cotacoes/frutas/mamao-ceasas; Notícias Agrícolas /cotacoes/frutas/maracuja-ceasas: robots.txt não permite https://www.noticiasagricolas.com.br/cotacoes/frutas/maracuja-ceasas; Notícias Agrícolas /cotacoes/laranja/laranja-ceasas: robots.txt não permite https://www.noticiasagricolas.com.br/cotacoes/laranja/laranja-ceasas; Notícias Agrícolas /cotacoes/frutas/limao-tahiti-ceasas: robots.txt não permite https://www.noticiasagricolas.com.br/cotacoes/frutas/limao-tahiti-ceasas; Notícias Agrícolas /cotacoes/frutas/tangerina-ceasas: robots.txt não permite https://www.noticiasagricolas.com.br/cotacoes/frutas/tangerina-ceasas; Notícias Agrícolas /cotacoes/mandioca/mandioca-ceasas: robots.txt não permite https://www.noticiasagricolas.com.br/cotacoes/mandioca/mandioca-ceasas; Agrolink Mandioca / aipim: nenhuma cotação reconhecida (layout mudou?); Agrolink Banana nanica: nenhuma cotação reconhecida (layout mudou?); Agrolink Abacaxi: nenhuma cotação reconhecida (layout mudou?); Agrolink Mamão: nenhuma cotação reconhecida (layout mudou?); Agrolink Laranja Pêra: nenhuma cotação reconhecida (layout mudou?); Agrolink Limão Taiti: nenhuma cotação reconhecida (layout mudou?); Agrolink Tangerina: nenhuma cotação reconhecida (layout mudou?); Agrolink Maracujá azedo: nenhuma cotação reconhecida (layout mudou?)."
  ],
- "erros": []
+ "erros": [
+  "Notícias Agrícolas fécula: robots.txt não permite https://www.noticiasagricolas.com.br/cotacoes/mandioca/precos-da-fecula-de-mandioca",
+  "Notícias Agrícolas /cotacoes/frutas/banana-nanica-prata-ceasas: robots.txt não permite https://www.noticiasagricolas.com.br/cotacoes/frutas/banana-nanica-prata-ceasas",
+  "Notícias Agrícolas /cotacoes/frutas/abacaxi-ceasas: robots.txt não permite https://www.noticiasagricolas.com.br/cotacoes/frutas/abacaxi-ceasas",
+  "Notícias Agrícolas /cotacoes/frutas/mamao-ceasas: robots.txt não permite https://www.noticiasagricolas.com.br/cotacoes/frutas/mamao-ceasas",
+  "Notícias Agrícolas /cotacoes/frutas/maracuja-ceasas: robots.txt não permite https://www.noticiasagricolas.com.br/cotacoes/frutas/maracuja-ceasas",
+  "Notícias Agrícolas /cotacoes/laranja/laranja-ceasas: robots.txt não permite https://www.noticiasagricolas.com.br/cotacoes/laranja/laranja-ceasas",
+  "Notícias Agrícolas /cotacoes/frutas/limao-tahiti-ceasas: robots.txt não permite https://www.noticiasagricolas.com.br/cotacoes/frutas/limao-tahiti-ceasas",
+  "Notícias Agrícolas /cotacoes/frutas/tangerina-ceasas: robots.txt não permite https://www.noticiasagricolas.com.br/cotacoes/frutas/tangerina-ceasas",
+  "Notícias Agrícolas /cotacoes/mandioca/mandioca-ceasas: robots.txt não permite https://www.noticiasagricolas.com.br/cotacoes/mandioca/mandioca-ceasas",
+  "Agrolink Mandioca / aipim: nenhuma cotação reconhecida (layout mudou?)",
+  "Agrolink Banana nanica: nenhuma cotação reconhecida (layout mudou?)",
+  "Agrolink Abacaxi: nenhuma cotação reconhecida (layout mudou?)",
+  "Agrolink Mamão: nenhuma cotação reconhecida (layout mudou?)",
+  "Agrolink Laranja Pêra: nenhuma cotação reconhecida (layout mudou?)",
+  "Agrolink Limão Taiti: nenhuma cotação reconhecida (layout mudou?)",
+  "Agrolink Tangerina: nenhuma cotação reconhecida (layout mudou?)",
+  "Agrolink Maracujá azedo: nenhuma cotação reconhecida (layout mudou?)"
+ ]
 }
