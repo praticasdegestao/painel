@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-07",
+ "atualizado": "2026-12-08",
  "metodo": "Curadoria manual + coleta automática diária nos feeds RSS dos veículos (canal geral e busca por cultura); cultura e tema por palavras-chave no título e no resumo.",
  "fontes": [
   "Canal Rural",
@@ -77,6 +77,24 @@
   "Compre Rural (busca “maracujá”): robots.txt inacessível (o site pode estar bloqueando robôs)"
  ],
  "itens": [
+  {
+   "data": "2026-12-08",
+   "titulo": "MANDIOCA: Chuvas e interrupções de energia restringem produção",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Mandioca"
+   ],
+   "temas": [
+    "Preços",
+    "Produção",
+    "P&D",
+    "Clima"
+   ],
+   "resumo": "Cepea, 7/12/2026 – As chuvas continuam limitando os trabalhos de campo envolvendo a mandioca, sobretudo a colheita, na maior parte das regiões acompanhadas pelo Cepea, cenário que vem elevando os preços da raiz. Segundo o Centro de Pesquisas, as constantes interrupções no…",
+   "url": "https://folhaagricola.com.br/2026/12/08/mandioca-chuvas-e-interrupcoes-de-energia-restringem-producao/",
+   "auto": true
+  },
   {
    "data": "2026-12-07",
    "titulo": "Mandioca no Cerrado chega a 70 toneladas por hectare em pesquisa da Uniube e da Embrapa",
