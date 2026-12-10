@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-08",
+ "atualizado": "2026-12-10",
  "metodo": "Curadoria manual + coleta automática diária nos feeds RSS dos veículos (canal geral e busca por cultura); cultura e tema por palavras-chave no título e no resumo.",
  "fontes": [
   "Canal Rural",
@@ -33,7 +33,6 @@
   "Canal Rural (busca “maracujá”): robots.txt não permite",
   "Conab (feed geral): HTTP Error 404: Not Found",
   "MAPA (feed geral): HTTP Error 404: Not Found",
-  "Globo Rural (feed geral): not well-formed (invalid token): line 1, column 0",
   "ND+ (busca “mandioca”): robots.txt não permite",
   "ND+ (busca “fécula”): robots.txt não permite",
   "ND+ (busca “aipim”): robots.txt não permite",
@@ -78,6 +77,52 @@
  ],
  "itens": [
   {
+   "data": "2026-12-09",
+   "titulo": "Embrapa valida protocolo para produção on-farm de bioinsumos na bananicultura",
+   "veiculo": "Campo Vivo",
+   "orgao": "",
+   "culturas": [
+    "Banana"
+   ],
+   "temas": [
+    "Produção",
+    "P&D"
+   ],
+   "resumo": "Bioinsumos produzidos elevam produtividade e reduzem custos na bananicultura",
+   "url": "https://campovivo.com.br/fruticultura/2026/12/09/embrapa-valida-protocolo-para-producao-on-farm-de-bioinsumos-na-bananicultura/",
+   "auto": true
+  },
+  {
+   "data": "2026-12-09",
+   "titulo": "Barter inédito na fruticultura, impulsiona exportação do limão brasileiro",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Mercado"
+   ],
+   "resumo": "Parceria com a Agroallianz apoia grupo familiar com seis irmãos em estratégia de expansão para levar fruta a outros mercados Uma operação tradicionalmente utilizada em culturas como soja, milho, café e outras commodities começa a ganhar espaço também na fruticultura. Em uma…",
+   "url": "https://folhaagricola.com.br/2026/12/09/barter-inedito-na-fruticultura-impulsiona-exportacao-do-limao-brasileiro/",
+   "auto": true
+  },
+  {
+   "data": "2026-12-09",
+   "titulo": "Preço do mamão formosa volta a subir no Espírito Santo e no Sul da Bahia",
+   "veiculo": "Portal do Agronegócio",
+   "orgao": "",
+   "culturas": [
+    "Mamão"
+   ],
+   "temas": [
+    "Preços"
+   ],
+   "resumo": "Cotações se recuperaram no início de dezembro, mas o Cepea prevê novas quedas ao longo do mês, com perspectiva de maior oferta e menor procura nas festas de fim de ano.",
+   "url": "https://www.portaldoagronegocio.com.br/agricultura/fruticultura/noticias/preco-do-mamao-formosa-volta-a-subir-no-espirito-santo-e-no-sul-da-bahia",
+   "auto": true
+  },
+  {
    "data": "2026-12-08",
    "titulo": "MANDIOCA: Chuvas e interrupções de energia restringem produção",
    "veiculo": "Folha Agrícola",
@@ -93,6 +138,40 @@
    ],
    "resumo": "Cepea, 7/12/2026 – As chuvas continuam limitando os trabalhos de campo envolvendo a mandioca, sobretudo a colheita, na maior parte das regiões acompanhadas pelo Cepea, cenário que vem elevando os preços da raiz. Segundo o Centro de Pesquisas, as constantes interrupções no…",
    "url": "https://folhaagricola.com.br/2026/12/08/mandioca-chuvas-e-interrupcoes-de-energia-restringem-producao/",
+   "auto": true
+  },
+  {
+   "data": "2026-12-08",
+   "titulo": "Preços do mamão formosa voltam a subir no Espírito Santo e sul da Bahia",
+   "veiculo": "Globo Rural",
+   "orgao": "",
+   "culturas": [
+    "Mamão"
+   ],
+   "temas": [
+    "Preços",
+    "P&D"
+   ],
+   "resumo": "Após as quedas na última semana de novembro, dezembro se iniciou com recuperação nos preços do mamão formosa no norte do Espírito Santo e no sul da Bahia. De acordo com o Centro de Estudos Avançados em Economia Aplicada (Cepea), o cenário está atrelado à tentativa de parte dos…",
+   "url": "https://globorural.globo.com/agricultura/hortifruti/noticia/2026/12/precos-do-mamao-formosa-voltam-a-subir-no-espirito-santo-e-sul-da-bahia.ghtml",
+   "auto": true
+  },
+  {
+   "data": "2026-12-07",
+   "titulo": "Chuvas e interrupções de energia limitam a produção de mandioca",
+   "veiculo": "Globo Rural",
+   "orgao": "",
+   "culturas": [
+    "Mandioca"
+   ],
+   "temas": [
+    "Preços",
+    "Produção",
+    "P&D",
+    "Clima"
+   ],
+   "resumo": "As chuvas continuam limitando os trabalhos de campo envolvendo a mandioca, sobretudo a colheita, na maior parte das regiões produtoras, cenário que vem elevando os preços da raiz. Segundo o Centro de Estudos Avançados em Economia Aplicada (Cepea), as constantes interrupções no…",
+   "url": "https://globorural.globo.com/agricultura/noticia/2026/12/chuvas-e-interrupcoes-de-energia-limitam-a-producao-de-mandioca.ghtml",
    "auto": true
   },
   {
@@ -1483,23 +1562,6 @@
   },
   {
    "data": "2026-09-01",
-   "titulo": "Safra de laranja 2026/27 é estimada em 255,20 milhões de caixas",
-   "veiculo": "Revista Campo & Negócios",
-   "orgao": "",
-   "culturas": [
-    "Citros"
-   ],
-   "temas": [
-    "Produção",
-    "Clima",
-    "Sanidade"
-   ],
-   "resumo": "Estimativa aponta redução na produção de laranja no cinturão citrícola, sob impacto do clima irregular, avanço do greening e bienalidade.",
-   "url": "https://campoenegocios.com/safra-de-laranja-2026-27-e-estimada-em-25520-milhoes-de-caixas/",
-   "auto": true
-  },
-  {
-   "data": "2026-09-01",
    "titulo": "Citros de mesa: o consumidor mudou, e a laranja precisa acompanhar",
    "veiculo": "Revista Campo & Negócios",
    "orgao": "",
@@ -1527,6 +1589,23 @@
    ],
    "resumo": "Com 2.500 hectares de produção em Minas Gerais e São Paulo, produz anualmente 1 milhão de caixas. A empresa trabalha com diferentes variedades de laranjas e tangerinas e investe em biológicos, rastreabilidade, aplicação eficiente e fertirrigação para ampliar a eficiência dos…",
    "url": "https://campoenegocios.com/simonetti-citrus-diversificacao-tecnologia-e-inteligencia-comercial/",
+   "auto": true
+  },
+  {
+   "data": "2026-09-01",
+   "titulo": "Safra de laranja 2026/27 é estimada em 255,20 milhões de caixas",
+   "veiculo": "Revista Campo & Negócios",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Produção",
+    "Clima",
+    "Sanidade"
+   ],
+   "resumo": "Estimativa aponta redução na produção de laranja no cinturão citrícola, sob impacto do clima irregular, avanço do greening e bienalidade.",
+   "url": "https://campoenegocios.com/safra-de-laranja-2026-27-e-estimada-em-25520-milhoes-de-caixas/",
    "auto": true
   },
   {
