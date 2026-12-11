@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-10",
+ "atualizado": "2026-12-11",
  "metodo": "Curadoria manual + coleta automática diária nos feeds RSS dos veículos (canal geral e busca por cultura); cultura e tema por palavras-chave no título e no resumo.",
  "fontes": [
   "Canal Rural",
@@ -76,6 +76,83 @@
   "Compre Rural (busca “maracujá”): robots.txt inacessível (o site pode estar bloqueando robôs)"
  ],
  "itens": [
+  {
+   "data": "2026-12-10",
+   "titulo": "Conab fará leilão de Pepro para 3,54 mil toneladas de laranja",
+   "veiculo": "Canal Rural",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Mercado"
+   ],
+   "resumo": "Operação marcada para terça-feira (15) atenderá agricultores familiares e cooperativas do Pará, de Sergipe e do Rio Grande do Sul.",
+   "url": "https://www.canalrural.com.br/politica/conab-fara-leilao-de-pepro-para-354-mil-toneladas-de-laranja/",
+   "auto": true
+  },
+  {
+   "data": "2026-12-10",
+   "titulo": "Conab fará leilão de apoio a escoamento de 3,54 mil toneladas de laranja na próxima semana",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Mercado"
+   ],
+   "resumo": "Os produtores e produtoras familiares de laranja dos estados do Pará, do Rio Grande do Sul e de Sergipe contarão com incentivo…",
+   "url": "https://folhaagricola.com.br/2026/12/10/conab-fara-leilao-de-apoio-a-escoamento-de-354-mil-toneladas-de-laranja-na-proxima-semana/",
+   "auto": true
+  },
+  {
+   "data": "2026-12-10",
+   "titulo": "Segunda reestimativa da safra de laranja 2026/27 em SP e MG prevê produção de 267,45 milhões de caixas",
+   "veiculo": "Fundecitrus",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Produção",
+    "Clima"
+   ],
+   "resumo": "A revisão decorre do maior peso dos frutos, favorecido pelas chuvas volumosas de maio a novembro A segunda reestimativa da safra de laranja 2026/27 do cinturão citrícola de São Paulo e Triângulo/Sudoeste Mineiro, divulgada pelo Fundecitrus nesta quinta-feira (10/12), indica uma…",
+   "url": "https://www.fundecitrus.com.br/noticias/segunda-reestimativa-da-safra-de-laranja-2026-27-em-sp-e-mg-preve-producao-de-26745-milhoes-de-caixas/",
+   "auto": true
+  },
+  {
+   "data": "2026-12-10",
+   "titulo": "Projeção para safra de laranja aumenta e frutos devem ser mais pesados",
+   "veiculo": "Globo Rural",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Produção"
+   ],
+   "resumo": "A segunda reestimativa da safra de laranja 2026/27 do cinturão citrícola de São Paulo e Triângulo/Sudoeste Mineiro aponta uma produção de 267,45 milhões de caixas de 40,8 quilos. Os dados foram divulgados pelo Fundo de Defesa da Citricultura (Fundecitrus) nesta quinta-feira…",
+   "url": "https://globorural.globo.com/agricultura/laranja/noticia/2026/12/projecao-para-safra-de-laranja-aumenta-e-frutos-devem-ser-mais-pesados.ghtml",
+   "auto": true
+  },
+  {
+   "data": "2026-12-10",
+   "titulo": "Após prejuízo de R$ 0,80 por quilo e queda de 40% nas vendas, Alesc vai acionar secretarias do governo para salvar a bananicultura",
+   "veiculo": "ND+",
+   "orgao": "",
+   "culturas": [
+    "Banana"
+   ],
+   "temas": [
+    "Preços",
+    "Políticas"
+   ],
+   "resumo": "Produtores recebem R$ 0,60 por quilo de banana, mas gastam R$ 1,40 para produzir, enquanto vendas caíram até 40% em Santa Catarina",
+   "url": "https://ndmais.com.br/economia/agronegocios/alesc-aciona-secretarias-para-salvar-bananicultura-sc/",
+   "auto": true
+  },
   {
    "data": "2026-12-09",
    "titulo": "Embrapa valida protocolo para produção on-farm de bioinsumos na bananicultura",
@@ -3153,22 +3230,6 @@
    ],
    "resumo": "Semanalmente, a Ceagesp prepara uma lista de produtos no atacado com tendência favorável, estável ou desfavorável para compra",
    "url": "https://campovivo.com.br/fruticultura/2025/01/22/mamao-havai-papaia-e-o-destaque-da-semana-no-atacado/",
-   "auto": true
-  },
-  {
-   "data": "2024-12-10",
-   "titulo": "Florada tardia e chuvas elevam estimativa de safra de laranja em SP e MG",
-   "veiculo": "Abrafrutas",
-   "orgao": "",
-   "culturas": [
-    "Citros"
-   ],
-   "temas": [
-    "Produção",
-    "Clima"
-   ],
-   "resumo": "A previsão agora é que a temporada tenha 223,14 milhões de caixas de fruta de 40,8 quilos Chuvas intensas de outubro e novembro contribuíram para o crescimento dos frutos […]",
-   "url": "https://abrafrutas.org/2024/12/florada-tardia-e-chuvas-elevam-estimativa-de-safra-de-laranja-em-sp-e-mg/",
    "auto": true
   }
  ],
