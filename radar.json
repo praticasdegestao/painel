@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-11",
+ "atualizado": "2026-12-12",
  "metodo": "Curadoria manual + coleta automática diária nos feeds RSS dos veículos (canal geral e busca por cultura); cultura e tema por palavras-chave no título e no resumo.",
  "fontes": [
   "Canal Rural",
@@ -33,6 +33,7 @@
   "Canal Rural (busca “maracujá”): robots.txt não permite",
   "Conab (feed geral): HTTP Error 404: Not Found",
   "MAPA (feed geral): HTTP Error 404: Not Found",
+  "Globo Rural (feed geral): not well-formed (invalid token): line 1, column 0",
   "ND+ (busca “mandioca”): robots.txt não permite",
   "ND+ (busca “fécula”): robots.txt não permite",
   "ND+ (busca “aipim”): robots.txt não permite",
@@ -77,18 +78,36 @@
  ],
  "itens": [
   {
-   "data": "2026-12-10",
-   "titulo": "Conab fará leilão de Pepro para 3,54 mil toneladas de laranja",
-   "veiculo": "Canal Rural",
+   "data": "2026-12-11",
+   "titulo": "Café recua em Nova York pressionado por alta nas exportações do Brasil",
+   "veiculo": "Folha Agrícola",
    "orgao": "",
    "culturas": [
     "Citros"
    ],
    "temas": [
+    "Preços",
     "Mercado"
    ],
-   "resumo": "Operação marcada para terça-feira (15) atenderá agricultores familiares e cooperativas do Pará, de Sergipe e do Rio Grande do Sul.",
-   "url": "https://www.canalrural.com.br/politica/conab-fara-leilao-de-pepro-para-354-mil-toneladas-de-laranja/",
+   "resumo": "Cacau e suco de laranja também fecharam o dia no vermelho, enquanto o mercado de açúcar registrou valorização na mesma sessão.",
+   "url": "https://folhaagricola.com.br/2026/12/11/cafe-tem-queda-no-nova-york-pressionado-pela-oferta-brasileira/",
+   "auto": true
+  },
+  {
+   "data": "2026-12-11",
+   "titulo": "Exportações de suco de laranja crescem em volume, mas receita recua 37,7%",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Preços",
+    "Mercado",
+    "Produção"
+   ],
+   "resumo": "Embarques brasileiros somaram 352,95 mil toneladas nos primeiros cinco meses da safra 2026/27, mas preços menores e demanda enfraquecida pressionam o mercado.…",
+   "url": "https://folhaagricola.com.br/2026/12/11/exportacoes-de-suco-de-laranja-crescem-em-volume-mas-receita-recua-377/",
    "auto": true
   },
   {
@@ -124,21 +143,6 @@
   },
   {
    "data": "2026-12-10",
-   "titulo": "Projeção para safra de laranja aumenta e frutos devem ser mais pesados",
-   "veiculo": "Globo Rural",
-   "orgao": "",
-   "culturas": [
-    "Citros"
-   ],
-   "temas": [
-    "Produção"
-   ],
-   "resumo": "A segunda reestimativa da safra de laranja 2026/27 do cinturão citrícola de São Paulo e Triângulo/Sudoeste Mineiro aponta uma produção de 267,45 milhões de caixas de 40,8 quilos. Os dados foram divulgados pelo Fundo de Defesa da Citricultura (Fundecitrus) nesta quinta-feira…",
-   "url": "https://globorural.globo.com/agricultura/laranja/noticia/2026/12/projecao-para-safra-de-laranja-aumenta-e-frutos-devem-ser-mais-pesados.ghtml",
-   "auto": true
-  },
-  {
-   "data": "2026-12-10",
    "titulo": "Após prejuízo de R$ 0,80 por quilo e queda de 40% nas vendas, Alesc vai acionar secretarias do governo para salvar a bananicultura",
    "veiculo": "ND+",
    "orgao": "",
@@ -151,6 +155,36 @@
    ],
    "resumo": "Produtores recebem R$ 0,60 por quilo de banana, mas gastam R$ 1,40 para produzir, enquanto vendas caíram até 40% em Santa Catarina",
    "url": "https://ndmais.com.br/economia/agronegocios/alesc-aciona-secretarias-para-salvar-bananicultura-sc/",
+   "auto": true
+  },
+  {
+   "data": "2026-12-10",
+   "titulo": "Conab fará leilão de Pepro para 3,54 mil toneladas de laranja",
+   "veiculo": "Canal Rural",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Mercado"
+   ],
+   "resumo": "Operação marcada para terça-feira (15) atenderá agricultores familiares e cooperativas do Pará, de Sergipe e do Rio Grande do Sul.",
+   "url": "https://www.canalrural.com.br/politica/conab-fara-leilao-de-pepro-para-354-mil-toneladas-de-laranja/",
+   "auto": true
+  },
+  {
+   "data": "2026-12-10",
+   "titulo": "Projeção para safra de laranja aumenta e frutos devem ser mais pesados",
+   "veiculo": "Globo Rural",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Produção"
+   ],
+   "resumo": "A segunda reestimativa da safra de laranja 2026/27 do cinturão citrícola de São Paulo e Triângulo/Sudoeste Mineiro aponta uma produção de 267,45 milhões de caixas de 40,8 quilos. Os dados foram divulgados pelo Fundo de Defesa da Citricultura (Fundecitrus) nesta quinta-feira…",
+   "url": "https://globorural.globo.com/agricultura/laranja/noticia/2026/12/projecao-para-safra-de-laranja-aumenta-e-frutos-devem-ser-mais-pesados.ghtml",
    "auto": true
   },
   {
@@ -691,6 +725,21 @@
    "url": "https://www.fundecitrus.com.br/noticias/fundecitrus-realiza-primeiro-dia-de-campo-em-dois-irmaos-do-buriti-ms/"
   },
   {
+   "data": "2026-11-23",
+   "titulo": "Revista de maior circulação no agro Brasileiro – Campo&Negócios",
+   "veiculo": "Revista Campo & Negócios",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Mercado"
+   ],
+   "resumo": "Revista Campo e Negócios Destaques, Grãos Adjuvantes melhoram aplicação dos defensivos 4 de janeiro de 2027 Artigos, Destaques, Hortifrúti Yuzu: você conhece esse limão? 4 de janeiro de 2027 Destaques, […]",
+   "url": "https://campoenegocios.com/e-book-revista-agronegocio-rural/",
+   "auto": true
+  },
+  {
    "data": "2026-11-19",
    "titulo": "Exportações de mamão recuam em outubro, mas receita acumulada segue em alta",
    "veiculo": "Campo Vivo",
@@ -828,7 +877,7 @@
   {
    "data": "2026-11-12",
    "titulo": "Estoques de suco de laranja crescem 161,9% e somam 383,2 mil toneladas",
-   "veiculo": "Folha Agrícola",
+   "veiculo": "Revista Campo & Negócios",
    "orgao": "",
    "culturas": [
     "Citros"
@@ -836,8 +885,8 @@
    "temas": [
     "Mercado"
    ],
-   "resumo": "Os estoques globais de suco de laranja brasileiro em poder das empresas associadas à CitrusBR chegaram a 383,2 mil toneladas em 30 de junho de 2026, em FCOJ equivalente a 66° Brix. O volume é 161,9% maior que as 146,3 mil toneladas registradas em 30 de junho de 2025. O…",
-   "url": "https://folhaagricola.com.br/2026/11/12/estoques-de-suco-de-laranja-crescem-1619-e-somam-3832-mil-toneladas/",
+   "resumo": "Os estoques globais de suco de laranja brasileiro em poder das empresas associadas à CitrusBR chegaram a 383,2 mil toneladas em 30 de junho de 2026, em FCOJ equivalente a […]",
+   "url": "https://campoenegocios.com/estoques-de-suco-de-laranja-crescem-1619-e-somam-3832-mil-toneladas/",
    "auto": true
   },
   {
