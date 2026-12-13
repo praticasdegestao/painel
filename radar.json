@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-12",
+ "atualizado": "2026-12-13",
  "metodo": "Curadoria manual + coleta automática diária nos feeds RSS dos veículos (canal geral e busca por cultura); cultura e tema por palavras-chave no título e no resumo.",
  "fontes": [
   "Canal Rural",
@@ -33,7 +33,6 @@
   "Canal Rural (busca “maracujá”): robots.txt não permite",
   "Conab (feed geral): HTTP Error 404: Not Found",
   "MAPA (feed geral): HTTP Error 404: Not Found",
-  "Globo Rural (feed geral): not well-formed (invalid token): line 1, column 0",
   "ND+ (busca “mandioca”): robots.txt não permite",
   "ND+ (busca “fécula”): robots.txt não permite",
   "ND+ (busca “aipim”): robots.txt não permite",
@@ -78,6 +77,22 @@
  ],
  "itens": [
   {
+   "data": "2026-12-12",
+   "titulo": "Pesquisa eleva produtividade da mandioca em cinco vezes",
+   "veiculo": "Canal Rural",
+   "orgao": "",
+   "culturas": [
+    "Mandioca"
+   ],
+   "temas": [
+    "Produção",
+    "P&D"
+   ],
+   "resumo": "Parceria entre Uniube e Embrapa une irrigação, genética e técnicas de manejo para impulsionar salto produtivo da mandioca no Cerrado",
+   "url": "https://www.canalrural.com.br/agricultura/pesquisa-eleva-produtividade-da-mandioca-em-cinco-vezes/",
+   "auto": true
+  },
+  {
    "data": "2026-12-11",
    "titulo": "Café recua em Nova York pressionado por alta nas exportações do Brasil",
    "veiculo": "Folha Agrícola",
@@ -108,6 +123,38 @@
    ],
    "resumo": "Embarques brasileiros somaram 352,95 mil toneladas nos primeiros cinco meses da safra 2026/27, mas preços menores e demanda enfraquecida pressionam o mercado.…",
    "url": "https://folhaagricola.com.br/2026/12/11/exportacoes-de-suco-de-laranja-crescem-em-volume-mas-receita-recua-377/",
+   "auto": true
+  },
+  {
+   "data": "2026-12-11",
+   "titulo": "Cerveja de mandioca que custa R$ 30 é eleita a melhor do Brasil em 2026",
+   "veiculo": "Globo Rural",
+   "orgao": "",
+   "culturas": [
+    "Mandioca"
+   ],
+   "temas": [
+    "Preços"
+   ],
+   "resumo": "A melhor cerveja artesanal do Brasil em 2026 é uma bebida feita Rio Grande do Sul e que utiliza mandioca na sua fermentação. Na noite desta sexta-feira (11/12), a Manipueira 2024, produzida pela Marek Cervejaria, de Charqueadas (RS), conquistou o primeiro lugar na categoria Best…",
+   "url": "https://globorural.globo.com/feiras/noticia/2026/12/cerveja-de-mandioca-que-custa-r-30-e-eleita-a-melhor-do-brasil-em-2026.ghtml",
+   "auto": true
+  },
+  {
+   "data": "2026-12-11",
+   "titulo": "Exportações de suco de laranja crescem no acumulado da safra, mas receita cai",
+   "veiculo": "Globo Rural",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Preços",
+    "Mercado",
+    "Produção"
+   ],
+   "resumo": "As exportações brasileiras de suco de laranja aumentaram em volume nos cinco primeiros meses da safra 2026/27, enquanto a receita recuou. Segundo dados da Secretaria de Comércio Exterior (Secex), os embarques somaram 352,95 mil toneladas em equivalente de suco concentrado e…",
+   "url": "https://globorural.globo.com/agricultura/laranja/noticia/2026/12/exportacoes-de-suco-de-laranja-crescem-no-acumulado-da-safra-mas-receita-cai.ghtml",
    "auto": true
   },
   {
@@ -143,6 +190,21 @@
   },
   {
    "data": "2026-12-10",
+   "titulo": "Projeção para safra de laranja aumenta e frutos devem ser mais pesados",
+   "veiculo": "Globo Rural",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Produção"
+   ],
+   "resumo": "A segunda reestimativa da safra de laranja 2026/27 do cinturão citrícola de São Paulo e Triângulo/Sudoeste Mineiro aponta uma produção de 267,45 milhões de caixas de 40,8 quilos. Os dados foram divulgados pelo Fundo de Defesa da Citricultura (Fundecitrus) nesta quinta-feira…",
+   "url": "https://globorural.globo.com/agricultura/laranja/noticia/2026/12/projecao-para-safra-de-laranja-aumenta-e-frutos-devem-ser-mais-pesados.ghtml",
+   "auto": true
+  },
+  {
+   "data": "2026-12-10",
    "titulo": "Após prejuízo de R$ 0,80 por quilo e queda de 40% nas vendas, Alesc vai acionar secretarias do governo para salvar a bananicultura",
    "veiculo": "ND+",
    "orgao": "",
@@ -170,21 +232,6 @@
    ],
    "resumo": "Operação marcada para terça-feira (15) atenderá agricultores familiares e cooperativas do Pará, de Sergipe e do Rio Grande do Sul.",
    "url": "https://www.canalrural.com.br/politica/conab-fara-leilao-de-pepro-para-354-mil-toneladas-de-laranja/",
-   "auto": true
-  },
-  {
-   "data": "2026-12-10",
-   "titulo": "Projeção para safra de laranja aumenta e frutos devem ser mais pesados",
-   "veiculo": "Globo Rural",
-   "orgao": "",
-   "culturas": [
-    "Citros"
-   ],
-   "temas": [
-    "Produção"
-   ],
-   "resumo": "A segunda reestimativa da safra de laranja 2026/27 do cinturão citrícola de São Paulo e Triângulo/Sudoeste Mineiro aponta uma produção de 267,45 milhões de caixas de 40,8 quilos. Os dados foram divulgados pelo Fundo de Defesa da Citricultura (Fundecitrus) nesta quinta-feira…",
-   "url": "https://globorural.globo.com/agricultura/laranja/noticia/2026/12/projecao-para-safra-de-laranja-aumenta-e-frutos-devem-ser-mais-pesados.ghtml",
    "auto": true
   },
   {
