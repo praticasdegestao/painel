@@ -33,7 +33,6 @@
   "Canal Rural (busca “maracujá”): robots.txt não permite",
   "Conab (feed geral): HTTP Error 404: Not Found",
   "MAPA (feed geral): HTTP Error 404: Not Found",
-  "Globo Rural (feed geral): not well-formed (invalid token): line 1, column 0",
   "ND+ (busca “mandioca”): robots.txt não permite",
   "ND+ (busca “fécula”): robots.txt não permite",
   "ND+ (busca “aipim”): robots.txt não permite",
@@ -78,6 +77,37 @@
  ],
  "itens": [
   {
+   "data": "2026-12-16",
+   "titulo": "Termotécnica se prepara para atender a safra do maracujá com novas embalagens em EPS",
+   "veiculo": "Abrafrutas",
+   "orgao": "",
+   "culturas": [
+    "Maracujá"
+   ],
+   "temas": [
+    "Produção"
+   ],
+   "resumo": "Safra da fruta vai de dezembro a junho, e Santa Catarina é o terceiro maior produtor A Termotécnica, empresa referência em produção de embalagens de EPS (Isopor*), desenvolveu em 2026 […]",
+   "url": "https://abrafrutas.org/2026/12/termotecnica-se-prepara-para-atender-a-safra-do-maracuja-com-novas-embalagens-em-eps/",
+   "auto": true
+  },
+  {
+   "data": "2026-12-16",
+   "titulo": "Produtores de mandioca economizam R$ 7,9 milhões com prática sustentável adotada após dezenas de engenhos fecharem por danos ambientais em SC",
+   "veiculo": "ND+",
+   "orgao": "",
+   "culturas": [
+    "Mandioca"
+   ],
+   "temas": [
+    "Preços",
+    "Produção"
+   ],
+   "resumo": "Produtores de mandioca do Sul de SC, região responsável por 90% da produção do estado, deram novo destino aos resíduos gerados a partir do processamento da raiz",
+   "url": "https://ndmais.com.br/economia/agronegocios/produtores-de-mandioca-economizam-com-pratica-sustentavel-em-sc/",
+   "auto": true
+  },
+  {
    "data": "2026-12-15",
    "titulo": "Pesquisa da Uniube e Embrapa eleva produtividade da mandioca no Cerrado a 70 toneladas por hectare",
    "veiculo": "Revista Campo & Negócios",
@@ -91,6 +121,36 @@
    ],
    "resumo": "Parceria entre Uniube e Embrapa avalia mais de 40 materiais genéticos de mandioca e combina irrigação, melhoramento genético e técnicas de manejo para ampliar a produtividade. A produtividade da mandioca […]",
    "url": "https://campoenegocios.com/pesquisa-da-uniube-e-embrapa-eleva-produtividade-da-mandioca-no-cerrado-a-70-toneladas-por-hectare/",
+   "auto": true
+  },
+  {
+   "data": "2026-12-15",
+   "titulo": "SP Produz fortalece cultivo de frutas para ceias de fim de ano",
+   "veiculo": "Abrafrutas",
+   "orgao": "",
+   "culturas": [
+    "Abacaxi"
+   ],
+   "temas": [
+    "Políticas"
+   ],
+   "resumo": "Programa estadual destina mentoria e recursos a produtores de lichia, uva, abacaxi e jabuticaba em 25 municípios paulistas. O programa SP Produz, coordenado pela Secretaria de Desenvolvimento Econômico do […]",
+   "url": "https://abrafrutas.org/2026/12/sp-produz-fortalece-cultivo-de-frutas-para-ceias-de-fim-de-ano/",
+   "auto": true
+  },
+  {
+   "data": "2026-12-15",
+   "titulo": "Citricultores de SP têm até 15 de janeiro para entregar relatório de cancro e greening",
+   "veiculo": "Globo Rural",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Sanidade"
+   ],
+   "resumo": "Os produtores de citros do Estado de São Paulo tem até 15 de janeiro de 2027 para entregar o Relatório Cancro/Greening referente ao segundo semestre de 2026 para a área de Defesa Agropecuária da Secretaria de Agricultura e Abastecimento (SAA) do Estado. O documento pode ser…",
+   "url": "https://globorural.globo.com/agricultura/laranja/noticia/2026/12/citricultores-de-sp-tem-ate-15-de-janeiro-para-entregar-relatorio-de-cancro-e-greening.ghtml",
    "auto": true
   },
   {
@@ -124,21 +184,6 @@
    ],
    "resumo": "Projeto pioneiro da Agroallianz com o Grupo Cremasco combina fornecimento de insumos, assistência agronômica e pagamento com a produção, fortalecendo a competitividade do limão brasileiro no mercado internacional",
    "url": "https://www.portaldoagronegocio.com.br/gestao-rural/gestao/noticias/barter-na-fruticultura-impulsiona-exportacoes-de-limao-tahiti-e-amplia-oportunidades-para-produtores-brasileiros",
-   "auto": true
-  },
-  {
-   "data": "2026-12-15",
-   "titulo": "SP Produz fortalece cultivo de frutas para ceias de fim de ano",
-   "veiculo": "Abrafrutas",
-   "orgao": "",
-   "culturas": [
-    "Abacaxi"
-   ],
-   "temas": [
-    "Políticas"
-   ],
-   "resumo": "Programa estadual destina mentoria e recursos a produtores de lichia, uva, abacaxi e jabuticaba em 25 municípios paulistas. O programa SP Produz, coordenado pela Secretaria de Desenvolvimento Econômico do […]",
-   "url": "https://abrafrutas.org/2026/12/sp-produz-fortalece-cultivo-de-frutas-para-ceias-de-fim-de-ano/",
    "auto": true
   },
   {
@@ -277,21 +322,6 @@
   },
   {
    "data": "2026-12-10",
-   "titulo": "Conab fará leilão de apoio a escoamento de 3,54 mil toneladas de laranja na próxima semana",
-   "veiculo": "Folha Agrícola",
-   "orgao": "",
-   "culturas": [
-    "Citros"
-   ],
-   "temas": [
-    "Mercado"
-   ],
-   "resumo": "Os produtores e produtoras familiares de laranja dos estados do Pará, do Rio Grande do Sul e de Sergipe contarão com incentivo…",
-   "url": "https://folhaagricola.com.br/2026/12/10/conab-fara-leilao-de-apoio-a-escoamento-de-354-mil-toneladas-de-laranja-na-proxima-semana/",
-   "auto": true
-  },
-  {
-   "data": "2026-12-10",
    "titulo": "Segunda reestimativa da safra de laranja 2026/27 em SP e MG prevê produção de 267,45 milhões de caixas",
    "veiculo": "Fundecitrus",
    "orgao": "",
@@ -320,6 +350,21 @@
    ],
    "resumo": "Produtores recebem R$ 0,60 por quilo de banana, mas gastam R$ 1,40 para produzir, enquanto vendas caíram até 40% em Santa Catarina",
    "url": "https://ndmais.com.br/economia/agronegocios/alesc-aciona-secretarias-para-salvar-bananicultura-sc/",
+   "auto": true
+  },
+  {
+   "data": "2026-12-10",
+   "titulo": "Conab fará leilão de apoio a escoamento de 3,54 mil toneladas de laranja na próxima semana",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Mercado"
+   ],
+   "resumo": "Os produtores e produtoras familiares de laranja dos estados do Pará, do Rio Grande do Sul e de Sergipe contarão com incentivo…",
+   "url": "https://folhaagricola.com.br/2026/12/10/conab-fara-leilao-de-apoio-a-escoamento-de-354-mil-toneladas-de-laranja-na-proxima-semana/",
    "auto": true
   },
   {
