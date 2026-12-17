@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-16",
+ "atualizado": "2026-12-17",
  "metodo": "Curadoria manual + coleta automática diária nos feeds RSS dos veículos (canal geral e busca por cultura); cultura e tema por palavras-chave no título e no resumo.",
  "fontes": [
   "Canal Rural",
@@ -76,6 +76,38 @@
   "Compre Rural (busca “maracujá”): robots.txt inacessível (o site pode estar bloqueando robôs)"
  ],
  "itens": [
+  {
+   "data": "2026-12-17",
+   "titulo": "Exportações de mamão ganham ritmo em novembro e sinalizam novo recorde anual",
+   "veiculo": "Campo Vivo",
+   "orgao": "",
+   "culturas": [
+    "Mamão"
+   ],
+   "temas": [
+    "Mercado"
+   ],
+   "resumo": "Para dezembro espera-se volume ainda maior destinado ao exterior",
+   "url": "https://campovivo.com.br/fruticultura/2026/12/17/exportacoes-ganham-ritmo-em-novembro-e-sinalizam-novo-recorde-anual/",
+   "auto": true
+  },
+  {
+   "data": "2026-12-17",
+   "titulo": "Epagri adapta tecnologia de manejo capaz de combater fungo da banana",
+   "veiculo": "Abrafrutas",
+   "orgao": "",
+   "culturas": [
+    "Banana"
+   ],
+   "temas": [
+    "Preços",
+    "P&D",
+    "Sanidade"
+   ],
+   "resumo": "O sistema de monitoramento traz mais precisão ao uso de fungicidas e gerou um benefício econômico de R$164,8 milhões em 2025 Para combater a sigatoka amarela em bananas, os pesquisadores […]",
+   "url": "https://abrafrutas.org/2026/12/epagri-adapta-tecnologia-de-manejo-capaz-de-combater-fungo-da-banana/",
+   "auto": true
+  },
   {
    "data": "2026-12-16",
    "titulo": "Termotécnica se prepara para atender a safra do maracujá com novas embalagens em EPS",
