@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-17",
+ "atualizado": "2026-12-18",
  "metodo": "Curadoria manual + coleta automática diária nos feeds RSS dos veículos (canal geral e busca por cultura); cultura e tema por palavras-chave no título e no resumo.",
  "fontes": [
   "Canal Rural",
@@ -31,8 +31,16 @@
   "Canal Rural (busca “tangerina”): robots.txt não permite",
   "Canal Rural (busca “greening”): robots.txt não permite",
   "Canal Rural (busca “maracujá”): robots.txt não permite",
+  "Campo Vivo (busca “mamão”): The read operation timed out",
+  "Campo Vivo (busca “laranja”): The read operation timed out",
+  "Campo Vivo (busca “citros”): The read operation timed out",
+  "Campo Vivo (busca “limão”): The read operation timed out",
+  "Campo Vivo (busca “tangerina”): The read operation timed out",
+  "Campo Vivo (busca “greening”): The read operation timed out",
+  "Campo Vivo (busca “maracujá”): The read operation timed out",
   "Conab (feed geral): HTTP Error 404: Not Found",
   "MAPA (feed geral): HTTP Error 404: Not Found",
+  "Globo Rural (feed geral): not well-formed (invalid token): line 1, column 0",
   "ND+ (busca “mandioca”): robots.txt não permite",
   "ND+ (busca “fécula”): robots.txt não permite",
   "ND+ (busca “aipim”): robots.txt não permite",
@@ -76,6 +84,38 @@
   "Compre Rural (busca “maracujá”): robots.txt inacessível (o site pode estar bloqueando robôs)"
  ],
  "itens": [
+  {
+   "data": "2026-12-18",
+   "titulo": "Área plantada de mandioca deve cair 8% no Paraná na safra 2026/27",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Mandioca"
+   ],
+   "temas": [
+    "Produção",
+    "Clima"
+   ],
+   "resumo": "Entre os meses de setembro e dezembro, o excesso de chuvas trazido pelo El Niño dificultou a colheita e a implantação de…",
+   "url": "https://folhaagricola.com.br/2026/12/17/area-plantada-de-mandioca-deve-cair-8-no-parana-na-safra-2026-27/",
+   "auto": true
+  },
+  {
+   "data": "2026-12-18",
+   "titulo": "Exportações brasileiras de limões e limas caem 7,7%, mas receita cresce 5,9% e se aproxima de recorde",
+   "veiculo": "Portal do Agronegócio",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Preços",
+    "Mercado"
+   ],
+   "resumo": "Embarques somaram 175,14 mil toneladas entre janeiro e novembro de 2026, enquanto faturamento atingiu US$ 197,58 milhões, impulsionado pela valorização das frutas no mercado internacional",
+   "url": "https://www.portaldoagronegocio.com.br/agricultura/fruticultura/noticias/exportacoes-brasileiras-de-limoes-e-limas-caem-7-7-mas-receita-cresce-5-9-e-se-aproxima-de-recorde",
+   "auto": true
+  },
   {
    "data": "2026-12-17",
    "titulo": "Exportações de mamão ganham ritmo em novembro e sinalizam novo recorde anual",
@@ -2039,22 +2079,6 @@
   },
   {
    "data": "2026-08-24",
-   "titulo": "MANDIOCA: Preços sobem pela 8ª semana consecutiva",
-   "veiculo": "Folha Agrícola",
-   "orgao": "",
-   "culturas": [
-    "Mandioca"
-   ],
-   "temas": [
-    "Preços",
-    "Mercado"
-   ],
-   "resumo": "A baixa disponibilidade de mandioca para a indústria segue sustentado as cotações da matéria-prima. Segundo o Cepea, o reduzido interesse dos produtores em comercializar raízes de primeiro ciclo, as expectativas de novas valorizações e a poda de parte das lavouras têm limitado a…",
-   "url": "https://folhaagricola.com.br/2026/08/24/mandioca-precos-sobem-pela-8a-semana-consecutiva/",
-   "auto": true
-  },
-  {
-   "data": "2026-08-24",
    "titulo": "Greening ameaça oferta de limão e exige atenção redobrada aos pomares",
    "veiculo": "Folha Agrícola",
    "orgao": "",
@@ -2081,6 +2105,22 @@
    ],
    "resumo": "IAC 275 Maravilha e IAC 1013 Laureado apresentam rendimento de polpa superior a 50%, elevado teor de sólidos solúveis e potencial de retorno econômico rápido As cultivares de maracujá desenvolvidas […]",
    "url": "https://abrafrutas.org/2026/08/cultivares-de-maracuja-do-iac-avancam-pelo-brasil-e-ampliam-oferta-para-industria-de-polpas/",
+   "auto": true
+  },
+  {
+   "data": "2026-08-24",
+   "titulo": "MANDIOCA: Preços sobem pela 8ª semana consecutiva",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Mandioca"
+   ],
+   "temas": [
+    "Preços",
+    "Mercado"
+   ],
+   "resumo": "A baixa disponibilidade de mandioca para a indústria segue sustentado as cotações da matéria-prima. Segundo o Cepea, o reduzido interesse dos produtores em comercializar raízes de primeiro ciclo, as expectativas de novas valorizações e a poda de parte das lavouras têm limitado a…",
+   "url": "https://folhaagricola.com.br/2026/08/24/mandioca-precos-sobem-pela-8a-semana-consecutiva/",
    "auto": true
   },
   {
@@ -2690,21 +2730,6 @@
   },
   {
    "data": "2026-05-28",
-   "titulo": "Mamão brasileiro: produção impulsiona qualificação profissional e desenvolvimento regional",
-   "veiculo": "Campo Vivo",
-   "orgao": "",
-   "culturas": [
-    "Mamão"
-   ],
-   "temas": [
-    "Produção"
-   ],
-   "resumo": "Cultura gera, em média, dois empregos diretos por hectare e a permanência das famílias no campo",
-   "url": "https://campovivo.com.br/apresentado-por-brapex/2026/05/28/mamao-brasileiro-producao-impulsiona-qualificacao-profissional-e-desenvolvimento-regional/",
-   "auto": true
-  },
-  {
-   "data": "2026-05-28",
    "titulo": "UPL Brasil lança Strakor, solução inovadora que ativa defesa natural dos citros",
    "veiculo": "Folha Agrícola",
    "orgao": "",
@@ -2716,6 +2741,21 @@
    ],
    "resumo": "Solução será apresentada durante a Expocitrus e promove proteção sistêmica na planta de forma sustentável e integrada ao manejo no campo A UPL Brasil, empresa do Grupo UPL, fornecedor global de soluções agrícolas sustentáveis, anuncia o lançamento de Strakor, uma solução…",
    "url": "https://folhaagricola.com.br/2026/05/28/upl-brasil-lanca-strakor-solucao-inovadora-que-ativa-defesa-natural-dos-citros/",
+   "auto": true
+  },
+  {
+   "data": "2026-05-28",
+   "titulo": "Mamão brasileiro: produção impulsiona qualificação profissional e desenvolvimento regional",
+   "veiculo": "Campo Vivo",
+   "orgao": "",
+   "culturas": [
+    "Mamão"
+   ],
+   "temas": [
+    "Produção"
+   ],
+   "resumo": "Cultura gera, em média, dois empregos diretos por hectare e a permanência das famílias no campo",
+   "url": "https://campovivo.com.br/apresentado-por-brapex/2026/05/28/mamao-brasileiro-producao-impulsiona-qualificacao-profissional-e-desenvolvimento-regional/",
    "auto": true
   },
   {
@@ -2736,22 +2776,6 @@
   },
   {
    "data": "2026-05-21",
-   "titulo": "Mamão brasileiro: entre climas e fronteiras, a estratégia que transformou a produção sem pausa",
-   "veiculo": "Campo Vivo",
-   "orgao": "",
-   "culturas": [
-    "Mamão"
-   ],
-   "temas": [
-    "Produção",
-    "Clima"
-   ],
-   "resumo": "Uma cultura sensível, depender de uma única região produtora foi um risco que o setor aprendeu a evitar",
-   "url": "https://campovivo.com.br/apresentado-por-brapex/2026/05/21/mamao-brasileiro-entre-climas-e-fronteiras-a-estrategia-que-transformou-a-producao-sem-pausa/",
-   "auto": true
-  },
-  {
-   "data": "2026-05-21",
    "titulo": "Manejo específico focado na redução de perdas por estresse hídrico na citricultura é destaque durante a Expocitros 2026",
    "veiculo": "Folha Agrícola",
    "orgao": "",
@@ -2764,6 +2788,22 @@
    ],
    "resumo": "Tecnologias blindam pomares contra instabilidades climáticas, protegendo investimentos e garantindo a rentabilidade final para o produtor A citricultura brasileira enfrenta uma grande pressão no campo: o aumento constante das temperaturas, que coloca em risco a produtividade dos…",
    "url": "https://folhaagricola.com.br/2026/05/21/manejo-especifico-focado-na-reducao-de-perdas-por-estresse-hidrico-na-citricultura-e-destaque-durante-a-expocitros-2026/",
+   "auto": true
+  },
+  {
+   "data": "2026-05-21",
+   "titulo": "Mamão brasileiro: entre climas e fronteiras, a estratégia que transformou a produção sem pausa",
+   "veiculo": "Campo Vivo",
+   "orgao": "",
+   "culturas": [
+    "Mamão"
+   ],
+   "temas": [
+    "Produção",
+    "Clima"
+   ],
+   "resumo": "Uma cultura sensível, depender de uma única região produtora foi um risco que o setor aprendeu a evitar",
+   "url": "https://campovivo.com.br/apresentado-por-brapex/2026/05/21/mamao-brasileiro-entre-climas-e-fronteiras-a-estrategia-que-transformou-a-producao-sem-pausa/",
    "auto": true
   },
   {
@@ -3400,21 +3440,6 @@
   },
   {
    "data": "2025-05-05",
-   "titulo": "Abertura de mercado na Índia para produtos cítricos brasileiros",
-   "veiculo": "Campo Vivo",
-   "orgao": "",
-   "culturas": [
-    "Citros"
-   ],
-   "temas": [
-    "Mercado"
-   ],
-   "resumo": "Com este anúncio, o agronegócio brasileiro alcança 355 aberturas de mercado em 63 destinos desde o início de 2023",
-   "url": "https://campovivo.com.br/fruticultura/2025/05/05/abertura-de-mercado-na-india-para-produtos-citricos-brasileiros/",
-   "auto": true
-  },
-  {
-   "data": "2025-05-05",
    "titulo": "Preços do citrus ao produtor encerram abril em queda",
    "veiculo": "Folha Agrícola",
    "orgao": "",
@@ -3428,6 +3453,21 @@
    ],
    "resumo": "As entradas das laranjas das variedades precoces (como hamlim e westin) e das tangerinas poncã mantêm em queda as cotações da laranja pera no mercado de mesa (in natura). Além disso, os recuos nos preços pagos pela indústria reforçam o movimento de desvalorização da fruta.…",
    "url": "https://folhaagricola.com.br/2025/05/05/precos-do-citrus-ao-produtor-encerram-abril-em-queda/",
+   "auto": true
+  },
+  {
+   "data": "2025-05-05",
+   "titulo": "Abertura de mercado na Índia para produtos cítricos brasileiros",
+   "veiculo": "Campo Vivo",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Mercado"
+   ],
+   "resumo": "Com este anúncio, o agronegócio brasileiro alcança 355 aberturas de mercado em 63 destinos desde o início de 2023",
+   "url": "https://campovivo.com.br/fruticultura/2025/05/05/abertura-de-mercado-na-india-para-produtos-citricos-brasileiros/",
    "auto": true
   },
   {
