@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-18",
+ "atualizado": "2026-12-19",
  "metodo": "Curadoria manual + coleta automática diária nos feeds RSS dos veículos (canal geral e busca por cultura); cultura e tema por palavras-chave no título e no resumo.",
  "fontes": [
   "Canal Rural",
@@ -31,13 +31,6 @@
   "Canal Rural (busca “tangerina”): robots.txt não permite",
   "Canal Rural (busca “greening”): robots.txt não permite",
   "Canal Rural (busca “maracujá”): robots.txt não permite",
-  "Campo Vivo (busca “mamão”): The read operation timed out",
-  "Campo Vivo (busca “laranja”): The read operation timed out",
-  "Campo Vivo (busca “citros”): The read operation timed out",
-  "Campo Vivo (busca “limão”): The read operation timed out",
-  "Campo Vivo (busca “tangerina”): The read operation timed out",
-  "Campo Vivo (busca “greening”): The read operation timed out",
-  "Campo Vivo (busca “maracujá”): The read operation timed out",
   "Conab (feed geral): HTTP Error 404: Not Found",
   "MAPA (feed geral): HTTP Error 404: Not Found",
   "Globo Rural (feed geral): not well-formed (invalid token): line 1, column 0",
@@ -86,6 +79,22 @@
  "itens": [
   {
    "data": "2026-12-18",
+   "titulo": "Cultivo de mandioca e abacaxi diversifica agricultura em Abaeté",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Mandioca",
+    "Abacaxi"
+   ],
+   "temas": [
+    "P&D"
+   ],
+   "resumo": "A Embrapa Milho e Sorgo e o Sicoob Credinacional realizaram mais uma etapa do projeto de cooperação técnica “Agricultura tecnificada como suporte…",
+   "url": "https://folhaagricola.com.br/2026/12/18/cultivo-de-mandioca-e-abacaxi-diversifica-agricultura-em-abaete/",
+   "auto": true
+  },
+  {
+   "data": "2026-12-18",
    "titulo": "Área plantada de mandioca deve cair 8% no Paraná na safra 2026/27",
    "veiculo": "Folha Agrícola",
    "orgao": "",
@@ -114,6 +123,22 @@
    ],
    "resumo": "Embarques somaram 175,14 mil toneladas entre janeiro e novembro de 2026, enquanto faturamento atingiu US$ 197,58 milhões, impulsionado pela valorização das frutas no mercado internacional",
    "url": "https://www.portaldoagronegocio.com.br/agricultura/fruticultura/noticias/exportacoes-brasileiras-de-limoes-e-limas-caem-7-7-mas-receita-cresce-5-9-e-se-aproxima-de-recorde",
+   "auto": true
+  },
+  {
+   "data": "2026-12-18",
+   "titulo": "Fundecitrus Podcast aborda a importância da ProteCitrus para a citricultura",
+   "veiculo": "Fundecitrus",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Mercado",
+    "Políticas"
+   ],
+   "resumo": "O 83º episódio do Fundecitrus Podcast destaca a importância da ProteCitrus – Produtos para Proteção da Citricultura, programa que orienta os produtores sobre o uso de defensivos agrícolas em conformidade com as exigências dos mercados internacionais. A conversa reúne Geraldo…",
+   "url": "https://www.fundecitrus.com.br/noticias/fundecitrus-podcast-aborda-a-importancia-da-protecitrus-para-a-citricultura/",
    "auto": true
   },
   {
@@ -1017,7 +1042,7 @@
    "temas": [
     "Mercado"
    ],
-   "resumo": "Revista Campo e Negócios Destaques, Grãos Adjuvantes melhoram aplicação dos defensivos 4 de janeiro de 2027 Artigos, Destaques, Hortifrúti Yuzu: você conhece esse limão? 4 de janeiro de 2027 Destaques, […]",
+   "resumo": "Revista Campo e Negócios Trending Articles All Agronegócio Algodão Amendoim Animais Apicultura Artigos Avicultura Batata Beterraba Bovinos Café Cana-de-Açucar Cenoura Citros Couve-flor Destaques Equinos Eucalipto Eventos Exclusivo Feijão Florestas Folhosas […]",
    "url": "https://campoenegocios.com/e-book-revista-agronegocio-rural/",
    "auto": true
   },
@@ -2730,21 +2755,6 @@
   },
   {
    "data": "2026-05-28",
-   "titulo": "UPL Brasil lança Strakor, solução inovadora que ativa defesa natural dos citros",
-   "veiculo": "Folha Agrícola",
-   "orgao": "",
-   "culturas": [
-    "Citros"
-   ],
-   "temas": [
-    "P&D"
-   ],
-   "resumo": "Solução será apresentada durante a Expocitrus e promove proteção sistêmica na planta de forma sustentável e integrada ao manejo no campo A UPL Brasil, empresa do Grupo UPL, fornecedor global de soluções agrícolas sustentáveis, anuncia o lançamento de Strakor, uma solução…",
-   "url": "https://folhaagricola.com.br/2026/05/28/upl-brasil-lanca-strakor-solucao-inovadora-que-ativa-defesa-natural-dos-citros/",
-   "auto": true
-  },
-  {
-   "data": "2026-05-28",
    "titulo": "Mamão brasileiro: produção impulsiona qualificação profissional e desenvolvimento regional",
    "veiculo": "Campo Vivo",
    "orgao": "",
@@ -2756,6 +2766,21 @@
    ],
    "resumo": "Cultura gera, em média, dois empregos diretos por hectare e a permanência das famílias no campo",
    "url": "https://campovivo.com.br/apresentado-por-brapex/2026/05/28/mamao-brasileiro-producao-impulsiona-qualificacao-profissional-e-desenvolvimento-regional/",
+   "auto": true
+  },
+  {
+   "data": "2026-05-28",
+   "titulo": "UPL Brasil lança Strakor, solução inovadora que ativa defesa natural dos citros",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "P&D"
+   ],
+   "resumo": "Solução será apresentada durante a Expocitrus e promove proteção sistêmica na planta de forma sustentável e integrada ao manejo no campo A UPL Brasil, empresa do Grupo UPL, fornecedor global de soluções agrícolas sustentáveis, anuncia o lançamento de Strakor, uma solução…",
+   "url": "https://folhaagricola.com.br/2026/05/28/upl-brasil-lanca-strakor-solucao-inovadora-que-ativa-defesa-natural-dos-citros/",
    "auto": true
   },
   {
@@ -2776,22 +2801,6 @@
   },
   {
    "data": "2026-05-21",
-   "titulo": "Manejo específico focado na redução de perdas por estresse hídrico na citricultura é destaque durante a Expocitros 2026",
-   "veiculo": "Folha Agrícola",
-   "orgao": "",
-   "culturas": [
-    "Citros"
-   ],
-   "temas": [
-    "P&D",
-    "Clima"
-   ],
-   "resumo": "Tecnologias blindam pomares contra instabilidades climáticas, protegendo investimentos e garantindo a rentabilidade final para o produtor A citricultura brasileira enfrenta uma grande pressão no campo: o aumento constante das temperaturas, que coloca em risco a produtividade dos…",
-   "url": "https://folhaagricola.com.br/2026/05/21/manejo-especifico-focado-na-reducao-de-perdas-por-estresse-hidrico-na-citricultura-e-destaque-durante-a-expocitros-2026/",
-   "auto": true
-  },
-  {
-   "data": "2026-05-21",
    "titulo": "Mamão brasileiro: entre climas e fronteiras, a estratégia que transformou a produção sem pausa",
    "veiculo": "Campo Vivo",
    "orgao": "",
@@ -2804,6 +2813,22 @@
    ],
    "resumo": "Uma cultura sensível, depender de uma única região produtora foi um risco que o setor aprendeu a evitar",
    "url": "https://campovivo.com.br/apresentado-por-brapex/2026/05/21/mamao-brasileiro-entre-climas-e-fronteiras-a-estrategia-que-transformou-a-producao-sem-pausa/",
+   "auto": true
+  },
+  {
+   "data": "2026-05-21",
+   "titulo": "Manejo específico focado na redução de perdas por estresse hídrico na citricultura é destaque durante a Expocitros 2026",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "P&D",
+    "Clima"
+   ],
+   "resumo": "Tecnologias blindam pomares contra instabilidades climáticas, protegendo investimentos e garantindo a rentabilidade final para o produtor A citricultura brasileira enfrenta uma grande pressão no campo: o aumento constante das temperaturas, que coloca em risco a produtividade dos…",
+   "url": "https://folhaagricola.com.br/2026/05/21/manejo-especifico-focado-na-reducao-de-perdas-por-estresse-hidrico-na-citricultura-e-destaque-durante-a-expocitros-2026/",
    "auto": true
   },
   {
@@ -3440,6 +3465,21 @@
   },
   {
    "data": "2025-05-05",
+   "titulo": "Abertura de mercado na Índia para produtos cítricos brasileiros",
+   "veiculo": "Campo Vivo",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Mercado"
+   ],
+   "resumo": "Com este anúncio, o agronegócio brasileiro alcança 355 aberturas de mercado em 63 destinos desde o início de 2023",
+   "url": "https://campovivo.com.br/fruticultura/2025/05/05/abertura-de-mercado-na-india-para-produtos-citricos-brasileiros/",
+   "auto": true
+  },
+  {
+   "data": "2025-05-05",
    "titulo": "Preços do citrus ao produtor encerram abril em queda",
    "veiculo": "Folha Agrícola",
    "orgao": "",
@@ -3453,21 +3493,6 @@
    ],
    "resumo": "As entradas das laranjas das variedades precoces (como hamlim e westin) e das tangerinas poncã mantêm em queda as cotações da laranja pera no mercado de mesa (in natura). Além disso, os recuos nos preços pagos pela indústria reforçam o movimento de desvalorização da fruta.…",
    "url": "https://folhaagricola.com.br/2025/05/05/precos-do-citrus-ao-produtor-encerram-abril-em-queda/",
-   "auto": true
-  },
-  {
-   "data": "2025-05-05",
-   "titulo": "Abertura de mercado na Índia para produtos cítricos brasileiros",
-   "veiculo": "Campo Vivo",
-   "orgao": "",
-   "culturas": [
-    "Citros"
-   ],
-   "temas": [
-    "Mercado"
-   ],
-   "resumo": "Com este anúncio, o agronegócio brasileiro alcança 355 aberturas de mercado em 63 destinos desde o início de 2023",
-   "url": "https://campovivo.com.br/fruticultura/2025/05/05/abertura-de-mercado-na-india-para-produtos-citricos-brasileiros/",
    "auto": true
   },
   {
