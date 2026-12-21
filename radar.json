@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-19",
+ "atualizado": "2026-12-21",
  "metodo": "Curadoria manual + coleta automática diária nos feeds RSS dos veículos (canal geral e busca por cultura); cultura e tema por palavras-chave no título e no resumo.",
  "fontes": [
   "Canal Rural",
@@ -31,6 +31,9 @@
   "Canal Rural (busca “tangerina”): robots.txt não permite",
   "Canal Rural (busca “greening”): robots.txt não permite",
   "Canal Rural (busca “maracujá”): robots.txt não permite",
+  "Revista Campo & Negócios (busca “abacaxi”): IncompleteRead(0 bytes read)",
+  "Revista Campo & Negócios (busca “laranja”): IncompleteRead(0 bytes read)",
+  "Fundecitrus (feed geral): HTTP Error 522: <none>",
   "Conab (feed geral): HTTP Error 404: Not Found",
   "MAPA (feed geral): HTTP Error 404: Not Found",
   "Globo Rural (feed geral): not well-formed (invalid token): line 1, column 0",
@@ -77,6 +80,70 @@
   "Compre Rural (busca “maracujá”): robots.txt inacessível (o site pode estar bloqueando robôs)"
  ],
  "itens": [
+  {
+   "data": "2026-12-21",
+   "titulo": "Na roça, preços do mamão voltam a recuar, mas se sustentam no atacado",
+   "veiculo": "Campo Vivo",
+   "orgao": "",
+   "culturas": [
+    "Mamão"
+   ],
+   "temas": [
+    "Preços",
+    "Mercado"
+   ],
+   "resumo": "Fim de ano deverá desaquecer a demanda pela fruta",
+   "url": "https://campovivo.com.br/fruticultura/2026/12/21/na-roca-precos-do-mamao-voltam-a-recuar-mas-se-sustentam-no-atacado/",
+   "auto": true
+  },
+  {
+   "data": "2026-12-21",
+   "titulo": "Manipueira da mandioca vira adubo e gera R$ 7,9 milhões em SC",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Mandioca"
+   ],
+   "temas": [
+    "Preços"
+   ],
+   "resumo": "Iniciativa recupera engenhos paralisados no Sul catarinense e transforma resíduo tóxico em insumo agrícola valioso para as lavouras.",
+   "url": "https://folhaagricola.com.br/2026/12/21/residuo-toxico-da-mandioca-vira-adubo-e-gera-ganhos-de-r-79-milhoes/",
+   "auto": true
+  },
+  {
+   "data": "2026-12-20",
+   "titulo": "Mandioca: estudo eleva colheita a 70 toneladas por hectare",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Mandioca"
+   ],
+   "temas": [
+    "Produção",
+    "P&D"
+   ],
+   "resumo": "Conduzido em Minas Gerais, trabalho da Embrapa com a Uniube testa cultivares biofortificadas e opções para indústria, pecuária e bebidas.",
+   "url": "https://folhaagricola.com.br/2026/12/20/voce-viu-pesquisa-da-embrapa-eleva-produtividade-da-mandioca-em-5-vezes/",
+   "auto": true
+  },
+  {
+   "data": "2026-12-19",
+   "titulo": "Café, cacau e suco de laranja disparam na bolsa de Nova York",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Preços",
+    "Mercado",
+    "Clima"
+   ],
+   "resumo": "Mercado internacional de commodities agrícolas registra forte valorização impulsionado por fatores climáticos e cambiais.",
+   "url": "https://folhaagricola.com.br/2026/12/19/cafe-e-cacau-operam-em-forte-alta-na-bolsa-de-nova-york/",
+   "auto": true
+  },
   {
    "data": "2026-12-18",
    "titulo": "Cultivo de mandioca e abacaxi diversifica agricultura em Abaeté",
