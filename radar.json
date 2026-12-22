@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-21",
+ "atualizado": "2026-12-22",
  "metodo": "Curadoria manual + coleta automática diária nos feeds RSS dos veículos (canal geral e busca por cultura); cultura e tema por palavras-chave no título e no resumo.",
  "fontes": [
   "Canal Rural",
@@ -31,12 +31,8 @@
   "Canal Rural (busca “tangerina”): robots.txt não permite",
   "Canal Rural (busca “greening”): robots.txt não permite",
   "Canal Rural (busca “maracujá”): robots.txt não permite",
-  "Revista Campo & Negócios (busca “abacaxi”): IncompleteRead(0 bytes read)",
-  "Revista Campo & Negócios (busca “laranja”): IncompleteRead(0 bytes read)",
-  "Fundecitrus (feed geral): HTTP Error 522: <none>",
   "Conab (feed geral): HTTP Error 404: Not Found",
   "MAPA (feed geral): HTTP Error 404: Not Found",
-  "Globo Rural (feed geral): not well-formed (invalid token): line 1, column 0",
   "ND+ (busca “mandioca”): robots.txt não permite",
   "ND+ (busca “fécula”): robots.txt não permite",
   "ND+ (busca “aipim”): robots.txt não permite",
@@ -80,6 +76,39 @@
   "Compre Rural (busca “maracujá”): robots.txt inacessível (o site pode estar bloqueando robôs)"
  ],
  "itens": [
+  {
+   "data": "2026-12-22",
+   "titulo": "Preço da laranja para indústria cai 6,7%, e safra 2026/27 é revista para 267,45 milhões de caixas",
+   "veiculo": "Portal do Agronegócio",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Preços",
+    "Mercado",
+    "Produção",
+    "Clima"
+   ],
+   "resumo": "Caixa de 40,8 quilos recuou para R$ 27 com demanda fraca por suco e estoques elevados nos Estados Unidos. Chuvas aumentaram o peso dos frutos no cinturão citrícola, mas atrasaram a colheita.",
+   "url": "https://www.portaldoagronegocio.com.br/agricultura/fruticultura/noticias/preco-da-laranja-para-industria-cai-6-7-e-safra-2026-27-e-revista-para-267-45-milhoes-de-caixas",
+   "auto": true
+  },
+  {
+   "data": "2026-12-22",
+   "titulo": "ProteCitrus é essencial para atender às exigências dos mercados globais e fortalecer a competitividade da citricultura brasileira",
+   "veiculo": "Fundecitrus",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Mercado"
+   ],
+   "resumo": "A ProteCitrus (Produtos para Proteção da Citricultura) reúne informações e orientações para auxiliar os citricultores na escolha de defensivos agrícolas que atendam às regulamentações não somente no Brasil, mas também nos principais mercados globais importadores de suco de…",
+   "url": "https://www.fundecitrus.com.br/noticias/protecitrus-e-essencial-para-atender-as-exigencias-dos-mercados-globais-e-fortalecer-a-competitividade-da-citricultura-brasileira/",
+   "auto": true
+  },
   {
    "data": "2026-12-21",
    "titulo": "Na roça, preços do mamão voltam a recuar, mas se sustentam no atacado",
@@ -178,22 +207,6 @@
   },
   {
    "data": "2026-12-18",
-   "titulo": "Exportações brasileiras de limões e limas caem 7,7%, mas receita cresce 5,9% e se aproxima de recorde",
-   "veiculo": "Portal do Agronegócio",
-   "orgao": "",
-   "culturas": [
-    "Citros"
-   ],
-   "temas": [
-    "Preços",
-    "Mercado"
-   ],
-   "resumo": "Embarques somaram 175,14 mil toneladas entre janeiro e novembro de 2026, enquanto faturamento atingiu US$ 197,58 milhões, impulsionado pela valorização das frutas no mercado internacional",
-   "url": "https://www.portaldoagronegocio.com.br/agricultura/fruticultura/noticias/exportacoes-brasileiras-de-limoes-e-limas-caem-7-7-mas-receita-cresce-5-9-e-se-aproxima-de-recorde",
-   "auto": true
-  },
-  {
-   "data": "2026-12-18",
    "titulo": "Fundecitrus Podcast aborda a importância da ProteCitrus para a citricultura",
    "veiculo": "Fundecitrus",
    "orgao": "",
@@ -206,6 +219,39 @@
    ],
    "resumo": "O 83º episódio do Fundecitrus Podcast destaca a importância da ProteCitrus – Produtos para Proteção da Citricultura, programa que orienta os produtores sobre o uso de defensivos agrícolas em conformidade com as exigências dos mercados internacionais. A conversa reúne Geraldo…",
    "url": "https://www.fundecitrus.com.br/noticias/fundecitrus-podcast-aborda-a-importancia-da-protecitrus-para-a-citricultura/",
+   "auto": true
+  },
+  {
+   "data": "2026-12-18",
+   "titulo": "Exportações de limões recuam em volume, mas receita aumenta",
+   "veiculo": "Globo Rural",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Preços",
+    "Mercado",
+    "P&D"
+   ],
+   "resumo": "As exportações brasileiras de limões e limas diminuíram em volume entre janeiro e novembro de 2026, mas a receita avançou no mesmo período. Segundo dados do Comex Stat, analisados pelo Centro de Estudos Avançados em Economia Aplicada (Cepea), os embarques somaram 175,14 mil…",
+   "url": "https://globorural.globo.com/agricultura/laranja/noticia/2026/12/exportacoes-de-limoes-recuam-em-volume-mas-receita-aumenta.ghtml",
+   "auto": true
+  },
+  {
+   "data": "2026-12-18",
+   "titulo": "Exportações brasileiras de limões e limas caem 7,7%, mas receita cresce 5,9% e se aproxima de recorde",
+   "veiculo": "Portal do Agronegócio",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Preços",
+    "Mercado"
+   ],
+   "resumo": "Embarques somaram 175,14 mil toneladas entre janeiro e novembro de 2026, enquanto faturamento atingiu US$ 197,58 milhões, impulsionado pela valorização das frutas no mercado internacional",
+   "url": "https://www.portaldoagronegocio.com.br/agricultura/fruticultura/noticias/exportacoes-brasileiras-de-limoes-e-limas-caem-7-7-mas-receita-cresce-5-9-e-se-aproxima-de-recorde",
    "auto": true
   },
   {
