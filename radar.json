@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-23",
+ "atualizado": "2026-12-24",
  "metodo": "Curadoria manual + coleta automática diária nos feeds RSS dos veículos (canal geral e busca por cultura); cultura e tema por palavras-chave no título e no resumo.",
  "fontes": [
   "Canal Rural",
@@ -31,20 +31,6 @@
   "Canal Rural (busca “tangerina”): robots.txt não permite",
   "Canal Rural (busca “greening”): robots.txt não permite",
   "Canal Rural (busca “maracujá”): robots.txt não permite",
-  "Campo Vivo (feed geral): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "Campo Vivo (busca “mandioca”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "Campo Vivo (busca “fécula”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "Campo Vivo (busca “aipim”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "Campo Vivo (busca “macaxeira”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "Campo Vivo (busca “banana”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "Campo Vivo (busca “abacaxi”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "Campo Vivo (busca “mamão”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "Campo Vivo (busca “laranja”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "Campo Vivo (busca “citros”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "Campo Vivo (busca “limão”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "Campo Vivo (busca “tangerina”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "Campo Vivo (busca “greening”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "Campo Vivo (busca “maracujá”): robots.txt inacessível (o site pode estar bloqueando robôs)",
   "Folha Agrícola (feed geral): HTTP Error 415: Unsupported Media Type",
   "Folha Agrícola (busca “mandioca”): HTTP Error 415: Unsupported Media Type",
   "Folha Agrícola (busca “fécula”): HTTP Error 415: Unsupported Media Type",
@@ -59,52 +45,23 @@
   "Folha Agrícola (busca “tangerina”): HTTP Error 415: Unsupported Media Type",
   "Folha Agrícola (busca “greening”): HTTP Error 415: Unsupported Media Type",
   "Folha Agrícola (busca “maracujá”): HTTP Error 415: Unsupported Media Type",
-  "Revista Campo & Negócios (feed geral): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "Revista Campo & Negócios (busca “mandioca”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "Revista Campo & Negócios (busca “fécula”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "Revista Campo & Negócios (busca “aipim”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "Revista Campo & Negócios (busca “macaxeira”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "Revista Campo & Negócios (busca “banana”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "Revista Campo & Negócios (busca “abacaxi”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "Revista Campo & Negócios (busca “mamão”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "Revista Campo & Negócios (busca “laranja”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "Revista Campo & Negócios (busca “citros”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "Revista Campo & Negócios (busca “limão”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "Revista Campo & Negócios (busca “tangerina”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "Revista Campo & Negócios (busca “greening”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "Revista Campo & Negócios (busca “maracujá”): robots.txt inacessível (o site pode estar bloqueando robôs)",
   "Fundecitrus (feed geral): HTTP Error 415: Unsupported Media Type",
-  "Abrafrutas (feed geral): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "Abrafrutas (busca “mandioca”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "Abrafrutas (busca “fécula”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "Abrafrutas (busca “aipim”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "Abrafrutas (busca “macaxeira”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "Abrafrutas (busca “banana”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "Abrafrutas (busca “abacaxi”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "Abrafrutas (busca “mamão”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "Abrafrutas (busca “laranja”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "Abrafrutas (busca “citros”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "Abrafrutas (busca “limão”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "Abrafrutas (busca “tangerina”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "Abrafrutas (busca “greening”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "Abrafrutas (busca “maracujá”): robots.txt inacessível (o site pode estar bloqueando robôs)",
   "Conab (feed geral): HTTP Error 404: Not Found",
   "MAPA (feed geral): HTTP Error 404: Not Found",
   "Globo Rural (feed geral): not well-formed (invalid token): line 1, column 0",
-  "ND+ (feed geral): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "ND+ (busca “mandioca”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "ND+ (busca “fécula”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "ND+ (busca “aipim”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "ND+ (busca “macaxeira”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "ND+ (busca “banana”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "ND+ (busca “abacaxi”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "ND+ (busca “mamão”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "ND+ (busca “laranja”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "ND+ (busca “citros”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "ND+ (busca “limão”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "ND+ (busca “tangerina”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "ND+ (busca “greening”): robots.txt inacessível (o site pode estar bloqueando robôs)",
-  "ND+ (busca “maracujá”): robots.txt inacessível (o site pode estar bloqueando robôs)",
+  "ND+ (busca “mandioca”): robots.txt não permite",
+  "ND+ (busca “fécula”): robots.txt não permite",
+  "ND+ (busca “aipim”): robots.txt não permite",
+  "ND+ (busca “macaxeira”): robots.txt não permite",
+  "ND+ (busca “banana”): robots.txt não permite",
+  "ND+ (busca “abacaxi”): robots.txt não permite",
+  "ND+ (busca “mamão”): robots.txt não permite",
+  "ND+ (busca “laranja”): robots.txt não permite",
+  "ND+ (busca “citros”): robots.txt não permite",
+  "ND+ (busca “limão”): robots.txt não permite",
+  "ND+ (busca “tangerina”): robots.txt não permite",
+  "ND+ (busca “greening”): robots.txt não permite",
+  "ND+ (busca “maracujá”): robots.txt não permite",
   "Agroportal (Portugal) (feed geral): robots.txt inacessível (o site pode estar bloqueando robôs)",
   "Agroportal (Portugal) (busca “mandioca”): robots.txt inacessível (o site pode estar bloqueando robôs)",
   "Agroportal (Portugal) (busca “fécula”): robots.txt inacessível (o site pode estar bloqueando robôs)",
@@ -1354,6 +1311,21 @@
   },
   {
    "data": "2026-11-12",
+   "titulo": "Estoques de suco de laranja crescem 161,9% e somam 383,2 mil toneladas",
+   "veiculo": "Revista Campo & Negócios",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Mercado"
+   ],
+   "resumo": "Os estoques globais de suco de laranja brasileiro em poder das empresas associadas à CitrusBR chegaram a 383,2 mil toneladas em 30 de junho de 2026, em FCOJ equivalente a […]",
+   "url": "https://campoenegocios.com/estoques-de-suco-de-laranja-crescem-1619-e-somam-3832-mil-toneladas/",
+   "auto": true
+  },
+  {
+   "data": "2026-11-12",
    "titulo": "Colheita da mandioca supera 80% no Paraná e preços ao produtor sobem 7%",
    "veiculo": "Folha Agrícola",
    "orgao": "",
@@ -1366,21 +1338,6 @@
    ],
    "resumo": "A colheita da mandioca já ultrapassou 80% da área de plantio no Paraná, enquanto os preços recebidos pelos produtores registraram alta de aproximadamente 7% em outubro, na comparação com o mesmo mês de 2025. O cenário desta cultura integra o Boletim Conjuntural da semana,…",
    "url": "https://folhaagricola.com.br/2026/11/12/colheita-da-mandioca-supera-80-no-parana-e-precos-ao-produtor-sobem-7/",
-   "auto": true
-  },
-  {
-   "data": "2026-11-12",
-   "titulo": "Estoques de suco de laranja crescem 161,9% e somam 383,2 mil toneladas",
-   "veiculo": "Revista Campo & Negócios",
-   "orgao": "",
-   "culturas": [
-    "Citros"
-   ],
-   "temas": [
-    "Mercado"
-   ],
-   "resumo": "Os estoques globais de suco de laranja brasileiro em poder das empresas associadas à CitrusBR chegaram a 383,2 mil toneladas em 30 de junho de 2026, em FCOJ equivalente a […]",
-   "url": "https://campoenegocios.com/estoques-de-suco-de-laranja-crescem-1619-e-somam-3832-mil-toneladas/",
    "auto": true
   },
   {
@@ -2261,6 +2218,21 @@
    "auto": true
   },
   {
+   "data": "2026-08-26",
+   "titulo": "Greening ameaça oferta de limão e exige atenção redobrada aos pomares",
+   "veiculo": "Revista Campo & Negócios",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Sanidade"
+   ],
+   "resumo": "Brasil está entre os maiores produtores mundiais da fruta, enquanto doença sem cura causada por psilídeo pode levar à erradicação de plantas infectadas.",
+   "url": "https://campoenegocios.com/greening-ameaca-oferta-de-limao-e-exige-atencao-redobrada-aos-pomares/",
+   "auto": true
+  },
+  {
    "data": "2026-08-25",
    "titulo": "Greening continua desafiando citricultores brasileiros, exigindo ação rápida para proteção de pomares",
    "veiculo": "Folha Agrícola",
@@ -2288,21 +2260,6 @@
    ],
    "resumo": "Programa de melhoramento na Austrália desenvolve variedades de maracujá roxo com colheita mais longa.",
    "url": "https://comprerural.com/trends/cientistas-levam-mais-de-20-anos-para-criar-maracuja-roxo-capaz-de-ser-produzido-durante-nove-meses-do-ano/"
-  },
-  {
-   "data": "2026-08-24",
-   "titulo": "Greening ameaça oferta de limão e exige atenção redobrada aos pomares",
-   "veiculo": "Folha Agrícola",
-   "orgao": "",
-   "culturas": [
-    "Citros"
-   ],
-   "temas": [
-    "Sanidade"
-   ],
-   "resumo": "Brasil está entre os maiores produtores mundiais da fruta, enquanto doença sem cura causada por psilídeo pode levar à erradicação de plantas infectadas O Brasil está entre os maiores produtores mundiais de limão, mas a citricultura enfrenta desafios para manter a oferta diante…",
-   "url": "https://folhaagricola.com.br/2026/08/24/greening-ameaca-oferta-de-limao-e-exige-atencao-redobrada-aos-pomares/",
-   "auto": true
   },
   {
    "data": "2026-08-24",
@@ -2614,6 +2571,21 @@
    "url": "https://www.noticiasagricolas.com.br/noticias/hortifruti/425051-el-nino-deve-impactar-producao-e-comercializacao-de-frutas-na-america-do-sul-e-elevar-volatilidade-da-oferta.amp.html"
   },
   {
+   "data": "2026-07-17",
+   "titulo": "Greening avança nos laranjais e desafia a citricultura brasileira",
+   "veiculo": "Revista Campo & Negócios",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Sanidade"
+   ],
+   "resumo": "Soluções voltadas ao equilíbrio fisiológico e nutricional dos pomares ajudam produtores a enfrentar uma das principais ameaças dos citros.",
+   "url": "https://campoenegocios.com/greening-avanca-nos-laranjais-e-desafia-a-citricultura-brasileira/",
+   "auto": true
+  },
+  {
    "data": "2026-07-16",
    "titulo": "Suco de laranja brasileiro fica fora da nova sobretaxa de 25% dos EUA",
    "veiculo": "Notícias Agrícolas",
@@ -2694,37 +2666,6 @@
   },
   {
    "data": "2026-07-08",
-   "titulo": "Suco de laranja: receita com exportações recua 30%",
-   "veiculo": "Folha Agrícola",
-   "orgao": "",
-   "culturas": [
-    "Citros"
-   ],
-   "temas": [
-    "Preços",
-    "Mercado"
-   ],
-   "resumo": "Estados Unidos ultrapassam a União Europeia e se consolidam como principal destino individual do suco brasileiro; receita total soma US$ 2,38 bilhões A queda na demanda global por suco de laranja impactou os resultados das exportações brasileiras, que encerram a safra 2025/2026…",
-   "url": "https://folhaagricola.com.br/2026/07/08/suco-de-laranja-receita-com-exportacoes-recua-30/",
-   "auto": true
-  },
-  {
-   "data": "2026-07-08",
-   "titulo": "Greening avança nos laranjais e desafia a citricultura brasileira",
-   "veiculo": "Folha Agrícola",
-   "orgao": "",
-   "culturas": [
-    "Citros"
-   ],
-   "temas": [
-    "Sanidade"
-   ],
-   "resumo": "Soluções voltadas ao equilíbrio fisiológico e nutricional dos pomares ajudam produtores a enfrentar uma das principais ameaças dos citros Quem caminha pelas linhas de um laranjal no interior de São Paulo pode não notar à primeira vista, mas o cinturão citrícola brasileiro trava…",
-   "url": "https://folhaagricola.com.br/2026/07/08/greening-avanca-nos-laranjais-e-desafia-a-citricultura-brasileira/",
-   "auto": true
-  },
-  {
-   "data": "2026-07-08",
    "titulo": "Prazo para entregar Relatório Cancro/Greening termina em 15 de julho",
    "veiculo": "Revista Campo & Negócios",
    "orgao": "",
@@ -2752,6 +2693,22 @@
    ],
    "resumo": "Dados da CitrusBR mostram estabilidade no volume embarcado, queda na receita e mudança no ranking dos principais mercados compradores do suco brasileiro.",
    "url": "https://campoenegocios.com/exportacoes-suco-laranja-safra-2025-26/",
+   "auto": true
+  },
+  {
+   "data": "2026-07-08",
+   "titulo": "Suco de laranja: receita com exportações recua 30%",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Preços",
+    "Mercado"
+   ],
+   "resumo": "Estados Unidos ultrapassam a União Europeia e se consolidam como principal destino individual do suco brasileiro; receita total soma US$ 2,38 bilhões A queda na demanda global por suco de laranja impactou os resultados das exportações brasileiras, que encerram a safra 2025/2026…",
+   "url": "https://folhaagricola.com.br/2026/07/08/suco-de-laranja-receita-com-exportacoes-recua-30/",
    "auto": true
   },
   {
