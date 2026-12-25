@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-24",
+ "atualizado": "2026-12-25",
  "metodo": "Curadoria manual + coleta automática diária nos feeds RSS dos veículos (canal geral e busca por cultura); cultura e tema por palavras-chave no título e no resumo.",
  "fontes": [
   "Canal Rural",
@@ -31,21 +31,6 @@
   "Canal Rural (busca “tangerina”): robots.txt não permite",
   "Canal Rural (busca “greening”): robots.txt não permite",
   "Canal Rural (busca “maracujá”): robots.txt não permite",
-  "Folha Agrícola (feed geral): HTTP Error 415: Unsupported Media Type",
-  "Folha Agrícola (busca “mandioca”): HTTP Error 415: Unsupported Media Type",
-  "Folha Agrícola (busca “fécula”): HTTP Error 415: Unsupported Media Type",
-  "Folha Agrícola (busca “aipim”): HTTP Error 415: Unsupported Media Type",
-  "Folha Agrícola (busca “macaxeira”): HTTP Error 415: Unsupported Media Type",
-  "Folha Agrícola (busca “banana”): HTTP Error 415: Unsupported Media Type",
-  "Folha Agrícola (busca “abacaxi”): HTTP Error 415: Unsupported Media Type",
-  "Folha Agrícola (busca “mamão”): HTTP Error 415: Unsupported Media Type",
-  "Folha Agrícola (busca “laranja”): HTTP Error 415: Unsupported Media Type",
-  "Folha Agrícola (busca “citros”): HTTP Error 415: Unsupported Media Type",
-  "Folha Agrícola (busca “limão”): HTTP Error 415: Unsupported Media Type",
-  "Folha Agrícola (busca “tangerina”): HTTP Error 415: Unsupported Media Type",
-  "Folha Agrícola (busca “greening”): HTTP Error 415: Unsupported Media Type",
-  "Folha Agrícola (busca “maracujá”): HTTP Error 415: Unsupported Media Type",
-  "Fundecitrus (feed geral): HTTP Error 415: Unsupported Media Type",
   "Conab (feed geral): HTTP Error 404: Not Found",
   "MAPA (feed geral): HTTP Error 404: Not Found",
   "Globo Rural (feed geral): not well-formed (invalid token): line 1, column 0",
@@ -93,6 +78,69 @@
  ],
  "itens": [
   {
+   "data": "2026-12-25",
+   "titulo": "Resíduos da mandioca ganham novas aplicações para a indústria",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Mandioca"
+   ],
+   "temas": [
+    "Mercado"
+   ],
+   "resumo": "Os resíduos da mandioca, que hoje representam um custo para a indústria de processamento, se tornarão matéria-prima para novos produtos. Essa é…",
+   "url": "https://folhaagricola.com.br/2026/12/25/residuos-da-mandioca-ganham-novas-aplicacoes-para-a-industria/",
+   "auto": true
+  },
+  {
+   "data": "2026-12-24",
+   "titulo": "Preço do café dispara 5% em Nova York com temor de quebra na próxima safra brasileira",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Preços",
+    "Produção"
+   ],
+   "resumo": "Açúcar também registra ganhos na bolsa internacional, enquanto suco de laranja, algodão e cacau fecham o dia em baixa.",
+   "url": "https://folhaagricola.com.br/2026/12/24/mercado-antecipa-possivel-recuo-na-safra-de-cafe-e-preco-sobe-5-em-nova-york/",
+   "auto": true
+  },
+  {
+   "data": "2026-12-23",
+   "titulo": "Café e açúcar sobem em Nova York nesta quarta-feira",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Preços"
+   ],
+   "resumo": "Contratos agrícolas registram movimentos mistos, com avanços do cacau e recuo nas cotações de algodão e suco de laranja.",
+   "url": "https://folhaagricola.com.br/2026/12/23/cafe-sobe-na-abertura-na-bolsa-de-nova-york/",
+   "auto": true
+  },
+  {
+   "data": "2026-12-23",
+   "titulo": "Uvda aponta queda na safra de laranja brasileira para 2026/27 com fim do El Niño",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Mercado",
+    "Produção",
+    "Clima"
+   ],
+   "resumo": "Mudanças climáticas e transição para o La Niña impactam a colheita nacional, enquanto o mercado interno registra alta no consumo da fruta.",
+   "url": "https://folhaagricola.com.br/2026/12/23/usda-ve-safra-de-laranja-menor-no-brasil-com-fim-do-el-nino-em-vista/",
+   "auto": true
+  },
+  {
    "data": "2026-12-23",
    "titulo": "Exportações do agronegócio paulista caem 9,9% em novembro, pressionadas por açúcar e suco de laranja",
    "veiculo": "Portal do Agronegócio",
@@ -105,6 +153,66 @@
    ],
    "resumo": "Vendas externas do agro de São Paulo somam US$ 2,1 bilhões no mês e acumulam retração de 6,8% em 2026; embarques de milho e soja registram forte crescimento, mas não compensam as perdas dos principais produtos da pauta exportadora",
    "url": "https://www.portaldoagronegocio.com.br/politica-rural/governo/noticias/exportacoes-do-agronegocio-paulista-caem-9-9-em-novembro-pressionadas-por-acucar-e-suco-de-laranja",
+   "auto": true
+  },
+  {
+   "data": "2026-12-23",
+   "titulo": "Fundecitrus Podcast faz retrospectiva de 2026 e discute perspectivas para a citricultura em 2027",
+   "veiculo": "Fundecitrus",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Mercado"
+   ],
+   "resumo": "O que marcou a citricultura brasileira em 2026 e quais são as perspectivas para os próximos anos? No 82º episódio do Fundecitrus Podcast, o último do ano, o diretor-executivo da instituição, Juliano Ayres, faz um balanço dos principais acontecimentos do setor e analisa os…",
+   "url": "https://www.fundecitrus.com.br/noticias/fundecitrus-podcast-faz-retrospectiva-de-2026-e-discute-perspectivas-para-a-citricultura-em-2027/",
+   "auto": true
+  },
+  {
+   "data": "2026-12-23",
+   "titulo": "Fundecitrus tem vaga aberta de Treinamento Técnico (TT-III) na área de Biotecnologia de Citros",
+   "veiculo": "Fundecitrus",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "P&D"
+   ],
+   "resumo": "O Fundecitrus está com processo seletivo aberto para 1 (uma) Bolsa de Treinamento Técnico nível 3(TT-III) da FAPESP na área de Biotecnologia de Citros, na cidade de Araraquara (SP), em regime integral (40 horas semanais) e dedicação exclusiva. O valor mensal da bolsa TT-III é de…",
+   "url": "https://www.fundecitrus.com.br/noticias/fundecitrus-tem-vaga-aberta-de-treinamento-tecnico-tt-iii-na-area-de-biotecnologia-de-citros/",
+   "auto": true
+  },
+  {
+   "data": "2026-12-22",
+   "titulo": "Avalia Psilídeo: quatro regiões do cinturão citrícola têm nova atualização da plataforma",
+   "veiculo": "Fundecitrus",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Sanidade"
+   ],
+   "resumo": "O Fundecitrus disponibilizou, nesta terça-feira (22), a 32ª atualização do Avalia Psilídeo. A ferramenta auxilia o citricultor na tomada de decisão ao apresentar informações sobre a eficácia de inseticidas no controle do psilídeo. A nova atualização reúne dados de cinco…",
+   "url": "https://www.fundecitrus.com.br/noticias/avalia-psilideo-quatro-regioes-do-cinturao-citricola-tem-nova-atualizacao-da-plataforma/",
+   "auto": true
+  },
+  {
+   "data": "2026-12-22",
+   "titulo": "ProteCitrus é essencial para atender às exigências dos mercados globais e fortalecer a competitividade da citricultura brasileira",
+   "veiculo": "Fundecitrus",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Mercado"
+   ],
+   "resumo": "A ProteCitrus (Produtos para Proteção da Citricultura) reúne informações e orientações para auxiliar os citricultores na escolha de defensivos agrícolas que atendam às regulamentações não somente no Brasil, mas também nos principais mercados globais importadores de suco de…",
+   "url": "https://www.fundecitrus.com.br/noticias/protecitrus-e-essencial-para-atender-as-exigencias-dos-mercados-globais-e-fortalecer-a-competitividade-da-citricultura-brasileira/",
    "auto": true
   },
   {
@@ -123,21 +231,6 @@
    ],
    "resumo": "Caixa de 40,8 quilos recuou para R$ 27 com demanda fraca por suco e estoques elevados nos Estados Unidos. Chuvas aumentaram o peso dos frutos no cinturão citrícola, mas atrasaram a colheita.",
    "url": "https://www.portaldoagronegocio.com.br/agricultura/fruticultura/noticias/preco-da-laranja-para-industria-cai-6-7-e-safra-2026-27-e-revista-para-267-45-milhoes-de-caixas",
-   "auto": true
-  },
-  {
-   "data": "2026-12-22",
-   "titulo": "ProteCitrus é essencial para atender às exigências dos mercados globais e fortalecer a competitividade da citricultura brasileira",
-   "veiculo": "Fundecitrus",
-   "orgao": "",
-   "culturas": [
-    "Citros"
-   ],
-   "temas": [
-    "Mercado"
-   ],
-   "resumo": "A ProteCitrus (Produtos para Proteção da Citricultura) reúne informações e orientações para auxiliar os citricultores na escolha de defensivos agrícolas que atendam às regulamentações não somente no Brasil, mas também nos principais mercados globais importadores de suco de…",
-   "url": "https://www.fundecitrus.com.br/noticias/protecitrus-e-essencial-para-atender-as-exigencias-dos-mercados-globais-e-fortalecer-a-competitividade-da-citricultura-brasileira/",
    "auto": true
   },
   {
@@ -1311,21 +1404,6 @@
   },
   {
    "data": "2026-11-12",
-   "titulo": "Estoques de suco de laranja crescem 161,9% e somam 383,2 mil toneladas",
-   "veiculo": "Revista Campo & Negócios",
-   "orgao": "",
-   "culturas": [
-    "Citros"
-   ],
-   "temas": [
-    "Mercado"
-   ],
-   "resumo": "Os estoques globais de suco de laranja brasileiro em poder das empresas associadas à CitrusBR chegaram a 383,2 mil toneladas em 30 de junho de 2026, em FCOJ equivalente a […]",
-   "url": "https://campoenegocios.com/estoques-de-suco-de-laranja-crescem-1619-e-somam-3832-mil-toneladas/",
-   "auto": true
-  },
-  {
-   "data": "2026-11-12",
    "titulo": "Colheita da mandioca supera 80% no Paraná e preços ao produtor sobem 7%",
    "veiculo": "Folha Agrícola",
    "orgao": "",
@@ -1338,6 +1416,21 @@
    ],
    "resumo": "A colheita da mandioca já ultrapassou 80% da área de plantio no Paraná, enquanto os preços recebidos pelos produtores registraram alta de aproximadamente 7% em outubro, na comparação com o mesmo mês de 2025. O cenário desta cultura integra o Boletim Conjuntural da semana,…",
    "url": "https://folhaagricola.com.br/2026/11/12/colheita-da-mandioca-supera-80-no-parana-e-precos-ao-produtor-sobem-7/",
+   "auto": true
+  },
+  {
+   "data": "2026-11-12",
+   "titulo": "Estoques de suco de laranja crescem 161,9% e somam 383,2 mil toneladas",
+   "veiculo": "Revista Campo & Negócios",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Mercado"
+   ],
+   "resumo": "Os estoques globais de suco de laranja brasileiro em poder das empresas associadas à CitrusBR chegaram a 383,2 mil toneladas em 30 de junho de 2026, em FCOJ equivalente a […]",
+   "url": "https://campoenegocios.com/estoques-de-suco-de-laranja-crescem-1619-e-somam-3832-mil-toneladas/",
    "auto": true
   },
   {
@@ -2218,21 +2311,6 @@
    "auto": true
   },
   {
-   "data": "2026-08-26",
-   "titulo": "Greening ameaça oferta de limão e exige atenção redobrada aos pomares",
-   "veiculo": "Revista Campo & Negócios",
-   "orgao": "",
-   "culturas": [
-    "Citros"
-   ],
-   "temas": [
-    "Sanidade"
-   ],
-   "resumo": "Brasil está entre os maiores produtores mundiais da fruta, enquanto doença sem cura causada por psilídeo pode levar à erradicação de plantas infectadas.",
-   "url": "https://campoenegocios.com/greening-ameaca-oferta-de-limao-e-exige-atencao-redobrada-aos-pomares/",
-   "auto": true
-  },
-  {
    "data": "2026-08-25",
    "titulo": "Greening continua desafiando citricultores brasileiros, exigindo ação rápida para proteção de pomares",
    "veiculo": "Folha Agrícola",
@@ -2260,6 +2338,21 @@
    ],
    "resumo": "Programa de melhoramento na Austrália desenvolve variedades de maracujá roxo com colheita mais longa.",
    "url": "https://comprerural.com/trends/cientistas-levam-mais-de-20-anos-para-criar-maracuja-roxo-capaz-de-ser-produzido-durante-nove-meses-do-ano/"
+  },
+  {
+   "data": "2026-08-24",
+   "titulo": "Greening ameaça oferta de limão e exige atenção redobrada aos pomares",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Sanidade"
+   ],
+   "resumo": "Brasil está entre os maiores produtores mundiais da fruta, enquanto doença sem cura causada por psilídeo pode levar à erradicação de plantas infectadas O Brasil está entre os maiores produtores mundiais de limão, mas a citricultura enfrenta desafios para manter a oferta diante…",
+   "url": "https://folhaagricola.com.br/2026/08/24/greening-ameaca-oferta-de-limao-e-exige-atencao-redobrada-aos-pomares/",
+   "auto": true
   },
   {
    "data": "2026-08-24",
@@ -2571,21 +2664,6 @@
    "url": "https://www.noticiasagricolas.com.br/noticias/hortifruti/425051-el-nino-deve-impactar-producao-e-comercializacao-de-frutas-na-america-do-sul-e-elevar-volatilidade-da-oferta.amp.html"
   },
   {
-   "data": "2026-07-17",
-   "titulo": "Greening avança nos laranjais e desafia a citricultura brasileira",
-   "veiculo": "Revista Campo & Negócios",
-   "orgao": "",
-   "culturas": [
-    "Citros"
-   ],
-   "temas": [
-    "Sanidade"
-   ],
-   "resumo": "Soluções voltadas ao equilíbrio fisiológico e nutricional dos pomares ajudam produtores a enfrentar uma das principais ameaças dos citros.",
-   "url": "https://campoenegocios.com/greening-avanca-nos-laranjais-e-desafia-a-citricultura-brasileira/",
-   "auto": true
-  },
-  {
    "data": "2026-07-16",
    "titulo": "Suco de laranja brasileiro fica fora da nova sobretaxa de 25% dos EUA",
    "veiculo": "Notícias Agrícolas",
@@ -2666,6 +2744,37 @@
   },
   {
    "data": "2026-07-08",
+   "titulo": "Suco de laranja: receita com exportações recua 30%",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Preços",
+    "Mercado"
+   ],
+   "resumo": "Estados Unidos ultrapassam a União Europeia e se consolidam como principal destino individual do suco brasileiro; receita total soma US$ 2,38 bilhões A queda na demanda global por suco de laranja impactou os resultados das exportações brasileiras, que encerram a safra 2025/2026…",
+   "url": "https://folhaagricola.com.br/2026/07/08/suco-de-laranja-receita-com-exportacoes-recua-30/",
+   "auto": true
+  },
+  {
+   "data": "2026-07-08",
+   "titulo": "Greening avança nos laranjais e desafia a citricultura brasileira",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Sanidade"
+   ],
+   "resumo": "Soluções voltadas ao equilíbrio fisiológico e nutricional dos pomares ajudam produtores a enfrentar uma das principais ameaças dos citros Quem caminha pelas linhas de um laranjal no interior de São Paulo pode não notar à primeira vista, mas o cinturão citrícola brasileiro trava…",
+   "url": "https://folhaagricola.com.br/2026/07/08/greening-avanca-nos-laranjais-e-desafia-a-citricultura-brasileira/",
+   "auto": true
+  },
+  {
+   "data": "2026-07-08",
    "titulo": "Prazo para entregar Relatório Cancro/Greening termina em 15 de julho",
    "veiculo": "Revista Campo & Negócios",
    "orgao": "",
@@ -2693,22 +2802,6 @@
    ],
    "resumo": "Dados da CitrusBR mostram estabilidade no volume embarcado, queda na receita e mudança no ranking dos principais mercados compradores do suco brasileiro.",
    "url": "https://campoenegocios.com/exportacoes-suco-laranja-safra-2025-26/",
-   "auto": true
-  },
-  {
-   "data": "2026-07-08",
-   "titulo": "Suco de laranja: receita com exportações recua 30%",
-   "veiculo": "Folha Agrícola",
-   "orgao": "",
-   "culturas": [
-    "Citros"
-   ],
-   "temas": [
-    "Preços",
-    "Mercado"
-   ],
-   "resumo": "Estados Unidos ultrapassam a União Europeia e se consolidam como principal destino individual do suco brasileiro; receita total soma US$ 2,38 bilhões A queda na demanda global por suco de laranja impactou os resultados das exportações brasileiras, que encerram a safra 2025/2026…",
-   "url": "https://folhaagricola.com.br/2026/07/08/suco-de-laranja-receita-com-exportacoes-recua-30/",
    "auto": true
   },
   {
