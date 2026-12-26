@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-25",
+ "atualizado": "2026-12-26",
  "metodo": "Curadoria manual + coleta automática diária nos feeds RSS dos veículos (canal geral e busca por cultura); cultura e tema por palavras-chave no título e no resumo.",
  "fontes": [
   "Canal Rural",
@@ -77,6 +77,23 @@
   "Compre Rural (busca “maracujá”): robots.txt inacessível (o site pode estar bloqueando robôs)"
  ],
  "itens": [
+  {
+   "data": "2026-12-26",
+   "titulo": "Ferramenta gratuita da Embrapa ajuda citricultores a combater o greening",
+   "veiculo": "Canal Rural",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "P&D",
+    "Agricultura digital",
+    "Sanidade"
+   ],
+   "resumo": "lataforma desenvolvida em parceria com o Fundecitrus utiliza inteligência artificial para mapear o risco de ocorrência do inseto transmissor",
+   "url": "https://www.canalrural.com.br/agricultura/ferramenta-gratuita-da-embrapa-ajuda-citricultores-a-combater-o-greening/",
+   "auto": true
+  },
   {
    "data": "2026-12-25",
    "titulo": "Resíduos da mandioca ganham novas aplicações para a indústria",
