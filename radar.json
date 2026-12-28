@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-26",
+ "atualizado": "2026-12-28",
  "metodo": "Curadoria manual + coleta automática diária nos feeds RSS dos veículos (canal geral e busca por cultura); cultura e tema por palavras-chave no título e no resumo.",
  "fontes": [
   "Canal Rural",
@@ -33,7 +33,6 @@
   "Canal Rural (busca “maracujá”): robots.txt não permite",
   "Conab (feed geral): HTTP Error 404: Not Found",
   "MAPA (feed geral): HTTP Error 404: Not Found",
-  "Globo Rural (feed geral): not well-formed (invalid token): line 1, column 0",
   "ND+ (busca “mandioca”): robots.txt não permite",
   "ND+ (busca “fécula”): robots.txt não permite",
   "ND+ (busca “aipim”): robots.txt não permite",
@@ -77,6 +76,70 @@
   "Compre Rural (busca “maracujá”): robots.txt inacessível (o site pode estar bloqueando robôs)"
  ],
  "itens": [
+  {
+   "data": "2026-12-28",
+   "titulo": "Mercado de citros tem desempenho oposto em 2026 no Brasil",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Mercado"
+   ],
+   "resumo": "Enquanto a laranja sofre com baixa demanda industrial, a escassez de oferta elevou a lima ácida tahiti a patamares nunca vistos antes.",
+   "url": "https://folhaagricola.com.br/2026/12/28/citros-cepea-cotacoes-da-laranja-recuam-enquanto-tahiti-atinge-recordes/",
+   "auto": true
+  },
+  {
+   "data": "2026-12-28",
+   "titulo": "Preço da mandioca reage no segundo semestre de 2026 com demanda firme e moagem recorde nas indústrias",
+   "veiculo": "Portal do Agronegócio",
+   "orgao": "",
+   "culturas": [
+    "Mandioca"
+   ],
+   "temas": [
+    "Preços",
+    "Mercado",
+    "Produção"
+   ],
+   "resumo": "Consumo aquecido das indústrias de fécula e farinha limita desvalorização da mandioca, enquanto produção brasileira deve atingir 19,8 milhões de toneladas; baixa rentabilidade reduz área cultivada",
+   "url": "https://www.portaldoagronegocio.com.br/gestao-rural/precos-agropecuarios/noticias/preco-da-mandioca-reage-no-segundo-semestre-de-2026-com-demanda-firme-e-moagem-recorde-nas-industrias",
+   "auto": true
+  },
+  {
+   "data": "2026-12-28",
+   "titulo": "Preço da laranja cai em 2026, enquanto lima ácida tahiti bate recorde de R$ 150 por caixa, aponta Cepea",
+   "veiculo": "Portal do Agronegócio",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Preços",
+    "Mercado"
+   ],
+   "resumo": "Demanda enfraquecida da indústria de suco e queda dos preços internacionais pressionam as cotações da laranja, enquanto oferta restrita impulsiona a valorização da lima ácida tahiti no mercado brasileiro.",
+   "url": "https://www.portaldoagronegocio.com.br/agricultura/fruticultura/noticias/preco-da-laranja-cai-em-2026-enquanto-lima-acida-tahiti-bate-recorde-de-r-150-por-caixa-aponta-cepea",
+   "auto": true
+  },
+  {
+   "data": "2026-12-27",
+   "titulo": "Brasil aprova primeiro bioherbicida à base de dendê e laranja",
+   "veiculo": "Folha Agrícola",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Mercado",
+    "P&D"
+   ],
+   "resumo": "Inovação atende segmento que respondeu por quase metade do volume de defensivos agrícolas comercializados no país em 2025.",
+   "url": "https://folhaagricola.com.br/2026/12/27/primeiro-bioherbicida-do-brasil-usa-extratos-de-dende-e-laranja-para-combater-plantas-daninhas/",
+   "auto": true
+  },
   {
    "data": "2026-12-26",
    "titulo": "Ferramenta gratuita da Embrapa ajuda citricultores a combater o greening",
@@ -159,21 +222,6 @@
   },
   {
    "data": "2026-12-23",
-   "titulo": "Exportações do agronegócio paulista caem 9,9% em novembro, pressionadas por açúcar e suco de laranja",
-   "veiculo": "Portal do Agronegócio",
-   "orgao": "",
-   "culturas": [
-    "Citros"
-   ],
-   "temas": [
-    "Mercado"
-   ],
-   "resumo": "Vendas externas do agro de São Paulo somam US$ 2,1 bilhões no mês e acumulam retração de 6,8% em 2026; embarques de milho e soja registram forte crescimento, mas não compensam as perdas dos principais produtos da pauta exportadora",
-   "url": "https://www.portaldoagronegocio.com.br/politica-rural/governo/noticias/exportacoes-do-agronegocio-paulista-caem-9-9-em-novembro-pressionadas-por-acucar-e-suco-de-laranja",
-   "auto": true
-  },
-  {
-   "data": "2026-12-23",
    "titulo": "Fundecitrus Podcast faz retrospectiva de 2026 e discute perspectivas para a citricultura em 2027",
    "veiculo": "Fundecitrus",
    "orgao": "",
@@ -200,6 +248,37 @@
    ],
    "resumo": "O Fundecitrus está com processo seletivo aberto para 1 (uma) Bolsa de Treinamento Técnico nível 3(TT-III) da FAPESP na área de Biotecnologia de Citros, na cidade de Araraquara (SP), em regime integral (40 horas semanais) e dedicação exclusiva. O valor mensal da bolsa TT-III é de…",
    "url": "https://www.fundecitrus.com.br/noticias/fundecitrus-tem-vaga-aberta-de-treinamento-tecnico-tt-iii-na-area-de-biotecnologia-de-citros/",
+   "auto": true
+  },
+  {
+   "data": "2026-12-23",
+   "titulo": "USDA vê safra de laranja menor no Brasil com fim do El Niño em vista",
+   "veiculo": "Globo Rural",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Produção",
+    "Clima"
+   ],
+   "resumo": "A safra brasileira de laranja no ciclo 2026/27 deve alcançar 328 milhões de caixas de 40,82 quilos, segundo projeção do adido do Departamento de Agricultura dos Estados Unidos (USDA, na sigla em inglês) em Brasília. O número indica redução de 0,6% em relação à estimativa feita…",
+   "url": "https://globorural.globo.com/agricultura/laranja/noticia/2026/12/usda-ve-safra-de-laranja-menor-no-brasil-com-fim-do-el-nino-em-vista.ghtml",
+   "auto": true
+  },
+  {
+   "data": "2026-12-23",
+   "titulo": "Exportações do agronegócio paulista caem 9,9% em novembro, pressionadas por açúcar e suco de laranja",
+   "veiculo": "Portal do Agronegócio",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Mercado"
+   ],
+   "resumo": "Vendas externas do agro de São Paulo somam US$ 2,1 bilhões no mês e acumulam retração de 6,8% em 2026; embarques de milho e soja registram forte crescimento, mas não compensam as perdas dos principais produtos da pauta exportadora",
+   "url": "https://www.portaldoagronegocio.com.br/politica-rural/governo/noticias/exportacoes-do-agronegocio-paulista-caem-9-9-em-novembro-pressionadas-por-acucar-e-suco-de-laranja",
    "auto": true
   },
   {
