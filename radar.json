@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-28",
+ "atualizado": "2026-12-29",
  "metodo": "Curadoria manual + coleta automática diária nos feeds RSS dos veículos (canal geral e busca por cultura); cultura e tema por palavras-chave no título e no resumo.",
  "fontes": [
   "Canal Rural",
@@ -76,6 +76,23 @@
   "Compre Rural (busca “maracujá”): robots.txt inacessível (o site pode estar bloqueando robôs)"
  ],
  "itens": [
+  {
+   "data": "2026-12-29",
+   "titulo": "Mudas clandestinas de citros ameaçam produção em Goiás e elevam risco de disseminação do greening e do cancro cítrico",
+   "veiculo": "Portal do Agronegócio",
+   "orgao": "",
+   "culturas": [
+    "Citros"
+   ],
+   "temas": [
+    "Mercado",
+    "Produção",
+    "Sanidade"
+   ],
+   "resumo": "Agrodefesa alerta para a comercialização ilegal de mudas de laranja, limão e outras espécies cítricas sem documentação e proteção fitossanitária; fiscalização apreendeu 97 plantas irregulares em Goiânia",
+   "url": "https://www.portaldoagronegocio.com.br/agricultura/fruticultura/noticias/mudas-clandestinas-de-citros-ameacam-producao-em-goias-e-elevam-risco-de-disseminacao-do-greening-e-do-cancro-citrico",
+   "auto": true
+  },
   {
    "data": "2026-12-28",
    "titulo": "Mercado de citros tem desempenho oposto em 2026 no Brasil",
