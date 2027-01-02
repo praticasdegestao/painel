@@ -1,5 +1,5 @@
 {
- "atualizado": "2027-01-01",
+ "atualizado": "2027-01-02",
  "metodo": "Curadoria manual + coleta automática diária nos feeds RSS dos veículos (canal geral e busca por cultura); cultura e tema por palavras-chave no título e no resumo.",
  "fontes": [
   "Canal Rural",
@@ -76,6 +76,21 @@
   "Compre Rural (busca “maracujá”): robots.txt inacessível (o site pode estar bloqueando robôs)"
  ],
  "itens": [
+  {
+   "data": "2027-01-02",
+   "titulo": "Drink de maracujá sem álcool é opção refrescante para começar o ano",
+   "veiculo": "Globo Rural",
+   "orgao": "",
+   "culturas": [
+    "Maracujá"
+   ],
+   "temas": [
+    "Mercado"
+   ],
+   "resumo": "Depois das celebrações de Ano-Novo, uma bebida gelada e fácil de preparar pode ser uma opção para o começo do ano. A receita leva poucos ingredientes, fica pronta em poucos minutos e ainda pode ser servida em taças decoradas com uma geleia caseira de maracujá. Receita por Cleide…",
+   "url": "https://globorural.globo.com/vida-na-fazenda/receitas/noticia/2027/01/drink-de-maracuja-sem-alcool-e-opcao-refrescante-para-comecar-o-ano.ghtml",
+   "auto": true
+  },
   {
    "data": "2027-01-01",
    "titulo": "Café arábica encerra 2026 em queda na bolsa de Nova York",
